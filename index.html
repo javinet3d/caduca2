@@ -3,2469 +3,1240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Caduca2" />
-  <title>Caduca2 — Control de Caducidades</title>
-
+  <meta name="theme-color" content="#1565c0" />
+  <meta name="description" content="Caduca2: Control de caducidades de alimentos con modo offline, sincronización en la nube y alertas diarias por correo." />
+  <title>Caduca2 - Control de Caducidades</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafd;
-      --surface-variant: #f0f4f9;
-      --surface-hover: #e8eef6;
-      --border: #e3e8ee;
-      --border-strong: #dadce0;
-      --text-primary: #1f1f1f;
-      --text-secondary: #5f6368;
-      --text-muted: #80868b;
-      --accent: #1a73e8;
-      --accent-soft: #e8f0fe;
-      --accent-gradient: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
-      --ok-bg: #e6f4ea;
-      --ok-text: #137333;
-      --warn-bg: #fef7e0;
-      --warn-text: #b06000;
-      --danger-bg: #fce8e6;
-      --danger-text: #c5221f;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --radius-pill: 999px;
-      --shadow-sm: 0 1px 3px rgba(60, 64, 67, 0.08), 0 1px 2px rgba(60, 64, 67, 0.04);
-      --shadow-md: 0 4px 12px rgba(60, 64, 67, 0.12);
-      --shadow-lg: 0 8px 28px rgba(60, 64, 67, 0.18);
+      --primary: #1565c0;
+      --primary-dark: #0d47a1;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #d32f2f;
+      --danger-bg: #ffebee;
+      --warn: #ed6c02;
+      --warn-bg: #fff3e0;
+      --ok: #2e7d32;
+      --ok-bg: #e8f5e9;
+      --border: #e5e7eb;
+      --radius: 14px;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 0;
-      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.45;
-      padding-bottom: 84px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
     }
-
-    /* Top App Bar */
-    .topbar {
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-
-    .brand-trigger {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: transparent;
-      border: none;
-      padding: 4px 8px 4px 4px;
-      border-radius: var(--radius-pill);
+      gap: 12px;
       cursor: pointer;
-      text-align: left;
-      transition: background 0.18s ease;
+      user-select: none;
     }
-
-    .brand-trigger:hover, .brand-trigger:active {
-      background: var(--surface-variant);
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease;
     }
-
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .brand-title-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text-primary);
+    .brand:active img { transform: scale(0.94); }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
-      gap: 5px;
-    }
-
-    .brand-hint {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      line-height: 1.1;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
       gap: 6px;
     }
-
-    .icon-badge-btn {
-      width: 38px;
-      height: 38px;
+    .brand-text small {
+      display: block;
+      font-size: 0.75rem;
+      opacity: 0.88;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      display: inline-flex;
+      background: #4ade80;
+    }
+    .dot.offline { background: #fbbf24; }
+    .menu-btn {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.18s ease, color 0.18s ease;
     }
+    .menu-btn:hover { background: rgba(255,255,255,0.28); }
 
-    .icon-badge-btn:hover {
-      background: var(--surface-variant);
-    }
-
-    .icon-badge-btn.cloud-online {
-      color: #137333;
-      background: #e6f4ea;
-    }
-
-    .icon-badge-btn.cloud-offline {
-      color: var(--text-secondary);
-      background: var(--surface-variant);
-    }
-
-    .icon-badge-btn.active-menu {
-      background: var(--surface-variant);
-      color: var(--text-primary);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
-    /* Settings Drawer (Material 3 Accordion) */
-    .settings-panel {
+    /* Dropdown Menu Agrupado */
+    .dropdown-menu {
+      position: fixed;
+      top: 66px;
+      right: 12px;
+      width: 280px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      border: 1px solid var(--border);
+      z-index: 50;
       display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .settings-panel.open {
-      display: block;
-      animation: fadeSlide 0.2s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .settings-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 4px;
-    }
-
-    .settings-header h2 {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    details.m3-accordion {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-bottom: 8px;
       overflow: hidden;
     }
-
-    details.m3-accordion:last-child {
-      margin-bottom: 0;
+    .dropdown-menu.open { display: block; animation: fadeIn 0.14s ease; }
+    .menu-section-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 14px 4px;
+      font-weight: 700;
     }
-
-    details.m3-accordion summary {
-      list-style: none;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    details.m3-accordion summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .summary-left {
+    .menu-item {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .m3-icon {
-      width: 20px;
-      height: 20px;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .chevron {
-      width: 18px;
-      height: 18px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-    }
-
-    details[open] .chevron {
-      transform: rotate(180deg);
-    }
-
-    .accordion-body {
-      padding: 4px 14px 14px 14px;
-      border-top: 1px solid var(--surface-variant);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    /* Form Controls */
-    label.field-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin: 10px 0 4px 0;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--text-primary);
-      background: var(--bg);
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text-primary);
-      font-size: 0.86rem;
-      font-weight: 500;
-      font-family: inherit;
       cursor: pointer;
-      transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent-gradient);
-      color: #ffffff;
-      border: none;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-tonal {
-      background: var(--surface-variant);
-      color: var(--text-primary);
-      border: 1px solid transparent;
-    }
-
-    .btn-tonal:hover {
-      background: var(--surface-hover);
-    }
-
-    .btn-danger-soft {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: none;
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
+    .menu-item:hover { background: #f3f4f6; }
+    .menu-divider { height: 1px; background: var(--border); margin: 4px 0; }
+    .user-info-bar {
+      padding: 10px 14px;
+      background: #eff6ff;
       font-size: 0.8rem;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #dbeafe;
     }
 
-    /* Add Product Section */
-    .add-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+    main {
+      max-width: 720px;
+      margin: 0 auto;
       padding: 14px;
-      margin-bottom: 16px;
     }
 
-    .section-heading {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin: 0 0 10px 2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .capture-grid {
+    /* Resumen rápido */
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
+    .stat-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .stat-card.active { outline: 2px solid var(--primary); }
+    .stat-num { font-size: 1.35rem; font-weight: 800; display: block; }
+    .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .stat-danger .stat-num { color: var(--danger); }
+    .stat-warn .stat-num { color: var(--warn); }
+    .stat-ok .stat-num { color: var(--ok); }
 
-    .capture-btn {
+    /* Buscador y filtros */
+    .toolbar {
       display: flex;
-      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .toolbar input, .toolbar select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .toolbar input { flex: 1; }
+
+    /* Lista de productos */
+    .product-list { display: flex; flex-direction: column; gap: 10px; }
+    .product-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .product-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #e5e7eb;
+      flex-shrink: 0;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 12px 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      color: var(--text-primary);
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .capture-btn:hover, .capture-btn:active {
-      background: var(--surface-variant);
-      border-color: var(--border-strong);
-    }
-
-    .capture-btn svg {
-      width: 22px;
-      height: 22px;
-      color: var(--text-secondary);
-    }
-
-    /* AI Preview & Analysis Panel */
-    .preview-card {
-      display: none;
-      margin-top: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .preview-card.visible {
-      display: block;
-    }
-
-    .thumbs-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-
-    .thumb-wrap {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb-remove {
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(32, 33, 36, 0.72);
-      color: #fff;
-      border: none;
-      font-size: 12px;
-      line-height: 1;
+      font-size: 1.5rem;
+      color: var(--muted);
       cursor: pointer;
     }
-
-    .extra-photo-actions {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .mode-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      margin-top: 8px;
-    }
-
-    .mode-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .status-log {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-variant);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      display: none;
-    }
-
-    .status-log.visible {
-      display: block;
-    }
-
-    /* Product Form */
-    .product-form {
-      display: none;
-      margin-top: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .product-form.visible {
-      display: block;
-    }
-
-    .form-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 0 0 6px 0;
-      color: var(--text-primary);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    /* Search & Filter Bar */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-
-    .search-input-wrap {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-input-wrap svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 17px;
-      height: 17px;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input-wrap input {
-      padding-left: 36px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-variant);
-      border-color: transparent;
-    }
-
-    .search-input-wrap input:focus {
-      background: var(--bg);
-      border-color: var(--accent);
-    }
-
-    /* Product List & Compact Cards */
-    .list-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      padding: 0 4px;
-    }
-
-    .product-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .swipe-wrapper {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-md);
-      background: var(--danger-bg);
-    }
-
-    .swipe-bg {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 18px;
-      color: var(--danger-text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      gap: 6px;
-    }
-
-    .product-card {
-      position: relative;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      transition: transform 0.2s ease, box-shadow 0.15s ease;
-      touch-action: pan-y;
-      user-select: none;
-    }
-
-    .product-card:hover {
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-left {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .product-name {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin: 0 0 5px 0;
+    .product-info { flex: 1; min-width: 0; }
+    .product-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .product-meta-line {
+    .product-meta {
       display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      gap: 6px;
+      align-items: center;
+      font-size: 0.8rem;
     }
-
-    .days-pill {
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      font-weight: 600;
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
       font-size: 0.74rem;
     }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-loc { background: #eef2ff; color: #3730a3; font-weight: 600; }
+    .badge-sync { background: #fef3c7; color: #92400e; font-size: 0.68rem; }
 
-    .days-ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .days-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .days-expired {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-    }
-
-    .card-right {
+    .card-actions {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 6px;
     }
-
-    .card-actions-row {
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
       display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .mini-icon-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid transparent;
-      background: var(--surface-variant);
-      color: var(--text-secondary);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.95rem;
+    }
+    .icon-btn.del { color: var(--danger); }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 1.9rem;
+      box-shadow: 0 6px 18px rgba(21,101,192,0.4);
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .mini-icon-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
-    .mini-icon-btn.del:hover {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-    }
-
-    .mini-icon-btn svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .product-loc-right {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      max-width: 140px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-align: right;
-    }
-
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-    }
-
-    /* Toast & Undo Bar */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: #202124;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.84rem;
-      box-shadow: var(--shadow-md);
-      z-index: 9500;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      max-width: 90vw;
-      text-align: center;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .undo-bar {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #202124;
-      color: #ffffff;
-      padding: 10px 14px 10px 18px;
-      border-radius: var(--radius-pill);
+      z-index: 25;
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 0.85rem;
-      box-shadow: var(--shadow-lg);
-      z-index: 9999;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1), opacity 0.24s ease;
+      justify-content: center;
     }
 
-    .undo-bar.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .undo-btn {
-      background: transparent;
-      border: none;
-      color: #8ab4f8;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: var(--radius-pill);
-    }
-
-    .undo-btn:hover {
-      background: rgba(138, 180, 248, 0.14);
-    }
-
-    /* Modals (App Info/Instructions & Photo Viewer) */
+    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(32, 33, 36, 0.48);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 10000;
+      z-index: 60;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.18s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-card {
-      background: var(--bg);
-      border-radius: var(--radius-lg);
-      max-width: 460px;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
       width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
+      max-width: 480px;
+      border-radius: 16px;
       padding: 20px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
     }
-
-    .modal-top {
+    .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-
-    .modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .modal-header h2 { margin: 0; font-size: 1.15rem; }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
     }
-
-    .modal-title-group h3 {
-      margin: 0;
-      font-size: 1.1rem;
-      color: var(--text-primary);
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #374151;
     }
-
-    .modal-subtitle {
-      margin: 2px 0 0 0;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .instr-list {
-      margin: 12px 0;
-      padding-left: 18px;
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .instr-list li {
-      margin-bottom: 8px;
-    }
-
-    .photo-modal-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .photo-modal-grid img {
+    .form-group input, .form-group select, .form-group textarea {
       width: 100%;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      object-fit: contain;
-      max-height: 62vh;
-      background: var(--surface);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.95rem;
+      font-family: inherit;
     }
-
-    .user-chip {
+    .photo-preview-row {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
-
-    .user-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--surface-variant);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 600;
-      color: var(--text-secondary);
-      overflow: hidden;
+    .photo-preview-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
     }
-
-    .user-avatar img {
+    .photo-preview-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
+    .photo-preview-item button {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .btn {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .toast {
+      position: fixed;
+      bottom: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      z-index: 80;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
 
-  <!-- Clean Minimalist Top App Bar -->
-  <header class="topbar">
-    <button type="button" class="brand-trigger" id="btnBrandInfo" title="Ver descripción e instrucciones de Caduca2">
-      <img src="./icon.svg" alt="Icono Caduca2" class="brand-logo" />
-      <div class="brand-title-wrap">
-        <span class="brand-title">Caduca2</span>
-        <span class="brand-hint">Pulsa para ver guía</span>
-      </div>
-    </button>
-
-    <div class="topbar-actions">
-      <!-- Single Cloud Connectivity Icon -->
-      <button type="button" id="cloudStatusBtn" class="icon-badge-btn cloud-offline" title="Base de datos local IndexedDB activa">
-        <svg id="cloudIconSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-        </svg>
-      </button>
-
-      <!-- Minimalist Settings Menu Trigger -->
-      <button type="button" id="btnToggleSettings" class="icon-badge-btn" title="Configuración y cuenta" aria-label="Configuración">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-          <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-          <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
-          <line x1="17" y1="16" x2="23" y2="16"/>
-        </svg>
-      </button>
+<header>
+  <div class="brand" id="brandBtn" title="Pulsa para ver descripción e instrucciones">
+    <img src="./icon-192.png" alt="Icono Caduca2" />
+    <div class="brand-text">
+      <h1>Caduca2 <span style="font-size:0.75rem;opacity:0.85;">ⓘ</span></h1>
+      <small>Control de despensa y avisos</small>
     </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Collapsible Material Design 3 Settings Menu -->
-    <section id="settingsPanel" class="settings-panel" aria-label="Menú de configuración">
-      <div class="settings-header">
-        <h2>Ajustes y Cuenta</h2>
-        <button type="button" id="btnCloseSettings" class="btn btn-sm btn-tonal">Cerrar</button>
-      </div>
-
-      <!-- 1. Cuenta Google & Firebase -->
-      <details class="m3-accordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Cuenta Google y Nube
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <div class="user-chip" id="userChip">
-            <div class="user-avatar" id="userAvatar">G</div>
-            <div style="flex:1; min-width:0;">
-              <div id="userNameText" style="font-weight:600; color:var(--text-primary); font-size:0.84rem;">Sin sesión iniciada</div>
-              <div id="userEmailText" style="font-size:0.75rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Base de datos local IndexedDB activa</div>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <button type="button" id="btnGoogleLogin" class="btn btn-primary btn-full">Iniciar sesión con Google</button>
-            <button type="button" id="btnGoogleLogout" class="btn btn-tonal btn-full" style="display:none;">Cerrar sesión</button>
-          </div>
-
-          <label class="field-label" for="fbConfigInput">Configuración Firebase (opcional, precargada)</label>
-          <textarea id="fbConfigInput" rows="3" placeholder="Pega aquí firebaseConfig si usas tu propio proyecto"></textarea>
-          <button type="button" id="btnSaveFbConfig" class="btn btn-tonal btn-sm" style="margin-top:8px;">Aplicar configuración Firebase</button>
-        </div>
-      </details>
-
-      <!-- 2. Inteligencia Artificial Gemini -->
-      <details class="m3-accordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-            IA Gemini (Lectura de fotos)
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <label class="field-label" for="apiKeyInput">API Key de Google AI Studio</label>
-          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
-
-          <label class="field-label" for="modelSelect">Modelo por defecto</label>
-          <select id="modelSelect">
-            <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Recomendado)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-          </select>
-
-          <button type="button" id="btnSaveGemini" class="btn btn-tonal btn-sm" style="margin-top:10px;">Guardar ajustes de IA</button>
-        </div>
-      </details>
-
-      <!-- 3. Notificaciones (Bell Activator) & Preaviso -->
-      <details class="m3-accordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            Notificaciones y Preaviso
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px;">
-            <span>Avisos de caducidad en el dispositivo</span>
-            <button type="button" id="btnEnableNotif" class="btn btn-tonal btn-sm">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span id="notifBtnLabel">Activar campana</span>
-            </button>
-          </div>
-
-          <label class="field-label" for="warningDaysInput">Días de antelación para alerta (por defecto 3)</label>
-          <div style="display:flex; gap:8px;">
-            <input type="number" id="warningDaysInput" min="1" max="60" value="3" />
-            <button type="button" id="btnSaveWarningDays" class="btn btn-tonal btn-sm">Guardar</button>
-          </div>
-        </div>
-      </details>
-
-      <!-- 4. Copia de seguridad JSON -->
-      <details class="m3-accordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Copia de seguridad (JSON)
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <p style="margin:6px 0 10px 0;">Tus datos ya se sincronizan automáticamente en la base de datos local del navegador. Usa estas opciones si deseas mover una copia a otro equipo.</p>
-          <div style="display:flex; gap:8px;">
-            <button type="button" id="btnExportJson" class="btn btn-tonal btn-sm btn-full">Exportar JSON</button>
-            <button type="button" id="btnImportJson" class="btn btn-tonal btn-sm btn-full">Importar JSON</button>
-            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
-          </div>
-        </div>
-      </details>
-
-      <!-- 5. Instalar App en Chrome (Hidden inside Settings) -->
-      <details class="m3-accordion" id="installAccordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            Instalar App (Pantalla completa)
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <p id="installDesc" style="margin:6px 0 10px 0;">Instala Caduca2 en tu móvil u ordenador para abrirla a pantalla completa y usarla sin conexión.</p>
-          <button type="button" id="btnInstallPwa" class="btn btn-primary btn-sm btn-full">Instalar aplicación</button>
-        </div>
-      </details>
-
-      <!-- 6. Manual de ayuda Gemini -->
-      <details class="m3-accordion">
-        <summary>
-          <span class="summary-left">
-            <svg class="m3-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            Manual: Configurar IA Gemini
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </summary>
-        <div class="accordion-body">
-          <ol style="padding-left:18px; margin:8px 0 0 0;">
-            <li>Accede a <strong>aistudio.google.com</strong> con tu cuenta de Google.</li>
-            <li>Pulsa en <strong>Get API key</strong> y crea una clave gratuita.</li>
-            <li>Pégala en el apartado <em>IA Gemini</em> de este menú y guarda.</li>
-            <li>Si prefieres no usar clave o estás sin conexión, usa el botón <strong>Manual</strong> o comparte la foto con tu app de Gemini.</li>
-          </ol>
-        </div>
-      </details>
-    </section>
-
-    <!-- Add Product Section -->
-    <section class="add-section">
-      <div class="section-heading">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Añadir producto
-      </div>
-
-      <div class="capture-grid">
-        <button type="button" class="capture-btn" id="btnCamera">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span>Cámara</span>
-        </button>
-
-        <button type="button" class="capture-btn" id="btnGallery">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Galería</span>
-        </button>
-
-        <button type="button" class="capture-btn" id="btnManual">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-          <span>Manual</span>
-        </button>
-      </div>
-
-      <!-- Hidden File Inputs -->
-      <input type="file" id="inputCamera" accept="image/*" capture="environment" style="display:none;" />
-      <input type="file" id="inputGallery" accept="image/*" multiple style="display:none;" />
-
-      <!-- Multi-photo AI Preview Panel -->
-      <div id="previewCard" class="preview-card">
-        <div class="thumbs-strip" id="thumbsStrip"></div>
-
-        <div class="extra-photo-actions" id="extraPhotoActions">
-          <button type="button" id="btnAddMoreCamera" class="btn btn-tonal btn-sm">+ Cámara (fecha/envase)</button>
-          <button type="button" id="btnAddMoreGallery" class="btn btn-tonal btn-sm">+ Galería</button>
-        </div>
-
-        <!-- Mode A (Top) -->
-        <div class="mode-box">
-          <div class="mode-title">
-            <span>Modo A · Detección automática (API)</span>
-          </div>
-          <button type="button" id="btnAnalyzeModeA" class="btn btn-primary btn-full">Analizar fotos con IA</button>
-        </div>
-
-        <!-- Editable Form (Appears right below image when Mode A succeeds or Manual is clicked) -->
-        <div id="productForm" class="product-form">
-          <h3 class="form-title" id="formHeading">Nuevo producto</h3>
-          <label class="field-label" for="prodName">Nombre del producto</label>
-          <input type="text" id="prodName" placeholder="Ej. Yogur natural, Leche entera..." />
-
-          <div class="form-row-2">
-            <div>
-              <label class="field-label" for="prodDate">Fecha de caducidad</label>
-              <input type="date" id="prodDate" />
-            </div>
-            <div>
-              <label class="field-label" for="prodLoc">Ubicación</label>
-              <input type="text" id="prodLoc" placeholder="Nevera, Despensa..." list="locSuggestions" />
-              <datalist id="locSuggestions">
-                <option value="Nevera"></option>
-                <option value="Congelador"></option>
-                <option value="Despensa"></option>
-                <option value="Armario cocina"></option>
-              </datalist>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="button" id="btnSaveProduct" class="btn btn-primary btn-full">Guardar producto</button>
-            <button type="button" id="btnCancelForm" class="btn btn-tonal">Cancelar</button>
-          </div>
-        </div>
-
-        <!-- Status Log -->
-        <div id="statusLog" class="status-log"></div>
-
-        <!-- Mode B (Below) -->
-        <div class="mode-box">
-          <div class="mode-title">
-            <span>Modo B · App Gemini externa (sin API Key)</span>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" id="btnShareModeB" class="btn btn-tonal btn-sm btn-full">Compartir a Gemini</button>
-            <button type="button" id="btnPasteModeB" class="btn btn-tonal btn-sm btn-full">Pegar respuesta</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Standalone Manual Form Container (when no photos are loaded) -->
-      <div id="manualFormHost"></div>
-    </section>
-
-    <!-- Search & Filter -->
-    <div class="filter-bar">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Buscar producto o ubicación..." />
-      </div>
+  </div>
+  <div class="header-actions">
+    <div class="status-pill" id="netStatus">
+      <span class="dot" id="netDot"></span>
+      <span id="netText">Online</span>
     </div>
+    <button class="menu-btn" id="menuToggle" aria-label="Menú principal">☰</button>
+  </div>
+</header>
 
-    <div class="list-meta">
-      <span id="countLabel">0 productos</span>
-      <span id="syncModeLabel">BD local (IndexedDB)</span>
+<!-- Menú Agrupado -->
+<nav class="dropdown-menu" id="mainMenu">
+  <div class="user-info-bar" id="authStatusBar">Modo local (sin sesión Google)</div>
+
+  <div class="menu-section-title">Cuenta y Nube (Firestore)</div>
+  <button class="menu-item" id="btnGoogleLogin">🔐 Iniciar sesión con Gmail</button>
+  <button class="menu-item" id="btnSyncNow">🔄 Sincronizar ahora</button>
+  <button class="menu-item" id="btnFirebaseCfg">⚙️ Configurar proyecto Firebase</button>
+
+  <div class="menu-divider"></div>
+  <div class="menu-section-title">Alertas por Correo</div>
+  <button class="menu-item" id="btnSubscribeModal">📧 Suscribirse a avisos diarios</button>
+
+  <div class="menu-divider"></div>
+  <div class="menu-section-title">Copia de Seguridad Local</div>
+  <button class="menu-item" id="btnExportJson">📤 Exportar datos (JSON)</button>
+  <button class="menu-item" id="btnImportJson">📥 Importar datos (JSON)</button>
+  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+
+  <div class="menu-divider"></div>
+  <div class="menu-section-title">Aplicación</div>
+  <button class="menu-item" id="btnInstallApp" style="display:none;">📲 Instalar App en dispositivo</button>
+  <button class="menu-item" id="btnOpenHelp">ℹ️ Descripción e Instrucciones</button>
+</nav>
+
+<main>
+  <!-- Resumen -->
+  <div class="summary-grid">
+    <div class="stat-card stat-danger" data-filter="expired">
+      <span class="stat-num" id="countExpired">0</span>
+      <span class="stat-label">Caducados</span>
     </div>
-
-    <!-- Product List -->
-    <div id="productList" class="product-list"></div>
-
-  </main>
-
-  <!-- Floating Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Floating Undo Bar for Swipe/Delete -->
-  <div id="undoBar" class="undo-bar" role="alert">
-    <span id="undoText">Producto eliminado</span>
-    <button type="button" id="btnUndoDelete" class="undo-btn">Deshacer</button>
+    <div class="stat-card stat-warn" data-filter="soon">
+      <span class="stat-num" id="countSoon">0</span>
+      <span class="stat-label">Próx. 3 días</span>
+    </div>
+    <div class="stat-card stat-ok active" data-filter="all">
+      <span class="stat-num" id="countAll">0</span>
+      <span class="stat-label">Todos</span>
+    </div>
   </div>
 
-  <!-- Modal 1: App Description & Instructions (Triggered by main icon/title) -->
-  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
-    <div class="modal-card">
-      <div class="modal-top">
-        <div class="modal-title-group">
-          <img src="./icon.svg" alt="Caduca2" style="width:40px; height:40px;" />
-          <div>
-            <h3 id="infoModalTitle">Caduca2</h3>
-            <p class="modal-subtitle">Gestor inteligente de caducidades · Offline & Nube</p>
-          </div>
-        </div>
-        <button type="button" id="btnCloseInfoModal" class="mini-icon-btn" aria-label="Cerrar">✕</button>
+  <!-- Buscador y Filtro Ubicación -->
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="Buscar producto..." />
+    <select id="locationFilter">
+      <option value="">Todas las ubicaciones</option>
+      <option value="Nevera">Nevera</option>
+      <option value="Congelador">Congelador</option>
+      <option value="Despensa">Despensa</option>
+      <option value="Frutero">Frutero</option>
+    </select>
+  </div>
+
+  <!-- Lista -->
+  <div class="product-list" id="productList"></div>
+</main>
+
+<button class="fab" id="btnAddProduct" title="Añadir producto">+</button>
+
+<!-- Modal Producto (Añadir / Editar) -->
+<div class="modal-backdrop" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="productModalTitle">Nuevo producto</h2>
+      <button class="close-btn" data-close="productModal">&times;</button>
+    </div>
+    <form id="productForm">
+      <input type="hidden" id="prodId" />
+      <div class="form-group">
+        <label for="prodName">Nombre del producto *</label>
+        <input type="text" id="prodName" placeholder="Ej. Masa para empanadillas Buitoni" required />
       </div>
+      <div class="form-group">
+        <label for="prodDate">Fecha de caducidad *</label>
+        <input type="date" id="prodDate" required />
+      </div>
+      <div class="form-group">
+        <label for="prodLocation">Ubicación</label>
+        <select id="prodLocation">
+          <option value="Nevera">Nevera</option>
+          <option value="Congelador">Congelador</option>
+          <option value="Despensa">Despensa</option>
+          <option value="Frutero">Frutero</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="prodPhotos">Fotos del envase / fecha (se comprimen automáticamente)</label>
+        <input type="file" id="prodPhotos" accept="image/*" capture="environment" multiple />
+        <div class="photo-preview-row" id="photoPreviewRow"></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Guardar producto</button>
+    </form>
+  </div>
+</div>
 
-      <p style="font-size:0.86rem; color:var(--text-secondary); margin:0 0 10px 0;">
-        <strong>Caduca2</strong> te ayuda a controlar las fechas de caducidad de tus alimentos y productos domésticos para evitar desperdicios, manteniendo de forma transparente una <strong>base de datos local (IndexedDB)</strong> para uso inmediato sin conexión y sincronizándola en tiempo real con la nube al iniciar sesión con Google.
-      </p>
+<!-- Modal Suscripción Avisos Diarios -->
+<div class="modal-backdrop" id="subscribeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📧 Avisos diarios por correo</h2>
+      <button class="close-btn" data-close="subscribeModal">&times;</button>
+    </div>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
+      Recibe un resumen automático cada mañana cuando haya alimentos caducados o próximos a caducar (lee la colección <code>suscriptores</code> de Firestore).
+    </p>
+    <form id="subscribeForm">
+      <div class="form-group">
+        <label for="subEmail">Correo electrónico *</label>
+        <input type="email" id="subEmail" placeholder="tu@gmail.com" required />
+      </div>
+      <div class="form-group">
+        <label for="subDays">Avisar con antelación de (días)</label>
+        <select id="subDays">
+          <option value="1">1 día antes</option>
+          <option value="2">2 días antes</option>
+          <option value="3" selected>3 días antes</option>
+          <option value="5">5 días antes</option>
+          <option value="7">7 días antes</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button type="submit" class="btn btn-primary" style="flex:2;">Suscribirme</button>
+        <button type="button" class="btn btn-danger" id="btnUnsubscribe" style="flex:1;">Dar de baja</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-      <div style="font-size:0.84rem; font-weight:600; color:var(--text-primary); margin-top:10px;">Cómo usar la aplicación:</div>
-      <ol class="instr-list">
-        <li><strong>Añadir por foto (IA):</strong> Pulsa <em>Cámara</em> o <em>Galería</em>. Si la fecha está en otra cara del envase, añade una segunda foto antes de pulsar <em>Analizar fotos con IA</em>.</li>
-        <li><strong>Añadir manualmente:</strong> Pulsa <em>Manual</em> para escribir el nombre, fecha y ubicación sin necesidad de internet.</li>
-        <li><strong>Gestionar lista:</strong> Cada tarjeta muestra los días restantes en color, permite ver sus fotos guardadas, editar datos, exportar evento al calendario (<code>.ics</code>) o <strong>deslizar a la izquierda para borrar</strong> (con opción <em>Deshacer</em>).</li>
-        <li><strong>Sincronización transparente:</strong> Todos tus cambios (incluidas las fotos) se guardan al instante en la base de datos local del navegador y se fusionan automáticamente con tu cuenta de Google en cuanto hay conexión.</li>
+<!-- Modal Configuración Firebase -->
+<div class="modal-backdrop" id="firebaseModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>⚙️ Configuración de Firebase</h2>
+      <button class="close-btn" data-close="firebaseModal">&times;</button>
+    </div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
+      Pega el objeto <code>firebaseConfig</code> de tu proyecto <strong>caduca2-app</strong> (Consola Firebase &gt; Configuración del proyecto &gt; Tus apps). Se guarda localmente en este navegador.
+    </p>
+    <div class="form-group">
+      <label for="fbConfigInput">JSON / Objeto firebaseConfig</label>
+      <textarea id="fbConfigInput" rows="7" placeholder='{"apiKey": "...", "authDomain": "caduca2-app.firebaseapp.com", "projectId": "caduca2-app", ...}'></textarea>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnSaveFbConfig">Guardar y conectar</button>
+  </div>
+</div>
+
+<!-- Modal Descripción e Instrucciones (al pulsar icono/título) -->
+<div class="modal-backdrop" id="helpModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="./icon-192.png" alt="Caduca2" style="width:36px;height:36px;border-radius:8px;" />
+        <h2>Caduca2 — Guía y Descripción</h2>
+      </div>
+      <button class="close-btn" data-close="helpModal">&times;</button>
+    </div>
+    <div style="font-size:0.9rem;line-height:1.5;color:#374151;">
+      <p><strong>¿Qué es Caduca2?</strong><br>
+      Una aplicación web progresiva (PWA) para controlar las fechas de caducidad de tus alimentos en Nevera, Congelador y Despensa, diseñada para funcionar <strong>100% sin conexión (offline)</strong> y sincronizarse con Firestore.</p>
+      <p><strong>Instrucciones de uso:</strong></p>
+      <ol style="padding-left:20px;margin:6px 0;">
+        <li><strong>Añadir productos:</strong> Pulsa el botón azul <strong>+</strong>, indica nombre, fecha, ubicación y haz fotos del envase si lo deseas.</li>
+        <li><strong>Trabajo Offline y Sincronización:</strong> Todo se guarda primero en tu dispositivo (IndexedDB). Abre el menú <strong>☰</strong> para iniciar sesión con tu cuenta de <strong>Gmail</strong> y sincronizar con Firestore automáticamente al tener red.</li>
+        <li><strong>Avisos diarios por correo:</strong> En el menú <strong>☰ &gt; Suscribirse a avisos diarios</strong> puedes registrar tu email en la colección <code>suscriptores</code> para recibir alertas matinales.</li>
+        <li><strong>Copia JSON:</strong> Exporta o importa toda tu base de datos en formato JSON desde el menú agrupado <strong>☰</strong>.</li>
+        <li><strong>Instalar en Chrome:</strong> Usa <em>Instalar App</em> en el menú o el icono de instalación de la barra de direcciones de Chrome para usarla como app nativa.</li>
       </ol>
-
-      <button type="button" id="btnOkInfoModal" class="btn btn-primary btn-full" style="margin-top:8px;">Entendido</button>
     </div>
   </div>
+</div>
 
-  <!-- Modal 2: Product Photos Viewer -->
-  <div id="photoModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-top">
-        <div>
-          <h3 id="photoModalTitle" style="margin:0; font-size:1rem;">Fotos del producto</h3>
-          <p id="photoModalSub" class="modal-subtitle"></p>
-        </div>
-        <button type="button" id="btnClosePhotoModal" class="mini-icon-btn" aria-label="Cerrar">✕</button>
-      </div>
-      <div id="photoModalGrid" class="photo-modal-grid"></div>
+<!-- Modal Visor de Foto -->
+<div class="modal-backdrop" id="photoViewerModal">
+  <div class="modal" style="text-align:center;">
+    <div class="modal-header">
+      <h2 id="viewerTitle">Foto del producto</h2>
+      <button class="close-btn" data-close="photoViewerModal">&times;</button>
     </div>
+    <img id="viewerImg" src="" alt="Detalle" style="max-width:100%;border-radius:10px;" />
   </div>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      initializeFirestore,
-      persistentLocalCache,
-      persistentMultipleTabManager,
-      collection,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      doc,
-      onSnapshot,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+<div class="toast" id="toast"></div>
 
-    // Default embedded Firebase config (caduca2-app)
-    const DEFAULT_FIREBASE_CONFIG = {
-      apiKey: "AIzaSyAjEqkm3sQK6rKUMYTf5SVTsKCwCEOhvqY",
-      authDomain: "caduca2-app.firebaseapp.com",
-      projectId: "caduca2-app",
-      storageBucket: "caduca2-app.firebasestorage.app",
-      messagingSenderId: "621332652148",
-      appId: "1:621332652148:web:1d10b769a9df5c092bb121",
-      measurementId: "G-DTQM06PM8H"
+<!-- Firebase SDKs (Compat para máxima compatibilidad en archivo único estático) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+(() => {
+  'use strict';
+
+  // --- REGISTRO SERVICE WORKER ---
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW error:', err));
+    });
+  }
+
+  // --- INSTALACIÓN PWA CHROME ---
+  let deferredPrompt = null;
+  const btnInstall = document.getElementById('btnInstallApp');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstall.style.display = 'flex';
+  });
+  btnInstall.addEventListener('click', async () => {
+    closeMenu();
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    btnInstall.style.display = 'none';
+  });
+
+  // --- UTILIDADES UI ---
+  const toastEl = document.getElementById('toast');
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.style.display = 'block';
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bg => {
+    bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
+  });
+
+  const mainMenu = document.getElementById('mainMenu');
+  function closeMenu() { mainMenu.classList.remove('open'); }
+  document.getElementById('menuToggle').addEventListener('click', (e) => {
+    e.stopPropagation();
+    mainMenu.classList.toggle('open');
+  });
+  document.addEventListener('click', (e) => {
+    if (!mainMenu.contains(e.target)) closeMenu();
+  });
+
+  // Al pulsar icono o título -> mostrar descripción e instrucciones
+  document.getElementById('brandBtn').addEventListener('click', () => openModal('helpModal'));
+  document.getElementById('btnOpenHelp').addEventListener('click', () => { closeMenu(); openModal('helpModal'); });
+
+  // --- ESTADO DE RED ---
+  function updateNetStatus() {
+    const online = navigator.onLine;
+    document.getElementById('netDot').classList.toggle('offline', !online);
+    document.getElementById('netText').textContent = online ? 'Online' : 'Offline';
+    if (online && currentUser) syncWithFirestore();
+  }
+  window.addEventListener('online', updateNetStatus);
+  window.addEventListener('offline', updateNetStatus);
+
+  // --- INDEXEDDB OFFLINE STORAGE ---
+  const DB_NAME = 'Caduca2DB';
+  const DB_VERSION = 1;
+  let idb = null;
+
+  function initIDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('productos')) {
+          db.createObjectStore('productos', { keyPath: 'id' });
+        }
+        if (!db.objectStoreNames.contains('pendingOps')) {
+          db.createObjectStore('pendingOps', { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function idbGetAll(storeName) {
+    return new Promise((resolve, reject) => {
+      const tx = idb.transaction(storeName, 'readonly');
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbPut(storeName, value) {
+    return new Promise((resolve, reject) => {
+      const tx = idb.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).put(value);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function idbDelete(storeName, key) {
+    return new Promise((resolve, reject) => {
+      const tx = idb.transaction(storeName, 'readwrite');
+      tx.objectStore(storeName).delete(key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  // --- FIREBASE & SINCRONIZACIÓN ---
+  let fbApp = null;
+  let fbAuth = null;
+  let fbDb = null;
+  let currentUser = null;
+
+  const DEFAULT_FB_CONFIG = {
+    projectId: "caduca2-app",
+    authDomain: "caduca2-app.firebaseapp.com"
+  };
+
+  function getSavedFbConfig() {
+    try {
+      const raw = localStorage.getItem('caduca2_fb_config');
+      return raw ? JSON.parse(raw) : DEFAULT_FB_CONFIG;
+    } catch { return DEFAULT_FB_CONFIG; }
+  }
+
+  function initFirebase() {
+    const cfg = getSavedFbConfig();
+    if (!cfg || !cfg.apiKey) {
+      document.getElementById('authStatusBar').textContent = 'Configura Firebase en el menú para nube';
+      return false;
+    }
+    try {
+      fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+
+      fbAuth.onAuthStateChanged((user) => {
+        currentUser = user;
+        const bar = document.getElementById('authStatusBar');
+        const btnLogin = document.getElementById('btnGoogleLogin');
+        if (user) {
+          bar.textContent = `Conectado: ${user.email}`;
+          btnLogin.textContent = '🚪 Cerrar sesión Google';
+          document.getElementById('subEmail').value = user.email;
+          if (navigator.onLine) syncWithFirestore();
+        } else {
+          bar.textContent = 'Modo local (sin sesión Google)';
+          btnLogin.textContent = '🔐 Iniciar sesión con Gmail';
+        }
+      });
+      return true;
+    } catch (err) {
+      console.error('Error init Firebase:', err);
+      return false;
+    }
+  }
+
+  document.getElementById('btnFirebaseCfg').addEventListener('click', () => {
+    closeMenu();
+    document.getElementById('fbConfigInput').value = JSON.stringify(getSavedFbConfig(), null, 2);
+    openModal('firebaseModal');
+  });
+
+  document.getElementById('btnSaveFbConfig').addEventListener('click', () => {
+    try {
+      let text = document.getElementById('fbConfigInput').value.trim();
+      // Permitir pegar objeto JS sin comillas en claves si el usuario lo copia directo de Firebase Console
+      if (!text.startsWith('{')) text = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+      const parsed = JSON.parse(text);
+      localStorage.setItem('caduca2_fb_config', JSON.stringify(parsed));
+      closeModal('firebaseModal');
+      showToast('Configuración guardada. Recargando conexión...');
+      setTimeout(() => location.reload(), 700);
+    } catch (e) {
+      alert('Formato JSON inválido. Asegúrate de que las claves y valores tengan comillas dobles ("apiKey": "...").');
+    }
+  });
+
+  document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
+    closeMenu();
+    if (!fbAuth) {
+      openModal('firebaseModal');
+      showToast('Primero pega tu firebaseConfig');
+      return;
+    }
+    if (currentUser) {
+      await fbAuth.signOut();
+      showToast('Sesión cerrada');
+      return;
+    }
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      await fbAuth.signInWithPopup(provider);
+      showToast('Sesión iniciada con Google');
+    } catch (err) {
+      alert('Error en login con Google: ' + err.message);
+    }
+  });
+
+  document.getElementById('btnSyncNow').addEventListener('click', () => {
+    closeMenu();
+    if (!navigator.onLine) {
+      showToast('Estás offline. Se sincronizará al volver la red.');
+      return;
+    }
+    if (!fbDb) {
+      openModal('firebaseModal');
+      return;
+    }
+    syncWithFirestore();
+  });
+
+  async function syncWithFirestore() {
+    if (!fbDb || !navigator.onLine) return;
+    try {
+      // 1. Subir operaciones pendientes creadas offline
+      const pending = await idbGetAll('pendingOps');
+      for (const op of pending) {
+        if (op.type === 'upsert') {
+          const { id, pendingSync, ...docData } = op.data;
+          await fbDb.collection('productos').doc(id).set(docData, { merge: true });
+          const localItem = { ...op.data, pendingSync: false };
+          await idbPut('productos', localItem);
+        } else if (op.type === 'delete') {
+          await fbDb.collection('productos').doc(op.id).delete();
+        }
+        await idbDelete('pendingOps', op.id);
+      }
+
+      // 2. Descargar estado actual desde Firestore y mezclar por updatedAt
+      const snap = await fbDb.collection('productos').get();
+      const localItems = await idbGetAll('productos');
+      const localMap = new Map(localItems.map(i => [i.id, i]));
+
+      for (const doc of snap.docs) {
+        const remote = doc.data();
+        const local = localMap.get(doc.id);
+        if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) {
+          await idbPut('productos', {
+            id: doc.id,
+            name: remote.name || 'Sin nombre',
+            date: remote.date || '',
+            location: remote.location || 'Nevera',
+            photos: Array.isArray(remote.photos) ? remote.photos : [],
+            updatedAt: remote.updatedAt || Date.now(),
+            pendingSync: false
+          });
+        }
+      }
+
+      await renderProducts();
+      showToast('Sincronizado con Firestore');
+    } catch (err) {
+      console.error('Sync error:', err);
+      showToast('Error al sincronizar: ' + err.message);
+    }
+  }
+
+  // --- SUSCRIPCIÓN CORREO DIARIO (Colección 'suscriptores') ---
+  document.getElementById('btnSubscribeModal').addEventListener('click', () => {
+    closeMenu();
+    openModal('subscribeModal');
+  });
+
+  document.getElementById('subscribeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('subEmail').value.trim().toLowerCase();
+    const diasAviso = Number(document.getElementById('subDays').value);
+    if (!fbDb) {
+      closeModal('subscribeModal');
+      openModal('firebaseModal');
+      showToast('Configura Firebase para guardar suscripciones');
+      return;
+    }
+    try {
+      await fbDb.collection('suscriptores').doc(email).set({
+        email,
+        activo: true,
+        diasAviso,
+        updatedAt: Date.now()
+      }, { merge: true });
+      localStorage.setItem('caduca2_sub_email', email);
+      closeModal('subscribeModal');
+      showToast(`Suscrito: ${email}`);
+    } catch (err) {
+      alert('No se pudo guardar la suscripción: ' + err.message);
+    }
+  });
+
+  document.getElementById('btnUnsubscribe').addEventListener('click', async () => {
+    const email = document.getElementById('subEmail').value.trim().toLowerCase();
+    if (!email) { alert('Introduce el correo a dar de baja.'); return; }
+    if (!fbDb) { alert('Firebase no configurado.'); return; }
+    try {
+      await fbDb.collection('suscriptores').doc(email).delete();
+      closeModal('subscribeModal');
+      showToast(`Baja tramitada para ${email}`);
+    } catch (err) {
+      alert('Error al dar de baja: ' + err.message);
+    }
+  });
+
+  // --- GESTIÓN DE PRODUCTOS Y FOTOS ---
+  let currentPhotos = [];
+  let activeFilter = 'all';
+
+  function compressImage(file, maxDim = 800, quality = 0.72) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+            else { width = Math.round(width * maxDim / height); height = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderPhotoPreviews() {
+    const row = document.getElementById('photoPreviewRow');
+    row.innerHTML = '';
+    currentPhotos.forEach((src, idx) => {
+      const div = document.createElement('div');
+      div.className = 'photo-preview-item';
+      div.innerHTML = `<img src="${src}" alt="Foto ${idx+1}" /><button type="button" title="Quitar">&times;</button>`;
+      div.querySelector('button').addEventListener('click', () => {
+        currentPhotos.splice(idx, 1);
+        renderPhotoPreviews();
+      });
+      row.appendChild(div);
+    });
+  }
+
+  document.getElementById('prodPhotos').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    for (const file of files) {
+      if (currentPhotos.length >= 3) {
+        showToast('Máximo 3 fotos por producto');
+        break;
+      }
+      const b64 = await compressImage(file);
+      currentPhotos.push(b64);
+    }
+    e.target.value = '';
+    renderPhotoPreviews();
+  });
+
+  document.getElementById('btnAddProduct').addEventListener('click', () => {
+    document.getElementById('productModalTitle').textContent = 'Nuevo producto';
+    document.getElementById('prodId').value = '';
+    document.getElementById('prodName').value = '';
+    document.getElementById('prodDate').value = '';
+    document.getElementById('prodLocation').value = 'Nevera';
+    currentPhotos = [];
+    renderPhotoPreviews();
+    openModal('productModal');
+  });
+
+  document.getElementById('productForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('prodId').value || ('prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+    const item = {
+      id,
+      name: document.getElementById('prodName').value.trim(),
+      date: document.getElementById('prodDate').value,
+      location: document.getElementById('prodLocation').value,
+      photos: [...currentPhotos],
+      updatedAt: Date.now(),
+      pendingSync: true
     };
 
-    // Storage Keys
-    const LS_LEGACY_PRODUCTS = 'caduca2_products_v6';
-    const LS_API_KEY = 'caduca2_gemini_key';
-    const LS_MODEL = 'caduca2_gemini_model';
-    const LS_WARNING_DAYS = 'caduca2_warning_days';
-    const LS_FB_CONFIG = 'caduca2_fb_config';
+    await idbPut('productos', item);
+    await idbPut('pendingOps', { id, type: 'upsert', data: item });
 
-    // ==========================================
-    // Transparent Local IndexedDB Engine
-    // ==========================================
-    const IDB_NAME = 'Caduca2LocalDB';
-    const IDB_VERSION = 1;
-    const STORE_PRODUCTS = 'products';
-    const STORE_OUTBOX = 'outbox';
+    closeModal('productModal');
+    await renderProducts();
+    showToast('Guardado localmente');
 
-    function openLocalDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_PRODUCTS)) {
-            db.createObjectStore(STORE_PRODUCTS, { keyPath: 'id' });
-          }
-          if (!db.objectStoreNames.contains(STORE_OUTBOX)) {
-            db.createObjectStore(STORE_OUTBOX, { keyPath: 'opId', autoIncrement: true });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    if (navigator.onLine && fbDb) {
+      syncWithFirestore();
     }
+  });
 
-    async function idbGetAllProducts() {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PRODUCTS, 'readonly');
-        const req = tx.objectStore(STORE_PRODUCTS).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-    }
+  async function editProduct(id) {
+    const all = await idbGetAll('productos');
+    const item = all.find(x => x.id === id);
+    if (!item) return;
+    document.getElementById('productModalTitle').textContent = 'Editar producto';
+    document.getElementById('prodId').value = item.id;
+    document.getElementById('prodName').value = item.name;
+    document.getElementById('prodDate').value = item.date;
+    document.getElementById('prodLocation').value = item.location || 'Nevera';
+    currentPhotos = Array.isArray(item.photos) ? [...item.photos] : [];
+    renderPhotoPreviews();
+    openModal('productModal');
+  }
 
-    async function idbReplaceAllProducts(items) {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PRODUCTS, 'readwrite');
-        const store = tx.objectStore(STORE_PRODUCTS);
-        store.clear();
-        for (const item of items) {
-          store.put(item);
-        }
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+  async function deleteProduct(id) {
+    if (!confirm('¿Eliminar este producto?')) return;
+    await idbDelete('productos', id);
+    await idbPut('pendingOps', { id, type: 'delete' });
+    await renderProducts();
+    showToast('Producto eliminado');
+    if (navigator.onLine && fbDb) syncWithFirestore();
+  }
 
-    async function idbPutProduct(item) {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PRODUCTS, 'readwrite');
-        tx.objectStore(STORE_PRODUCTS).put(item);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+  // --- CÁLCULO DÍAS Y RENDER ---
+  function getDaysDiff(dateStr) {
+    if (!dateStr) return 999;
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const target = new Date(y, m - 1, d);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+  }
 
-    async function idbDeleteProduct(id) {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_PRODUCTS, 'readwrite');
-        tx.objectStore(STORE_PRODUCTS).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+  function formatDateES(dateStr) {
+    if (!dateStr || !dateStr.includes('-')) return dateStr;
+    const [y, m, d] = dateStr.split('-');
+    return `${d}/${m}/${y}`;
+  }
 
-    async function idbEnqueueOp(op) {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_OUTBOX, 'readwrite');
-        tx.objectStore(STORE_OUTBOX).add({ ...op, timestamp: Date.now() });
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+  async function renderProducts() {
+    const items = await idbGetAll('productos');
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const locFilter = document.getElementById('locationFilter').value;
 
-    async function idbGetOutbox() {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_OUTBOX, 'readonly');
-        const req = tx.objectStore(STORE_OUTBOX).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-    }
+    let expiredCount = 0;
+    let soonCount = 0;
 
-    async function idbDeleteOutboxOp(opId) {
-      const db = await openLocalDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_OUTBOX, 'readwrite');
-        tx.objectStore(STORE_OUTBOX).delete(opId);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    // Migrate any legacy localStorage items to IndexedDB transparently on first run
-    async function migrateLegacyLocalStorage() {
-      const raw = localStorage.getItem(LS_LEGACY_PRODUCTS);
-      if (!raw) return;
-      try {
-        const legacyItems = JSON.parse(raw);
-        if (Array.isArray(legacyItems) && legacyItems.length > 0) {
-          const current = await idbGetAllProducts();
-          if (current.length === 0) {
-            await idbReplaceAllProducts(legacyItems);
-          }
-        }
-        localStorage.removeItem(LS_LEGACY_PRODUCTS);
-      } catch {
-        // Ignore malformed legacy data
-      }
-    }
-
-    // App State
-    let products = [];
-    let currentUser = null;
-    let fbApp = null;
-    let fbAuth = null;
-    let fbDb = null;
-    let unsubscribeSnapshot = null;
-
-    let capturedImages = []; // Array of { aiBase64, colorThumbDataUrl, file }
-    let editingProductId = null;
-    let preservedEditPhotos = [];
-    let lastDeletedItem = null;
-    let undoTimer = null;
-    let deferredInstallPrompt = null;
-
-    const $ = (id) => document.getElementById(id);
-
-    // Register Service Worker for full Offline PWA support
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => {
-          console.warn('SW registration skipped:', err);
-        });
-      });
-    }
-
-    // PWA Install Prompt Handling (inside Settings)
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      $('installDesc').textContent = 'Tu navegador permite instalar Caduca2 como aplicación independiente a pantalla completa.';
+    items.forEach(it => {
+      const diff = getDaysDiff(it.date);
+      if (diff < 0) expiredCount++;
+      else if (diff <= 3) soonCount++;
     });
 
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      $('installAccordion').style.display = 'none';
-      showToast('Caduca2 instalada correctamente');
-    });
+    document.getElementById('countExpired').textContent = expiredCount;
+    document.getElementById('countSoon').textContent = soonCount;
+    document.getElementById('countAll').textContent = items.length;
 
-    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-      $('installAccordion').style.display = 'none';
+    const filtered = items
+      .filter(it => {
+        const diff = getDaysDiff(it.date);
+        if (activeFilter === 'expired' && diff >= 0) return false;
+        if (activeFilter === 'soon' && (diff < 0 || diff > 3)) return false;
+        if (locFilter && it.location !== locFilter) return false;
+        if (query && !it.name.toLowerCase().includes(query)) return false;
+        return true;
+      })
+      .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+
+    const listEl = document.getElementById('productList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">No hay productos en esta vista.<br><small>Pulsa <strong>+</strong> para añadir uno.</small></div>`;
+      return;
     }
 
-    $('btnInstallPwa').addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === 'accepted') {
-          deferredInstallPrompt = null;
-        }
-      } else {
-        showToast('En Chrome, pulsa el menú (⋮) > "Instalar aplicación" o "Añadir a pantalla de inicio"');
-      }
-    });
-
-    // Main Icon + Title Modal (Description & Instructions)
-    $('btnBrandInfo').addEventListener('click', () => $('infoModal').classList.add('open'));
-    $('btnCloseInfoModal').addEventListener('click', () => $('infoModal').classList.remove('open'));
-    $('btnOkInfoModal').addEventListener('click', () => $('infoModal').classList.remove('open'));
-    $('infoModal').addEventListener('click', (e) => {
-      if (e.target === $('infoModal')) $('infoModal').classList.remove('open');
-    });
-
-    // Photo Modal
-    $('btnClosePhotoModal').addEventListener('click', () => $('photoModal').classList.remove('open'));
-    $('photoModal').addEventListener('click', (e) => {
-      if (e.target === $('photoModal')) $('photoModal').classList.remove('open');
-    });
-
-    // Settings Panel Toggle
-    $('btnToggleSettings').addEventListener('click', () => {
-      const panel = $('settingsPanel');
-      panel.classList.toggle('open');
-      $('btnToggleSettings').classList.toggle('active-menu', panel.classList.contains('open'));
-    });
-
-    $('btnCloseSettings').addEventListener('click', () => {
-      $('settingsPanel').classList.remove('open');
-      $('btnToggleSettings').classList.remove('active-menu');
-    });
-
-    $('cloudStatusBtn').addEventListener('click', () => {
-      $('settingsPanel').classList.add('open');
-      $('btnToggleSettings').classList.add('active-menu');
-      const firstAcc = $('settingsPanel').querySelector('details');
-      if (firstAcc) firstAcc.open = true;
-    });
-
-    // Load Saved Preferences
-    function loadSettings() {
-      $('apiKeyInput').value = localStorage.getItem(LS_API_KEY) || '';
-      $('modelSelect').value = localStorage.getItem(LS_MODEL) || 'gemini-3.1-flash-lite';
-      $('warningDaysInput').value = localStorage.getItem(LS_WARNING_DAYS) || '3';
-      $('fbConfigInput').value = localStorage.getItem(LS_FB_CONFIG) || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
-      updateNotificationBellState();
-    }
-
-    $('btnSaveGemini').addEventListener('click', () => {
-      localStorage.setItem(LS_API_KEY, $('apiKeyInput').value.trim());
-      localStorage.setItem(LS_MODEL, $('modelSelect').value);
-      showToast('Ajustes de IA guardados');
-    });
-
-    $('btnSaveWarningDays').addEventListener('click', () => {
-      const val = Math.max(1, parseInt($('warningDaysInput').value, 10) || 3);
-      $('warningDaysInput').value = val;
-      localStorage.setItem(LS_WARNING_DAYS, String(val));
-      renderProducts();
-      showToast(`Preaviso fijado en ${val} días`);
-    });
-
-    // Notifications Bell Activator
-    function updateNotificationBellState() {
-      if (!('Notification' in window)) {
-        $('notifBtnLabel').textContent = 'No soportado';
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        $('notifBtnLabel').textContent = 'Campana activa';
-      } else if (Notification.permission === 'denied') {
-        $('notifBtnLabel').textContent = 'Bloqueadas en navegador';
-      } else {
-        $('notifBtnLabel').textContent = 'Activar campana';
-      }
-    }
-
-    $('btnEnableNotif').addEventListener('click', async () => {
-      if (!('Notification' in window)) {
-        showToast('Este navegador no soporta notificaciones');
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      updateNotificationBellState();
-      if (perm === 'granted') {
-        showToast('Notificaciones activadas');
-        checkExpiringNotifications(true);
-      } else {
-        showToast('Permiso de notificaciones no concedido');
-      }
-    });
-
-    function checkExpiringNotifications(forceTest = false) {
-      if (!('Notification' in window) || Notification.permission !== 'granted') return;
-      const warnDays = parseInt(localStorage.getItem(LS_WARNING_DAYS) || '3', 10);
-      const urgent = products.filter((p) => getDaysDiff(p.date) <= warnDays);
-      if (urgent.length > 0) {
-        new Notification('Caduca2 · Revisión de productos', {
-          body: `Tienes ${urgent.length} producto(s) caducados o próximos a caducar.`,
-          icon: './icon-192.png'
-        });
-      } else if (forceTest) {
-        new Notification('Caduca2 · Avisos activos', {
-          body: 'Te avisaremos cuando algún producto esté próximo a caducar.',
-          icon: './icon-192.png'
-        });
-      }
-    }
-
-    // Toast Helper
-    let toastTimeout = null;
-    function showToast(msg) {
-      const el = $('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 3000);
-    }
-
-    // Date Helpers
-    function getDaysDiff(dateStr) {
-      if (!dateStr) return 999;
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const target = new Date(y, m - 1, d);
-      target.setHours(0, 0, 0, 0);
-      return Math.round((target - today) / 86400000);
-    }
-
-    function formatDisplayDate(dateStr) {
-      if (!dateStr || !dateStr.includes('-')) return dateStr || '';
-      const [y, m, d] = dateStr.split('-');
-      return `${d}-${m}-${y}`;
-    }
-
-    // Load from Local IndexedDB
-    async function loadLocalProducts() {
-      try {
-        products = await idbGetAllProducts();
-      } catch {
-        products = [];
-      }
-      renderProducts();
-    }
-
-    // Transparent Bidirectional Sync (Local IndexedDB <-> Cloud Firestore)
-    async function syncLocalAndCloud() {
-      if (!currentUser || !fbDb || !navigator.onLine) return;
-
-      // 1. Flush any queued offline mutations (edits/deletes/adds done while offline)
-      const outbox = await idbGetOutbox();
-      let syncedCount = 0;
-
-      for (const op of outbox) {
-        try {
-          if (op.type === 'add') {
-            await addDoc(collection(fbDb, 'productos'), op.data);
-            if (op.localId) await idbDeleteProduct(op.localId);
-            await idbDeleteOutboxOp(op.opId);
-            syncedCount++;
-          } else if (op.type === 'update' && op.id && !op.id.startsWith('local_')) {
-            await updateDoc(doc(fbDb, 'productos', op.id), op.data);
-            await idbDeleteOutboxOp(op.opId);
-            syncedCount++;
-          } else if (op.type === 'delete' && op.id && !op.id.startsWith('local_')) {
-            await deleteDoc(doc(fbDb, 'productos', op.id));
-            await idbDeleteOutboxOp(op.opId);
-            syncedCount++;
-          } else {
-            await idbDeleteOutboxOp(op.opId);
-          }
-        } catch (err) {
-          console.warn('Pending sync op kept for retry:', err);
-        }
+    listEl.innerHTML = '';
+    filtered.forEach(item => {
+      const diff = getDaysDiff(item.date);
+      let badgeClass = 'badge-ok';
+      let badgeText = `${formatDateES(item.date)} (${diff} d)`;
+      if (diff < 0) {
+        badgeClass = 'badge-danger';
+        badgeText = `Caducado (${Math.abs(diff)} d)`;
+      } else if (diff === 0) {
+        badgeClass = 'badge-warn';
+        badgeText = '¡Caduca HOY!';
+      } else if (diff <= 3) {
+        badgeClass = 'badge-warn';
+        badgeText = diff === 1 ? 'Caduca mañana' : `En ${diff} días`;
       }
 
-      // 2. Also upload any local-only items created before logging in
-      const allLocal = await idbGetAllProducts();
-      const orphanLocals = allLocal.filter((p) => String(p.id).startsWith('local_'));
-      for (const item of orphanLocals) {
-        try {
-          const { id, ...cleanPayload } = item;
-          await addDoc(collection(fbDb, 'productos'), cleanPayload);
-          await idbDeleteProduct(id);
-          syncedCount++;
-        } catch (err) {
-          console.warn('Orphan local upload deferred:', err);
-        }
-      }
-
-      if (syncedCount > 0) {
-        showToast(`${syncedCount} cambio(s) locales sincronizados con la nube`);
-      }
-    }
-
-    window.addEventListener('online', () => {
-      updateCloudIndicator();
-      syncLocalAndCloud();
-    });
-    window.addEventListener('offline', () => updateCloudIndicator());
-
-    // Firebase Initialization & Auth
-    function parseFirebaseConfig(raw) {
-      const cleaned = raw
-        .replace(/\/\/.*$/gm, '')
-        .replace(/const\s+firebaseConfig\s*=\s*/g, '')
-        .replace(/;\s*$/, '')
-        .trim();
-      try {
-        return JSON.parse(cleaned);
-      } catch {
-        const obj = {};
-        const regex = /([a-zA-Z0-9_]+)\s*:\s*["']([^"']+)["']/g;
-        let match;
-        while ((match = regex.exec(cleaned)) !== null) {
-          obj[match[1]] = match[2];
-        }
-        return obj.apiKey ? obj : DEFAULT_FIREBASE_CONFIG;
-      }
-    }
-
-    function updateCloudIndicator() {
-      const btn = $('cloudStatusBtn');
-      const syncLabel = $('syncModeLabel');
-      const online = navigator.onLine;
-
-      if (currentUser && fbDb && online) {
-        btn.className = 'icon-badge-btn cloud-online';
-        btn.title = `Nube + BD local sincronizadas (${currentUser.email})`;
-        syncLabel.textContent = 'Nube + BD local al día';
-      } else if (currentUser && !online) {
-        btn.className = 'icon-badge-btn cloud-offline';
-        btn.title = 'Offline · Guardando en BD local (se sincronizará al volver la red)';
-        syncLabel.textContent = 'BD local (sincronización pendiente)';
-      } else {
-        btn.className = 'icon-badge-btn cloud-offline';
-        btn.title = 'BD local IndexedDB activa · Inicia sesión en ajustes para nube';
-        syncLabel.textContent = 'BD local (IndexedDB)';
-      }
-    }
-
-    function initFirebase() {
-      try {
-        const cfgStr = localStorage.getItem(LS_FB_CONFIG) || JSON.stringify(DEFAULT_FIREBASE_CONFIG);
-        const cfg = parseFirebaseConfig(cfgStr);
-        fbApp = initializeApp(cfg);
-        fbAuth = getAuth(fbApp);
-
-        // Enable Firestore native IndexedDB persistent cache
-        try {
-          fbDb = initializeFirestore(fbApp, {
-            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-          });
-        } catch {
-          fbDb = initializeFirestore(fbApp, {});
-        }
-
-        onAuthStateChanged(fbAuth, async (user) => {
-          currentUser = user;
-          updateCloudIndicator();
-
-          if (user) {
-            $('userNameText').textContent = user.displayName || 'Usuario Google';
-            $('userEmailText').textContent = user.email || '';
-            if (user.photoURL) {
-              $('userAvatar').innerHTML = `<img src="${user.photoURL}" alt="Avatar" />`;
-            } else {
-              $('userAvatar').textContent = (user.email || 'G')[0].toUpperCase();
-            }
-            $('btnGoogleLogin').style.display = 'none';
-            $('btnGoogleLogout').style.display = 'inline-flex';
-            await syncLocalAndCloud();
-            subscribeFirestore();
-          } else {
-            $('userNameText').textContent = 'Sin sesión iniciada';
-            $('userEmailText').textContent = 'Base de datos local IndexedDB activa';
-            $('userAvatar').textContent = 'G';
-            $('btnGoogleLogin').style.display = 'inline-flex';
-            $('btnGoogleLogout').style.display = 'none';
-            if (unsubscribeSnapshot) {
-              unsubscribeSnapshot();
-              unsubscribeSnapshot = null;
-            }
-            await loadLocalProducts();
-          }
-        });
-      } catch (err) {
-        console.warn('Firebase init fallback to local IndexedDB:', err);
-        loadLocalProducts();
-      }
-    }
-
-    function subscribeFirestore() {
-      if (!fbDb) return;
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-
-      const q = query(collection(fbDb, 'productos'), orderBy('date', 'asc'));
-      unsubscribeSnapshot = onSnapshot(
-        q,
-        async (snapshot) => {
-          const cloudItems = [];
-          snapshot.forEach((docSnap) => {
-            cloudItems.push({ id: docSnap.id, ...docSnap.data() });
-          });
-          // Mirror every cloud change transparently into local IndexedDB
-          const localPending = (await idbGetAllProducts()).filter((p) => String(p.id).startsWith('local_'));
-          products = [...cloudItems, ...localPending];
-          await idbReplaceAllProducts(products);
-          renderProducts();
-        },
-        async (error) => {
-          console.warn('Firestore snapshot offline, serving from IndexedDB:', error);
-          await loadLocalProducts();
-        }
-      );
-    }
-
-    $('btnGoogleLogin').addEventListener('click', async () => {
-      if (!fbAuth) return;
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(fbAuth, provider);
-        showToast('Sesión iniciada con Google');
-      } catch (err) {
-        showToast('Error al iniciar sesión: ' + (err.code || err.message));
-      }
-    });
-
-    $('btnGoogleLogout').addEventListener('click', async () => {
-      if (!fbAuth) return;
-      await signOut(fbAuth);
-      showToast('Sesión cerrada');
-    });
-
-    $('btnSaveFbConfig').addEventListener('click', () => {
-      localStorage.setItem(LS_FB_CONFIG, $('fbConfigInput').value.trim());
-      showToast('Configuración guardada. Recargando...');
-      setTimeout(() => location.reload(), 700);
-    });
-
-    // Image Compression (AI analysis version + compact color JPEG for DB storage)
-    function processImageFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const aiMax = 768;
-            let aw = img.width, ah = img.height;
-            if (aw > aiMax || ah > aiMax) {
-              if (aw > ah) { ah = Math.round((ah * aiMax) / aw); aw = aiMax; }
-              else { aw = Math.round((aw * aiMax) / ah); ah = aiMax; }
-            }
-            const cAi = document.createElement('canvas');
-            cAi.width = aw; cAi.height = ah;
-            cAi.getContext('2d').drawImage(img, 0, 0, aw, ah);
-            const aiBase64 = cAi.toDataURL('image/jpeg', 0.78).split(',')[1];
-
-            const thMax = 340;
-            let tw = img.width, th = img.height;
-            if (tw > thMax || th > thMax) {
-              if (tw > th) { th = Math.round((th * thMax) / tw); tw = thMax; }
-              else { tw = Math.round((tw * thMax) / th); th = thMax; }
-            }
-            const cTh = document.createElement('canvas');
-            cTh.width = tw; cTh.height = th;
-            cTh.getContext('2d').drawImage(img, 0, 0, tw, th);
-            const colorThumbDataUrl = cTh.toDataURL('image/jpeg', 0.62);
-
-            resolve({ aiBase64, colorThumbDataUrl, file });
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleSelectedFiles(fileList) {
-      if (!fileList || fileList.length === 0) return;
-      const slotsLeft = 3 - capturedImages.length;
-      if (slotsLeft <= 0) {
-        showToast('Máximo 3 fotos por producto');
-        return;
-      }
-      const toProcess = Array.from(fileList).slice(0, slotsLeft);
-      for (const f of toProcess) {
-        try {
-          const processed = await processImageFile(f);
-          capturedImages.push(processed);
-        } catch (err) {
-          console.error('Error procesando imagen:', err);
-        }
-      }
-      renderCapturedThumbs();
-      $('previewCard').classList.add('visible');
-      const modeABox = $('previewCard').querySelector('.mode-box');
-      modeABox.insertAdjacentElement('afterend', $('productForm'));
-    }
-
-    function renderCapturedThumbs() {
-      const strip = $('thumbsStrip');
-      strip.innerHTML = '';
-      capturedImages.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = 'thumb-wrap';
-        div.innerHTML = `
-          <img src="${item.colorThumbDataUrl}" alt="Foto ${idx + 1}" />
-          <button type="button" class="thumb-remove" data-idx="${idx}" title="Quitar foto">×</button>
-        `;
-        strip.appendChild(div);
-      });
-
-      strip.querySelectorAll('.thumb-remove').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.idx);
-          capturedImages.splice(i, 1);
-          if (capturedImages.length === 0) {
-            resetCaptureAndForm();
-          } else {
-            renderCapturedThumbs();
-          }
-        });
-      });
-
-      $('extraPhotoActions').style.display = capturedImages.length < 3 ? 'flex' : 'none';
-    }
-
-    // Capture Buttons
-    $('btnCamera').addEventListener('click', () => {
-      $('inputCamera').value = '';
-      $('inputCamera').click();
-    });
-    $('btnGallery').addEventListener('click', () => {
-      $('inputGallery').value = '';
-      $('inputGallery').click();
-    });
-    $('btnAddMoreCamera').addEventListener('click', () => {
-      $('inputCamera').value = '';
-      $('inputCamera').click();
-    });
-    $('btnAddMoreGallery').addEventListener('click', () => {
-      $('inputGallery').value = '';
-      $('inputGallery').click();
-    });
-
-    $('inputCamera').addEventListener('change', (e) => handleSelectedFiles(e.target.files));
-    $('inputGallery').addEventListener('change', (e) => handleSelectedFiles(e.target.files));
-
-    $('btnManual').addEventListener('click', () => {
-      editingProductId = null;
-      preservedEditPhotos = [];
-      capturedImages = [];
-      $('previewCard').classList.remove('visible');
-      $('formHeading').textContent = 'Nuevo producto (Manual)';
-      $('prodName').value = '';
-      $('prodDate').value = new Date().toISOString().split('T')[0];
-      $('prodLoc').value = '';
-      $('manualFormHost').appendChild($('productForm'));
-      $('productForm').classList.add('visible');
-      $('prodName').focus();
-    });
-
-    function resetCaptureAndForm() {
-      capturedImages = [];
-      editingProductId = null;
-      preservedEditPhotos = [];
-      $('thumbsStrip').innerHTML = '';
-      $('previewCard').classList.remove('visible');
-      $('productForm').classList.remove('visible');
-      $('statusLog').classList.remove('visible');
-      $('statusLog').textContent = '';
-      $('prodName').value = '';
-      $('prodDate').value = '';
-      $('prodLoc').value = '';
-    }
-
-    $('btnCancelForm').addEventListener('click', resetCaptureAndForm);
-
-    // Mode A: Gemini API Multi-Image Analysis with Failover
-    $('btnAnalyzeModeA').addEventListener('click', async () => {
-      if (capturedImages.length === 0) return;
-      const apiKey = (localStorage.getItem(LS_API_KEY) || $('apiKeyInput').value).trim();
-      if (!apiKey) {
-        showToast('Configura tu API Key de Gemini en Ajustes o usa Modo B / Manual');
-        $('settingsPanel').classList.add('open');
-        return;
-      }
-      if (!navigator.onLine) {
-        showToast('Sin conexión a internet: usa el botón Manual para guardar offline');
-        return;
-      }
-
-      const preferredModel = localStorage.getItem(LS_MODEL) || 'gemini-3.1-flash-lite';
-      const fallbackModels = [preferredModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite'].filter(
-        (v, i, a) => a.indexOf(v) === i
-      );
-
-      const logEl = $('statusLog');
-      logEl.classList.add('visible');
-      const startTime = Date.now();
-      const timerInterval = setInterval(() => {
-        const sec = ((Date.now() - startTime) / 1000).toFixed(1);
-        logEl.textContent = `Analizando ${capturedImages.length} imagen(es) con IA... (${sec}s)`;
-      }, 200);
-
-      const todayStr = new Date().toISOString().split('T')[0];
-      const promptText = `Analiza estas imágenes de un producto (pueden mostrar el envase por un lado y la fecha de caducidad o consumo preferente por otro). Fecha actual de referencia: ${todayStr}. Devuelve ÚNICAMENTE un objeto JSON válido con este formato exacto, sin markdown ni texto adicional: {"name":"Nombre breve y claro del producto en español","date":"YYYY-MM-DD","location":"Nevera o Despensa o Congelador"}. Si solo aparece mes y año (ej. 05/2027), usa el último día de ese mes. Si no hay fecha legible, deja "date":"".`;
-
-      const parts = [{ text: promptText }];
-      capturedImages.forEach((imgObj) => {
-        parts.push({
-          inlineData: {
-            mimeType: 'image/jpeg',
-            data: imgObj.aiBase64
-          }
-        });
-      });
-
-      let successData = null;
-      let lastError = '';
-
-      for (const model of fallbackModels) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 22000);
-
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              signal: controller.signal,
-              body: JSON.stringify({
-                contents: [{ parts }],
-                generationConfig: { temperature: 0.1 }
-              })
-            }
-          );
-          clearTimeout(timeoutId);
-
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            throw new Error(errJson.error?.message || `HTTP ${res.status}`);
-          }
-
-          const data = await res.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-          if (!jsonMatch) throw new Error('Respuesta sin JSON válido');
-          successData = JSON.parse(jsonMatch[0]);
-          break;
-        } catch (err) {
-          lastError = `${model}: ${err.message}`;
-        }
-      }
-
-      clearInterval(timerInterval);
-
-      if (successData) {
-        logEl.textContent = `Detección completada en ${((Date.now() - startTime) / 1000).toFixed(1)}s. Revisa y guarda.`;
-        $('formHeading').textContent = 'Producto detectado por IA';
-        $('prodName').value = successData.name || '';
-        $('prodDate').value = successData.date || '';
-        $('prodLoc').value = successData.location || 'Nevera';
-        $('productForm').classList.add('visible');
-      } else {
-        logEl.textContent = `No se pudo completar automáticamente (${lastError}). Puedes rellenar los datos abajo.`;
-        $('formHeading').textContent = 'Completar datos manualmente';
-        $('productForm').classList.add('visible');
-      }
-    });
-
-    // Mode B: Share to external Gemini App & Paste JSON
-    $('btnShareModeB').addEventListener('click', async () => {
-      const prompt = 'Extrae el nombre del producto, fecha de caducidad (YYYY-MM-DD) y ubicación sugerida (Nevera/Despensa/Congelador) en JSON: {"name":"","date":"","location":""}';
-      try {
-        const files = capturedImages.map((c) => c.file).filter(Boolean);
-        if (navigator.canShare && files.length > 0 && navigator.canShare({ files })) {
-          await navigator.share({
-            title: 'Analizar caducidad',
-            text: prompt,
-            files
-          });
-        } else {
-          await navigator.clipboard.writeText(prompt);
-          showToast('Prompt copiado. Compártelo junto a la foto en tu app Gemini');
-        }
-      } catch (err) {
-        console.warn('Share cancelled or unsupported:', err);
-      }
-    });
-
-    $('btnPasteModeB').addEventListener('click', async () => {
-      try {
-        const clip = await navigator.clipboard.readText();
-        const match = clip.match(/\{[\s\S]*\}/);
-        if (!match) {
-          showToast('No se encontró JSON válido en el portapapeles');
-          return;
-        }
-        const parsed = JSON.parse(match[0]);
-        $('formHeading').textContent = 'Datos pegados de Gemini';
-        $('prodName').value = parsed.name || '';
-        $('prodDate').value = parsed.date || '';
-        $('prodLoc').value = parsed.location || 'Nevera';
-        $('productForm').classList.add('visible');
-        showToast('Datos cargados correctamente');
-      } catch {
-        showToast('Permite acceso al portapapeles o pega los datos manualmente');
-      }
-    });
-
-    // Save Product (Always writes to Local IndexedDB first + Cloud sync)
-    $('btnSaveProduct').addEventListener('click', async () => {
-      const name = $('prodName').value.trim();
-      const date = $('prodDate').value;
-      const location = $('prodLoc').value.trim() || 'Despensa';
-
-      if (!name || !date) {
-        showToast('Introduce el nombre y la fecha de caducidad');
-        return;
-      }
-
-      const newPhotos = capturedImages.length > 0
-        ? capturedImages.map((c) => c.colorThumbDataUrl)
-        : preservedEditPhotos;
-
-      const payload = {
-        name,
-        date,
-        location,
-        photos: newPhotos,
-        updatedAt: Date.now()
-      };
-
-      const isEditing = Boolean(editingProductId);
-      const targetId = editingProductId;
-
-      resetCaptureAndForm();
-
-      if (isEditing) {
-        const updatedRecord = { id: targetId, ...payload };
-        const idx = products.findIndex((p) => p.id === targetId);
-        if (idx !== -1) products[idx] = updatedRecord;
-        await idbPutProduct(updatedRecord);
-        renderProducts();
-
-        if (currentUser && fbDb && !String(targetId).startsWith('local_')) {
-          if (navigator.onLine) {
-            try {
-              await updateDoc(doc(fbDb, 'productos', targetId), payload);
-              showToast('Actualizado en BD local y nube');
-            } catch {
-              await idbEnqueueOp({ type: 'update', id: targetId, data: payload });
-              showToast('Actualizado en BD local (pendiente de red)');
-            }
-          } else {
-            await idbEnqueueOp({ type: 'update', id: targetId, data: payload });
-            showToast('Actualizado en BD local (pendiente de red)');
-          }
-        } else {
-          showToast('Guardado en BD local');
-        }
-      } else {
-        const localTempId = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-        const newItem = { id: localTempId, ...payload };
-        products.push(newItem);
-        await idbPutProduct(newItem);
-        renderProducts();
-
-        if (currentUser && fbDb) {
-          if (navigator.onLine) {
-            try {
-              await addDoc(collection(fbDb, 'productos'), payload);
-              await idbDeleteProduct(localTempId);
-              showToast('Guardado en BD local y nube');
-            } catch {
-              await idbEnqueueOp({ type: 'add', localId: localTempId, data: payload });
-              showToast('Guardado en BD local (pendiente de red)');
-            }
-          } else {
-            await idbEnqueueOp({ type: 'add', localId: localTempId, data: payload });
-            showToast('Guardado en BD local (pendiente de red)');
-          }
-        } else {
-          showToast('Guardado en BD local');
-        }
-      }
-    });
-
-    // Edit Product
-    function startEditProduct(product) {
-      editingProductId = product.id;
-      preservedEditPhotos = Array.isArray(product.photos) ? [...product.photos] : [];
-      capturedImages = [];
-      $('previewCard').classList.remove('visible');
-      $('formHeading').textContent = 'Editando producto';
-      $('prodName').value = product.name || '';
-      $('prodDate').value = product.date || '';
-      $('prodLoc').value = product.location || '';
-      $('manualFormHost').appendChild($('productForm'));
-      $('productForm').classList.add('visible');
-      $('productForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-
-    // Delete with Undo (Supports both button click and left-swipe gesture)
-    async function deleteProductWithUndo(product) {
-      lastDeletedItem = { ...product };
-      products = products.filter((p) => p.id !== product.id);
-      await idbDeleteProduct(product.id);
-      renderProducts();
-
-      $('undoText').textContent = `"${product.name}" eliminado`;
-      $('undoBar').classList.add('show');
-      clearTimeout(undoTimer);
-      undoTimer = setTimeout(() => {
-        $('undoBar').classList.remove('show');
-        lastDeletedItem = null;
-      }, 6000);
-
-      if (currentUser && fbDb && !String(product.id).startsWith('local_')) {
-        if (navigator.onLine) {
-          try {
-            await deleteDoc(doc(fbDb, 'productos', product.id));
-          } catch {
-            await idbEnqueueOp({ type: 'delete', id: product.id });
-          }
-        } else {
-          await idbEnqueueOp({ type: 'delete', id: product.id });
-        }
-      }
-    }
-
-    $('btnUndoDelete').addEventListener('click', async () => {
-      if (!lastDeletedItem) return;
-      const itemToRestore = { ...lastDeletedItem };
-      lastDeletedItem = null;
-      $('undoBar').classList.remove('show');
-      clearTimeout(undoTimer);
-
-      const { id, ...dataWithoutId } = itemToRestore;
-      if (currentUser && fbDb && navigator.onLine) {
-        try {
-          await addDoc(collection(fbDb, 'productos'), dataWithoutId);
-          showToast('Producto restaurado en nube y BD local');
-        } catch {
-          await idbPutProduct(itemToRestore);
-          products.push(itemToRestore);
-          renderProducts();
-          showToast('Producto restaurado en BD local');
-        }
-      } else {
-        const localRestoreId = String(id).startsWith('local_') ? id : 'local_' + Date.now();
-        const restored = { id: localRestoreId, ...dataWithoutId };
-        await idbPutProduct(restored);
-        products.push(restored);
-        renderProducts();
-        if (currentUser && fbDb) {
-          await idbEnqueueOp({ type: 'add', localId: localRestoreId, data: dataWithoutId });
-        }
-        showToast('Producto restaurado en BD local');
-      }
-    });
-
-    // Calendar (.ics) Export per Product
-    function downloadIcsReminder(product) {
-      const warnDays = parseInt(localStorage.getItem(LS_WARNING_DAYS) || '3', 10);
-      const [y, m, d] = product.date.split('-').map(Number);
-      const expDate = new Date(y, m - 1, d);
-      expDate.setDate(expDate.getDate() - warnDays);
-      const alarmDate = expDate.getFullYear() +
-        String(expDate.getMonth() + 1).padStart(2, '0') +
-        String(expDate.getDate()).padStart(2, '0');
-      const expCompact = product.date.replace(/-/g, '');
-
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Caduca2//ES',
-        'BEGIN:VEVENT',
-        `UID:caduca2-${Date.now()}@app`,
-        `DTSTAMP:${expCompact}T090000Z`,
-        `DTSTART;VALUE=DATE:${alarmDate}`,
-        `SUMMARY:Caduca pronto: ${product.name}`,
-        `DESCRIPTION:El producto "${product.name}" (${product.location || ''}) caduca el ${formatDisplayDate(product.date)}.`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `caduca2-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // Open Product Photos Modal
-    function openProductPhotos(product) {
-      if (!product.photos || product.photos.length === 0) return;
-      $('photoModalTitle').textContent = product.name;
-      $('photoModalSub').textContent = `Caduca: ${formatDisplayDate(product.date)} · ${product.location || ''}`;
-      const grid = $('photoModalGrid');
-      grid.innerHTML = '';
-      product.photos.forEach((src, i) => {
-        const img = document.createElement('img');
-        img.src = src;
-        img.alt = `${product.name} foto ${i + 1}`;
-        grid.appendChild(img);
-      });
-      $('photoModal').classList.add('open');
-    }
-
-    // Render Product List
-    function renderProducts() {
-      const listEl = $('productList');
-      const term = $('searchInput').value.trim().toLowerCase();
-      const warnDays = parseInt(localStorage.getItem(LS_WARNING_DAYS) || '3', 10);
-
-      const sorted = [...products]
-        .filter((p) => {
-          if (!term) return true;
-          return (
-            (p.name || '').toLowerCase().includes(term) ||
-            (p.location || '').toLowerCase().includes(term)
-          );
-        })
-        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-
-      $('countLabel').textContent = `${sorted.length} ${sorted.length === 1 ? 'producto' : 'productos'}`;
-      listEl.innerHTML = '';
-
-      if (sorted.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">No hay productos registrados.<br/>Pulsa <strong>Cámara</strong>, <strong>Galería</strong> o <strong>Manual</strong> para empezar.</div>`;
-        return;
-      }
-
-      sorted.forEach((prod) => {
-        const diff = getDaysDiff(prod.date);
-        let pillClass = 'days-ok';
-        let pillText = `En ${diff} días`;
-        if (diff < 0) {
-          pillClass = 'days-expired';
-          pillText = `Caducado (${Math.abs(diff)}d)`;
-        } else if (diff === 0) {
-          pillClass = 'days-expired';
-          pillText = 'Caduca hoy';
-        } else if (diff === 1) {
-          pillClass = 'days-warn';
-          pillText = 'Mañana';
-        } else if (diff <= warnDays) {
-          pillClass = 'days-warn';
-          pillText = `En ${diff} días`;
-        }
-
-        const hasPhotos = Array.isArray(prod.photos) && prod.photos.length > 0;
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'swipe-wrapper';
-        wrapper.innerHTML = `
-          <div class="swipe-bg">
-            <span>Eliminar</span>
+      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
+      const thumbHtml = hasPhoto
+        ? `<img class="product-thumb" src="${item.photos[0]}" alt="${item.name}" />`
+        : `<div class="product-thumb">🥫</div>`;
+
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        ${thumbHtml}
+        <div class="product-info">
+          <h3 class="product-title">${escapeHtml(item.name)}</h3>
+          <div class="product-meta">
+            <span class="badge ${badgeClass}">${badgeText}</span>
+            <span class="badge badge-loc">${escapeHtml(item.location || 'Nevera')}</span>
+            ${item.pendingSync ? '<span class="badge badge-sync">Pendiente nube</span>' : ''}
           </div>
-          <div class="product-card">
-            <div class="card-left">
-              <div class="product-name">${escapeHtml(prod.name)}</div>
-              <div class="product-meta-line">
-                <span>${formatDisplayDate(prod.date)}</span>
-                <span class="days-pill ${pillClass}">${pillText}</span>
-              </div>
-            </div>
-            <div class="card-right">
-              <div class="card-actions-row">
-                ${hasPhotos ? `
-                  <button type="button" class="mini-icon-btn act-photo" title="Ver fotos (${prod.photos.length})">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                  </button>` : ''}
-                <button type="button" class="mini-icon-btn act-edit" title="Editar">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </button>
-                <button type="button" class="mini-icon-btn act-cal" title="Añadir aviso al calendario">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                </button>
-                <button type="button" class="mini-icon-btn del act-del" title="Borrar producto">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                </button>
-              </div>
-              <div class="product-loc-right">${escapeHtml(prod.location || '')}</div>
-            </div>
-          </div>
-        `;
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn edit" title="Editar">✏️</button>
+          <button class="icon-btn del" title="Eliminar">🗑️</button>
+        </div>
+      `;
 
-        const card = wrapper.querySelector('.product-card');
-
-        if (hasPhotos) {
-          wrapper.querySelector('.act-photo').addEventListener('click', () => openProductPhotos(prod));
-        }
-        wrapper.querySelector('.act-edit').addEventListener('click', () => startEditProduct(prod));
-        wrapper.querySelector('.act-cal').addEventListener('click', () => downloadIcsReminder(prod));
-        wrapper.querySelector('.act-del').addEventListener('click', () => deleteProductWithUndo(prod));
-
-        // Swipe Left Gesture to Delete
-        let startX = 0;
-        let currentX = 0;
-        let swiping = false;
-
-        card.addEventListener('touchstart', (e) => {
-          startX = e.touches[0].clientX;
-          currentX = startX;
-          swiping = true;
-          card.style.transition = 'none';
-        }, { passive: true });
-
-        card.addEventListener('touchmove', (e) => {
-          if (!swiping) return;
-          currentX = e.touches[0].clientX;
-          const deltaX = currentX - startX;
-          if (deltaX < 0) {
-            card.style.transform = `translateX(${Math.max(deltaX, -140)}px)`;
-          }
-        }, { passive: true });
-
-        card.addEventListener('touchend', () => {
-          if (!swiping) return;
-          swiping = false;
-          card.style.transition = 'transform 0.2s ease';
-          const deltaX = currentX - startX;
-          if (deltaX < -85) {
-            card.style.transform = 'translateX(-100%)';
-            setTimeout(() => deleteProductWithUndo(prod), 160);
-          } else {
-            card.style.transform = 'translateX(0)';
-          }
+      if (hasPhoto) {
+        card.querySelector('.product-thumb').addEventListener('click', () => {
+          document.getElementById('viewerTitle').textContent = item.name;
+          document.getElementById('viewerImg').src = item.photos[0];
+          openModal('photoViewerModal');
         });
+      }
+      card.querySelector('.edit').addEventListener('click', () => editProduct(item.id));
+      card.querySelector('.del').addEventListener('click', () => deleteProduct(item.id));
+      listEl.appendChild(card);
+    });
+  }
 
-        listEl.appendChild(wrapper);
-      });
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  }
+
+  // Filtros
+  document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      activeFilter = card.dataset.filter;
+      renderProducts();
+    });
+  });
+  document.getElementById('searchInput').addEventListener('input', renderProducts);
+  document.getElementById('locationFilter').addEventListener('change', renderProducts);
+
+  // --- EXPORTAR / IMPORTAR JSON ---
+  document.getElementById('btnExportJson').addEventListener('click', async () => {
+    closeMenu();
+    const items = await idbGetAll('productos');
+    const clean = items.map(({ pendingSync, ...rest }) => rest);
+    const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `caduca2_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    showToast(`Exportados ${clean.length} productos`);
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    closeMenu();
+    document.getElementById('importFileInput').click();
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const arr = JSON.parse(text);
+      if (!Array.isArray(arr)) throw new Error('El archivo debe contener un array JSON de productos.');
+      for (const raw of arr) {
+        const id = raw.id || ('prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+        const item = {
+          id,
+          name: raw.name || raw.nombre || 'Producto importado',
+          date: raw.date || raw.fechaCaducidad || '',
+          location: raw.location || raw.ubicacion || 'Nevera',
+          photos: Array.isArray(raw.photos) ? raw.photos : [],
+          updatedAt: raw.updatedAt || Date.now(),
+          pendingSync: true
+        };
+        await idbPut('productos', item);
+        await idbPut('pendingOps', { id, type: 'upsert', data: item });
+      }
+      await renderProducts();
+      showToast(`Importados ${arr.length} productos`);
+      if (navigator.onLine && fbDb) syncWithFirestore();
+    } catch (err) {
+      alert('Error al importar JSON: ' + err.message);
+    } finally {
+      e.target.value = '';
     }
+  });
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    $('searchInput').addEventListener('input', renderProducts);
-
-    // JSON Backup Export & Import
-    $('btnExportJson').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(products, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `caduca2-backup-${new Date().toISOString().split('T')[0]}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Copia JSON exportada');
-    });
-
-    $('btnImportJson').addEventListener('click', () => {
-      $('importJsonFile').value = '';
-      $('importJsonFile').click();
-    });
-
-    $('importJsonFile').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const imported = JSON.parse(ev.target.result);
-          if (!Array.isArray(imported)) throw new Error('Formato inválido');
-          for (const item of imported) {
-            const cleanItem = {
-              name: item.name || 'Producto',
-              date: item.date || new Date().toISOString().split('T')[0],
-              location: item.location || 'Despensa',
-              photos: Array.isArray(item.photos) ? item.photos : [],
-              updatedAt: Date.now()
-            };
-            if (currentUser && fbDb && navigator.onLine) {
-              await addDoc(collection(fbDb, 'productos'), cleanItem);
-            } else {
-              const localId = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-              const rec = { id: localId, ...cleanItem };
-              await idbPutProduct(rec);
-              products.push(rec);
-            }
-          }
-          renderProducts();
-          showToast(`Importados ${imported.length} productos`);
-        } catch {
-          showToast('Error al leer el archivo JSON');
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // Boot Sequence
-    (async () => {
-      loadSettings();
-      await migrateLegacyLocalStorage();
-      await loadLocalProducts();
-      initFirebase();
-      setTimeout(() => checkExpiringNotifications(false), 1800);
-    })();
-  </script>
+  // --- ARRANQUE ---
+  (async () => {
+    await initIDB();
+    updateNetStatus();
+    const savedEmail = localStorage.getItem('caduca2_sub_email');
+    if (savedEmail) document.getElementById('subEmail').value = savedEmail;
+    initFirebase();
+    await renderProducts();
+  })();
+})();
+</script>
 </body>
 </html>

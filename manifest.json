@@ -1,13 +1,13 @@
 {
-  "name": "Caduca2 — Control de Caducidades",
+  "name": "Caduca2 - Control de Caducidades",
   "short_name": "Caduca2",
-  "description": "Control inteligente de fechas de caducidad con reconocimiento por IA, base de datos local offline y sincronización en la nube.",
+  "description": "Gestión inteligente de fechas de caducidad con modo offline, sincronización Google/Firestore y avisos diarios por correo.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1565c0",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -20,12 +20,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
