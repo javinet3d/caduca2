@@ -1,36 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1565c0" />
-  <meta name="description" content="Caduca2: Control de caducidades de alimentos con modo offline, sincronización en la nube y alertas diarias por correo." />
-  <title>Caduca2 - Control de Caducidades</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Caduca2">
+  <title>Caduca2</title>
+  <!-- Favicon, Apple Touch Icon y Manifest PWA (Material Design 3) -->
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <!-- Tipografía Inter / Google Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Paleta clara minimalista estilo Google Gemini / Material Design 3 */
     :root {
-      --primary: #1565c0;
-      --primary-dark: #0d47a1;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --danger: #d32f2f;
-      --danger-bg: #ffebee;
-      --warn: #ed6c02;
-      --warn-bg: #fff3e0;
-      --ok: #2e7d32;
-      --ok-bg: #e8f5e9;
-      --border: #e5e7eb;
-      --radius: 14px;
-      --container-max: 720px;
+      --bg: #ffffff;
+      --surface: #f8fafd;
+      --surface-container: #f0f4f9;
+      --surface-hover: #e8eef6;
+      --input-bg: #ffffff;
+      --text: #1f1f1f;
+      --text-muted: #5f6368;
+      --icon-gray: #5f6368;
+      --border: #e3e8ee;
+      --border-strong: #d2d9e2;
+
+      /* Acentos Google / Gemini */
+      --primary: #1a73e8;
+      --primary-dark: #0b57d0;
+      --primary-soft: #e8f0fe;
+      --gemini-gradient: linear-gradient(135deg, #1a73e8 0%, #4285f4 55%, #669df6 100%);
+      --gemini-subtle-bg: linear-gradient(135deg, #f3f7fe 0%, #eef3fc 100%);
+
+      /* Estados semánticos pastel */
+      --success: #137333;
+      --success-bg: #e6f4ea;
+      --success-border: #ceead6;
+
+      --warning: #b06000;
+      --warning-bg: #fef7e0;
+      --warning-border: #feefc3;
+
+      --danger: #c5221f;
+      --danger-solid: #d93025;
+      --danger-bg: #fce8e6;
+      --danger-border: #fad2cf;
+
+      --purple: #673ab7;
+      --purple-bg: #f3e8fd;
+      --purple-border: #e4cffa;
+
+      --shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.06);
+      --shadow-sm: 0 2px 8px rgba(60, 64, 67, 0.08);
+      --shadow-md: 0 6px 20px rgba(60, 64, 67, 0.12);
+      --shadow-lg: 0 12px 32px rgba(60, 64, 67, 0.18);
     }
-    *, *::before, *::after {
+
+    * {
       box-sizing: border-box;
+      font-family: 'Google Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
     html, body {
       width: 100%;
       max-width: 100%;
@@ -38,1204 +76,3944 @@
       margin: 0;
       padding: 0;
     }
+
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding: 0 14px 96px 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Header alineado con el contenedor principal */
-    header {
+    .app-container {
       width: 100%;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Iconos SVG inline estandarizados */
+    .m-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .m-icon-sm {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* 1. Barra superior ultra limpia (Material Design 3) */
+    header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
-    }
-    .header-inner {
-      width: 100%;
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 12px 16px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      padding: 12px 2px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(227, 232, 238, 0.75);
     }
-    .brand {
+
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
       cursor: pointer;
       user-select: none;
-      min-width: 0;
-      flex: 1;
+      border-radius: 12px;
+      padding: 2px 6px 2px 2px;
+      transition: background-color 0.15s ease;
     }
-    .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-      transition: transform 0.15s ease;
+    .brand-group:hover {
+      background: var(--surface-container);
     }
-    .brand:active img { transform: scale(0.94); }
-    .brand-text {
-      min-width: 0;
-    }
-    .brand-text h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      display: flex;
+
+    .brand-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
       white-space: nowrap;
     }
-    .brand-text small {
-      display: block;
-      font-size: 0.74rem;
-      opacity: 0.88;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
-    .status-pill {
-      font-size: 0.72rem;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.18);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
+
+    /* Indicador único de nube en cabecera */
+    .cloud-status-icon {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: #4ade80;
-      flex-shrink: 0;
-    }
-    .dot.offline { background: #fbbf24; }
-    .menu-btn {
-      background: rgba(255,255,255,0.18);
-      border: none;
-      color: #fff;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-    .menu-btn:hover { background: rgba(255,255,255,0.28); }
-
-    /* Dropdown Menu Agrupado */
-    .dropdown-menu {
-      position: fixed;
-      top: 64px;
-      right: 16px;
-      width: min(280px, calc(100vw - 32px));
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
-      border: 1px solid var(--border);
-      z-index: 50;
-      display: none;
-      overflow: hidden;
-    }
-    .dropdown-menu.open { display: block; animation: fadeIn 0.14s ease; }
-    .menu-section-title {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      padding: 10px 14px 4px;
-      font-weight: 700;
-    }
-    .menu-item {
-      width: 100%;
-      background: none;
-      border: none;
-      text-align: left;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      color: var(--icon-gray);
+      background: transparent;
+      border: 1px solid transparent;
       cursor: pointer;
-    }
-    .menu-item:hover { background: #f3f4f6; }
-    .menu-divider { height: 1px; background: var(--border); margin: 4px 0; }
-    .user-info-bar {
-      padding: 10px 14px;
-      background: #eff6ff;
-      font-size: 0.8rem;
-      color: var(--primary-dark);
-      border-bottom: 1px solid #dbeafe;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    /* Contenedor Principal perfectamente alineado */
-    main {
-      width: 100%;
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 16px;
+    .cloud-status-icon:hover {
+      background: var(--surface-container);
     }
 
-    /* Resumen rápido */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-    .stat-card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      min-width: 0;
-    }
-    .stat-card.active { outline: 2px solid var(--primary); outline-offset: -2px; }
-    .stat-num { font-size: 1.35rem; font-weight: 800; display: block; line-height: 1.2; }
-    .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; }
-    .stat-danger .stat-num { color: var(--danger); }
-    .stat-warn .stat-num { color: var(--warn); }
-    .stat-ok .stat-num { color: var(--ok); }
-
-    /* Buscador y filtros alineados */
-    .toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-      width: 100%;
-    }
-    @media (max-width: 440px) {
-      .toolbar {
-        grid-template-columns: 1fr;
-      }
-    }
-    .toolbar input, .toolbar select {
-      width: 100%;
-      min-width: 0;
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 0.92rem;
-      color: var(--text);
+    .cloud-status-icon.connected {
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    /* Lista de productos */
-    .product-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
+    .cloud-status-icon.offline {
+      color: #80868b;
     }
-    .product-card {
-      width: 100%;
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 12px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .product-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #e5e7eb;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .product-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .product-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin: 0 0 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .product-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      font-size: 0.8rem;
-    }
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.73rem;
-      white-space: nowrap;
-    }
-    .badge-danger { background: var(--danger-bg); color: var(--danger); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn); }
-    .badge-ok { background: var(--ok-bg); color: var(--ok); }
-    .badge-loc { background: #eef2ff; color: #3730a3; font-weight: 600; }
-    .badge-sync { background: #fef3c7; color: #92400e; font-size: 0.68rem; }
 
-    .card-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
-    }
     .icon-btn {
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      border-radius: 8px;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-    }
-    .icon-btn.del { color: var(--danger); }
-
-    /* FAB */
-    .fab {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 58px;
-      height: 58px;
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      color: var(--icon-gray);
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      font-size: 1.9rem;
-      box-shadow: 0 6px 18px rgba(21,101,192,0.4);
-      cursor: pointer;
-      z-index: 25;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Modales */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--card);
-      width: 100%;
-      max-width: 480px;
-      border-radius: 16px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    }
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .modal-header h2 { margin: 0; font-size: 1.15rem; }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-    .form-group { margin-bottom: 12px; }
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 5px;
-      color: #374151;
-    }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-    .photo-preview-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .photo-preview-item {
-      position: relative;
-      width: 72px;
-      height: 72px;
-    }
-    .photo-preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .photo-preview-item button {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-    .btn {
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-danger { background: var(--danger); color: #fff; }
 
-    .toast {
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Notificación Toast flotante auto-ocultable (3s) */
+    .toast-banner {
       position: fixed;
-      bottom: 88px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1f2937;
-      color: #fff;
-      padding: 10px 18px;
+      width: calc(100% - 28px);
+      max-width: 572px;
+      z-index: 9500;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: toastSlideDown 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .toast-banner.info {
+      background: #f0f7ff;
+      border-color: #a8c7fa;
+      color: var(--primary-dark);
+    }
+
+    .toast-banner.warn {
+      background: var(--warning-bg);
+      border-color: #fdd663;
+      color: var(--warning);
+    }
+
+    .toast-banner.error {
+      background: var(--danger-bg);
+      border-color: #f6aea9;
+      color: var(--danger);
+    }
+
+    @keyframes toastSlideDown {
+      from { opacity: 0; transform: translate(-50%, -12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* Barra flotante inferior con botón Deshacer */
+    .undo-snackbar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 572px;
+      z-index: 9999;
+      background: #202124;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 12px 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       font-size: 0.85rem;
-      z-index: 80;
-      display: none;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      animation: undoSlideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .undo-btn {
+      background: #8ab4f8;
+      border: none;
+      color: #062e6f;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
       white-space: nowrap;
-      max-width: calc(100vw - 32px);
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .undo-btn:hover {
+      background: #aecbfa;
+    }
+
+    .undo-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes undoSlideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* Tarjetas estructurales Material Design 3 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .settings-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 12px 2px;
+    }
+
+    .settings-panel-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    .capture-section-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin: 0 0 11px 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Acordeones plegables de Configuración (<details>/<summary>) */
+    .settings-accordion {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .settings-accordion:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-accordion[open] {
+      border-color: #a8c7fa;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .settings-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+      background: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+
+    .settings-accordion summary:hover {
+      background: var(--surface);
+    }
+
+    .settings-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .summary-left .m-icon {
+      color: var(--icon-gray);
+    }
+
+    .settings-accordion[open] .summary-left .m-icon {
+      color: var(--primary);
+    }
+
+    .settings-accordion summary::after {
+      content: '▸';
+      font-size: 0.88rem;
+      color: var(--icon-gray);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .settings-accordion[open] summary::after {
+      transform: rotate(90deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Tarjeta de perfil de usuario Google dentro del menú */
+    .account-status-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .account-info-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .account-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      color: var(--icon-gray);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .account-text-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .account-name {
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
-    .empty-state {
+
+    .account-sub {
+      margin: 1px 0 0 0;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-config-details {
+      margin-top: 6px;
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+    }
+
+    .sub-config-details summary {
+      padding: 4px 2px !important;
+      background: transparent !important;
+      font-size: 0.78rem !important;
+      color: var(--text-muted) !important;
+    }
+
+    /* Manual de ayuda */
+    .manual-guide-box {
+      font-size: 0.81rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .manual-guide-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .manual-guide-box ol {
+      margin: 0 0 8px 0;
+      padding-left: 18px;
+      color: #3c4043;
+    }
+
+    .manual-guide-box li {
+      margin-bottom: 6px;
+    }
+
+    .manual-guide-box code {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .manual-guide-box a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .manual-tip {
+      background: var(--primary-soft);
+      border: 1px solid #d2e3fc;
+      color: var(--primary-dark);
+      padding: 9px 12px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 0.77rem;
+      font-weight: 500;
+    }
+
+    label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
       width: 100%;
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px dashed #cbd5e1;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    textarea.code-area {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      resize: vertical;
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+    }
+
+    .helper-text {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: -4px 0 11px 0;
+      line-height: 1.4;
+    }
+
+    /* Botones estilo Material Design 3 */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-gemini {
+      background: var(--gemini-gradient);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
+    }
+
+    .btn-gemini:hover:not(:disabled) {
+      filter: brightness(0.96);
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.32);
+    }
+
+    .btn-purple {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      color: var(--purple);
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      background: #ead7fc;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #0d652d;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #f9d7d4;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-tonal {
+      background: var(--surface-container);
+      border: 1px solid transparent;
+      color: var(--text);
+    }
+
+    .btn-tonal:hover:not(:disabled) {
+      background: var(--surface-hover);
+    }
+
+    /* Botones superiores de captura: Cámara | Galería | Manual */
+    .capture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .flex-1 {
+      flex: 1;
+    }
+
+    .model-sync-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .model-sync-row select {
+      margin-bottom: 0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .model-sync-row button {
+      white-space: nowrap;
+      padding: 0 13px;
+      font-size: 0.8rem;
+    }
+
+    /* Galería de miniaturas en color (hasta 3 fotos) */
+    .preview-hub {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .preview-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .preview-counter {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .clear-all-photos-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .clear-all-photos-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .thumbs-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .thumb-item {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-container);
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .thumb-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .add-more-photos-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .add-more-btn {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Formulario de creación / edición */
+    .form-section {
+      margin-top: 14px;
+      margin-bottom: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid #a8c7fa;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-section.editing-active {
+      border: 1.5px solid #fdd663;
+      background: #fffdf7;
+    }
+
+    .form-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .form-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .form-title.is-editing {
+      color: var(--warning);
+    }
+
+    .saved-photos-hint {
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #d2e3fc;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-date-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .quick-date-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-date-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .location-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .chip-btn {
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--primary-dark);
+      border-color: #a8c7fa;
+      background: var(--primary-soft);
+    }
+
+    /* Modos (Modo A arriba, Modo B debajo) */
+    .modes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mode-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .mode-box.highlight-api {
+      border-color: #d2e3fc;
+      background: var(--gemini-subtle-bg);
+    }
+
+    .mode-box.highlight-purple {
+      border-color: var(--border);
+      background: #ffffff;
+    }
+
+    .mode-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .mode-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .mode-tag.api {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .mode-tag.local-app {
+      background: var(--purple-bg);
+      color: var(--purple);
+    }
+
+    .mode-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 0 0 9px 0;
+      line-height: 1.35;
+    }
+
+    .mode-desc code {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.73rem;
+      color: var(--text);
+    }
+
+    /* Monitor de progreso en vivo (Modo A) */
+    .progress-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #d2e3fc;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .progress-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .timer-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gemini-gradient);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 0 0 10px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .step-item.active {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .step-item.done {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .step-item.error {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .step-icon {
+      flex-shrink: 0;
+      width: 16px;
+      text-align: center;
+    }
+
+    /* Cuadro alternativo de pegado manual (Modo B) */
+    .paste-fallback-box {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .paste-fallback-box textarea {
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    /* Buscador estilo píldora y resumen */
+    .search-input {
+      background: var(--surface-container) !important;
+      border: 1px solid transparent !important;
+      border-radius: 999px !important;
+      padding: 11px 16px !important;
+      margin-bottom: 8px !important;
+      font-size: 0.9rem !important;
+    }
+
+    .search-input:focus {
+      background: #ffffff !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14) !important;
+    }
+
+    .warning-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-inline: 6px;
+    }
+
+    /* 5. Lista Ultra-Compacta de Productos con Swipe hacia la izquierda */
+    .items-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .swipe-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--danger-solid);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .swipe-delete-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 18px;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .product-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #34a853;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+      will-change: transform;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card.dragging {
+      transition: none;
+    }
+
+    .product-card.warn {
+      border-left-color: #f9ab00;
+      background: linear-gradient(90deg, #fffdf5 0%, #ffffff 42%);
+    }
+
+    .product-card.danger {
+      border-left-color: #ea4335;
+      background: linear-gradient(90deg, #fff8f7 0%, #ffffff 42%);
+    }
+
+    .product-card.being-edited {
+      border-color: #f9ab00;
+      box-shadow: 0 0 0 3px rgba(249, 171, 0, 0.2);
+    }
+
+    .product-left-col {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .product-name {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .product-date-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .meta-date {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .status-pill.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Columna derecha: Iconos arriba alineados horizontalmente, ubicación justo debajo */
+    .product-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 5px;
+      flex-shrink: 0;
+      max-width: 48%;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-mini-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--icon-gray);
+      width: 29px;
+      height: 28px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .action-mini-btn:hover {
+      background: var(--surface-container);
+      color: var(--text);
+    }
+
+    .action-mini-btn:active {
+      transform: scale(0.92);
+    }
+
+    .action-mini-btn.photos-btn {
+      border-color: #d2e3fc;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .action-mini-btn.delete-btn:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .meta-location-right {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      text-align: right;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .empty-state {
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 26px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* 6. Modal visor de fotos por producto */
+    .photo-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(32, 33, 36, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeInModal 0.18s ease-out;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .photo-modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .photo-modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
+
+    .photo-modal-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .photo-modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .photo-modal-sub {
+      margin: 2px 0 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .photo-modal-close {
+      background: var(--surface-container);
+      border: none;
+      color: var(--icon-gray);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .photo-modal-close:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .photo-modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .modal-photo-frame {
+      position: relative;
+      background: var(--surface-container);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .modal-photo-frame.zoomed {
+      cursor: zoom-out;
+    }
+
+    .modal-photo-frame img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      transition: max-height 0.2s ease;
+    }
+
+    .modal-photo-frame.zoomed img {
+      max-height: 72vh;
+    }
+
+    .modal-photo-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-xs);
+    }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-inner">
-    <div class="brand" id="brandBtn" title="Pulsa para ver descripción e instrucciones">
-      <img src="./icon-192.png" alt="Icono Caduca2" />
-      <div class="brand-text">
-        <h1>Caduca2 <span style="font-size:0.75rem;opacity:0.85;">ⓘ</span></h1>
-        <small>Control de despensa y avisos</small>
+  <div class="app-container">
+    <!-- 1. Barra superior ultra limpia Material Design 3 -->
+    <header>
+      <div class="brand-group" onclick="openHelpModal()" title="Pulsa para ver descripción e instrucciones de uso">
+        <!-- Logo minimalista gris y blanco -->
+        <span class="brand-logo-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="16" rx="4" fill="#ffffff" stroke="#5f6368" stroke-width="1.8"/>
+            <path d="M8 3v3.5M16 3v3.5M3 9.5h18" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="15" r="2.3" fill="#5f6368"/>
+          </svg>
+        </span>
+        <h1>Caduca2 <span style="font-size:0.75rem;font-weight:500;color:var(--text-muted);">ⓘ</span></h1>
       </div>
-    </div>
-    <div class="header-actions">
-      <div class="status-pill" id="netStatus">
-        <span class="dot" id="netDot"></span>
-        <span id="netText">Online</span>
+
+      <div class="header-actions">
+        <!-- Único icono de estado de nube en cabecera -->
+        <button type="button" id="cloudStatusBtn" class="cloud-status-icon offline" onclick="handleCloudStatusClick()" title="Modo local (sin sesión en la nube). Pulsa para abrir ajustes de cuenta.">
+          <svg id="cloudIconSvg" class="m-icon" viewBox="0 0 24 24">
+            <!-- Nube tachada (estado inicial local) -->
+            <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46A5.48 5.48 0 0 1 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19a3 3 0 0 1 2.29 4.93l1.42 1.42A4.99 4.99 0 0 0 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74A6.002 6.002 0 0 0 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/>
+          </svg>
+        </button>
+
+        <!-- Botón minimalista de menú/ajustes en gris -->
+        <button type="button" class="icon-btn" onclick="toggleSettingsPanel()" title="Menú y Configuración">
+          <svg class="m-icon" viewBox="0 0 24 24">
+            <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
+          </svg>
+        </button>
       </div>
-      <button class="menu-btn" id="menuToggle" aria-label="Menú principal">☰</button>
-    </div>
-  </div>
-</header>
+    </header>
 
-<!-- Menú Agrupado (sin opciones técnicas de Firebase) -->
-<nav class="dropdown-menu" id="mainMenu">
-  <div class="user-info-bar" id="authStatusBar">Modo local (sin sesión Google)</div>
-
-  <div class="menu-section-title">Cuenta y Sincronización</div>
-  <button class="menu-item" id="btnGoogleLogin">🔐 Iniciar sesión con Gmail</button>
-  <button class="menu-item" id="btnSyncNow">🔄 Sincronizar ahora</button>
-
-  <div class="menu-divider"></div>
-  <div class="menu-section-title">Alertas por Correo</div>
-  <button class="menu-item" id="btnSubscribeModal">📧 Suscribirse a avisos diarios</button>
-
-  <div class="menu-divider"></div>
-  <div class="menu-section-title">Copia de Seguridad Local</div>
-  <button class="menu-item" id="btnExportJson">📤 Exportar datos (JSON)</button>
-  <button class="menu-item" id="btnImportJson">📥 Importar datos (JSON)</button>
-  <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
-
-  <div class="menu-divider"></div>
-  <div class="menu-section-title">Aplicación</div>
-  <button class="menu-item" id="btnInstallApp" style="display:none;">📲 Instalar App en dispositivo</button>
-  <button class="menu-item" id="btnOpenHelp">ℹ️ Descripción e Instrucciones</button>
-</nav>
-
-<main>
-  <!-- Resumen -->
-  <div class="summary-grid">
-    <div class="stat-card stat-danger" data-filter="expired">
-      <span class="stat-num" id="countExpired">0</span>
-      <span class="stat-label">Caducados</span>
-    </div>
-    <div class="stat-card stat-warn" data-filter="soon">
-      <span class="stat-num" id="countSoon">0</span>
-      <span class="stat-label">Próx. 3 días</span>
-    </div>
-    <div class="stat-card stat-ok active" data-filter="all">
-      <span class="stat-num" id="countAll">0</span>
-      <span class="stat-label">Todos</span>
-    </div>
-  </div>
-
-  <!-- Buscador y Filtro Ubicación -->
-  <div class="toolbar">
-    <input type="search" id="searchInput" placeholder="Buscar producto..." />
-    <select id="locationFilter">
-      <option value="">Todas las ubicaciones</option>
-      <option value="Nevera">Nevera</option>
-      <option value="Congelador">Congelador</option>
-      <option value="Despensa">Despensa</option>
-      <option value="Frutero">Frutero</option>
-    </select>
-  </div>
-
-  <!-- Lista -->
-  <div class="product-list" id="productList"></div>
-</main>
-
-<button class="fab" id="btnAddProduct" title="Añadir producto">+</button>
-
-<!-- Modal Producto (Añadir / Editar) -->
-<div class="modal-backdrop" id="productModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2 id="productModalTitle">Nuevo producto</h2>
-      <button class="close-btn" data-close="productModal">&times;</button>
-    </div>
-    <form id="productForm">
-      <input type="hidden" id="prodId" />
-      <div class="form-group">
-        <label for="prodName">Nombre del producto *</label>
-        <input type="text" id="prodName" placeholder="Ej. Masa para empanadillas Buitoni" required />
+    <!-- 2. Menú de Configuración Material Design 3 con iconos SVG monocromos grises -->
+    <section id="settingsPanel" class="card hidden">
+      <div class="settings-panel-header">
+        <h2 class="settings-panel-title">Configuración y Cuenta</h2>
+        <button type="button" class="clear-all-photos-btn" onclick="toggleSettingsPanel()">Cerrar</button>
       </div>
-      <div class="form-group">
-        <label for="prodDate">Fecha de caducidad *</label>
-        <input type="date" id="prodDate" required />
-      </div>
-      <div class="form-group">
-        <label for="prodLocation">Ubicación</label>
-        <select id="prodLocation">
-          <option value="Nevera">Nevera</option>
-          <option value="Congelador">Congelador</option>
-          <option value="Despensa">Despensa</option>
-          <option value="Frutero">Frutero</option>
-          <option value="Otro">Otro</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="prodPhotos">Fotos del envase / fecha (se comprimen automáticamente)</label>
-        <input type="file" id="prodPhotos" accept="image/*" capture="environment" multiple />
-        <div class="photo-preview-row" id="photoPreviewRow"></div>
-      </div>
-      <button type="submit" class="btn btn-primary">Guardar producto</button>
-    </form>
-  </div>
-</div>
 
-<!-- Modal Suscripción Avisos Diarios -->
-<div class="modal-backdrop" id="subscribeModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>📧 Avisos diarios por correo</h2>
-      <button class="close-btn" data-close="subscribeModal">&times;</button>
-    </div>
-    <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
-      Recibe un resumen automático cada mañana cuando haya alimentos caducados o próximos a caducar.
-    </p>
-    <form id="subscribeForm">
-      <div class="form-group">
-        <label for="subEmail">Correo electrónico *</label>
-        <input type="email" id="subEmail" placeholder="tu@gmail.com" required />
-      </div>
-      <div class="form-group">
-        <label for="subDays">Avisar con antelación de (días)</label>
-        <select id="subDays">
-          <option value="1">1 día antes</option>
-          <option value="2">2 días antes</option>
-          <option value="3" selected>3 días antes</option>
-          <option value="5">5 días antes</option>
-          <option value="7">7 días antes</option>
-        </select>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px;">
-        <button type="submit" class="btn btn-primary" style="flex:2;">Suscribirme</button>
-        <button type="button" class="btn btn-danger" id="btnUnsubscribe" style="flex:1;">Dar de baja</button>
-      </div>
-    </form>
-  </div>
-</div>
+      <!-- Apartado 1: Cuenta Google y Sincronización Firebase -->
+      <details id="accountAccordion" class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            <span>Cuenta y Sincronización</span>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <!-- Tarjeta de sesión Google -->
+          <div class="account-status-card">
+            <div class="account-info-left">
+              <img id="accountAvatarImg" class="account-avatar hidden" alt="Avatar">
+              <div id="accountAvatarFallback" class="account-avatar">
+                <svg class="m-icon" viewBox="0 0 24 24">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/>
+                </svg>
+              </div>
+              <div class="account-text-group">
+                <p id="accountNameLabel" class="account-name">Modo local (sin sesión)</p>
+                <p id="accountSubLabel" class="account-sub">Inicia sesión con Google para sincronizar en la nube</p>
+              </div>
+            </div>
 
-<!-- Modal Descripción e Instrucciones (al pulsar icono/título) -->
-<div class="modal-backdrop" id="helpModal">
-  <div class="modal">
-    <div class="modal-header">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="./icon-192.png" alt="Caduca2" style="width:36px;height:36px;border-radius:8px;" />
-        <h2>Caduca2 — Guía y Descripción</h2>
-      </div>
-      <button class="close-btn" data-close="helpModal">&times;</button>
-    </div>
-    <div style="font-size:0.9rem;line-height:1.5;color:#374151;">
-      <p><strong>¿Qué es Caduca2?</strong><br>
-      Una aplicación web progresiva (PWA) para controlar las fechas de caducidad de tus alimentos en Nevera, Congelador y Despensa, diseñada para funcionar <strong>100% sin conexión (offline)</strong> y sincronizarse con la nube.</p>
-      <p><strong>Instrucciones de uso:</strong></p>
-      <ol style="padding-left:20px;margin:6px 0;">
-        <li><strong>Añadir productos:</strong> Pulsa el botón azul <strong>+</strong>, indica nombre, fecha, ubicación y haz fotos del envase si lo deseas.</li>
-        <li><strong>Trabajo Offline y Sincronización:</strong> Todo se guarda primero en tu dispositivo (IndexedDB). Abre el menú <strong>☰</strong> para iniciar sesión con tu cuenta de <strong>Gmail</strong> y sincronizar automáticamente al tener conexión.</li>
-        <li><strong>Avisos diarios por correo:</strong> En el menú <strong>☰ &gt; Suscribirse a avisos diarios</strong> puedes registrar tu email para recibir alertas matinales.</li>
-        <li><strong>Copia JSON:</strong> Exporta o importa toda tu base de datos en formato JSON desde el menú agrupado <strong>☰</strong>.</li>
-        <li><strong>Instalar en Chrome:</strong> Usa <em>Instalar App</em> en el menú o el icono de instalación de la barra de direcciones de Chrome para usarla como app nativa.</li>
-      </ol>
-    </div>
-  </div>
-</div>
+            <button type="button" id="googleLoginBtn" class="btn btn-primary" onclick="signInWithGoogle()" style="padding: 8px 14px; font-size: 0.8rem;">
+              Iniciar sesión
+            </button>
+            <button type="button" id="googleLogoutBtn" class="btn btn-danger hidden" onclick="signOutGoogle()" style="padding: 8px 14px; font-size: 0.8rem;">
+              Cerrar sesión
+            </button>
+          </div>
 
-<!-- Modal Visor de Foto -->
-<div class="modal-backdrop" id="photoViewerModal">
-  <div class="modal" style="text-align:center;">
-    <div class="modal-header">
-      <h2 id="viewerTitle">Foto del producto</h2>
-      <button class="close-btn" data-close="photoViewerModal">&times;</button>
-    </div>
-    <img id="viewerImg" src="" alt="Detalle" style="max-width:100%;border-radius:10px;" />
-  </div>
-</div>
 
-<div class="toast" id="toast"></div>
+        </div>
+      </details>
 
-<!-- Firebase SDKs -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+      <!-- Apartado 2: Notificaciones (Campana) y Preaviso -->
+      <details class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+            <span>Notificaciones y Preaviso</span>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <div class="account-status-card">
+            <div class="account-info-left">
+              <div class="account-avatar" style="background: var(--surface-container);">
+                <svg class="m-icon" viewBox="0 0 24 24">
+                  <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                </svg>
+              </div>
+              <div class="account-text-group">
+                <p class="account-name">Avisos del navegador</p>
+                <p id="notifPermissionStatus" class="account-sub">Pulsa activar para recibir alertas al abrir</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-tonal" onclick="requestNotifPermission()" style="padding: 8px 13px; font-size: 0.8rem;">
+              <svg class="m-icon-sm" viewBox="0 0 24 24">
+                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              </svg>
+              <span>Activar</span>
+            </button>
+          </div>
 
-<script>
-(() => {
-  'use strict';
+          <label for="warningDaysInput">Días de preaviso</label>
+          <input type="number" id="warningDaysInput" min="0" max="365" value="3" placeholder="3">
+          <p class="helper-text">
+            Define cuándo una tarjeta pasa a rojo urgente, las notificaciones al abrir y la antelación de la alarma en los archivos .ics.
+          </p>
+          <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 14px;" onclick="saveGeneralSettings()">Guardar preaviso</button>
 
-  // --- CONFIGURACIÓN FIREBASE INTEGRADA ---
-  const firebaseConfig = {
-    apiKey: "AIzaSyAjEqkm3sQK6rKUMYTf5SVTsKCwCEOhvqY",
-    authDomain: "caduca2-app.firebaseapp.com",
-    projectId: "caduca2-app",
-    storageBucket: "caduca2-app.firebasestorage.app",
-    messagingSenderId: "621332652148",
-    appId: "1:621332652148:web:1d10b769a9df5c092bb121",
-    measurementId: "G-DTQM06PM8H"
-  };
-
-  firebase.initializeApp(firebaseConfig);
-  const fbAuth = firebase.auth();
-  const fbDb = firebase.firestore();
-  let currentUser = null;
-
-  // --- REGISTRO SERVICE WORKER ---
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW error:', err));
-    });
-  }
-
-  // --- INSTALACIÓN PWA CHROME ---
-  let deferredPrompt = null;
-  const btnInstall = document.getElementById('btnInstallApp');
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    btnInstall.style.display = 'flex';
-  });
-  btnInstall.addEventListener('click', async () => {
-    closeMenu();
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    btnInstall.style.display = 'none';
-  });
-
-  // --- UTILIDADES UI ---
-  const toastEl = document.getElementById('toast');
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.style.display = 'block';
-    clearTimeout(toastEl._t);
-    toastEl._t = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
-  }
-
-  function openModal(id) { document.getElementById(id).classList.add('open'); }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-  document.querySelectorAll('[data-close]').forEach(btn => {
-    btn.addEventListener('click', () => closeModal(btn.dataset.close));
-  });
-  document.querySelectorAll('.modal-backdrop').forEach(bg => {
-    bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
-  });
-
-  const mainMenu = document.getElementById('mainMenu');
-  function closeMenu() { mainMenu.classList.remove('open'); }
-  document.getElementById('menuToggle').addEventListener('click', (e) => {
-    e.stopPropagation();
-    mainMenu.classList.toggle('open');
-  });
-  document.addEventListener('click', (e) => {
-    if (!mainMenu.contains(e.target)) closeMenu();
-  });
-
-  // Al pulsar icono o título -> mostrar descripción e instrucciones
-  document.getElementById('brandBtn').addEventListener('click', () => openModal('helpModal'));
-  document.getElementById('btnOpenHelp').addEventListener('click', () => { closeMenu(); openModal('helpModal'); });
-
-  // --- ESTADO DE RED ---
-  function updateNetStatus() {
-    const online = navigator.onLine;
-    document.getElementById('netDot').classList.toggle('offline', !online);
-    document.getElementById('netText').textContent = online ? 'Online' : 'Offline';
-    if (online && currentUser) syncWithFirestore();
-  }
-  window.addEventListener('online', updateNetStatus);
-  window.addEventListener('offline', updateNetStatus);
-
-  // --- INDEXEDDB OFFLINE STORAGE ---
-  const DB_NAME = 'Caduca2DB';
-  const DB_VERSION = 1;
-  let idb = null;
-
-  function initIDB() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains('productos')) {
-          db.createObjectStore('productos', { keyPath: 'id' });
-        }
-        if (!db.objectStoreNames.contains('pendingOps')) {
-          db.createObjectStore('pendingOps', { keyPath: 'id' });
-        }
-      };
-      req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
-      req.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function idbGetAll(storeName) {
-    return new Promise((resolve, reject) => {
-      const tx = idb.transaction(storeName, 'readonly');
-      const req = tx.objectStore(storeName).getAll();
-      req.onsuccess = () => resolve(req.result || []);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  function idbPut(storeName, value) {
-    return new Promise((resolve, reject) => {
-      const tx = idb.transaction(storeName, 'readwrite');
-      tx.objectStore(storeName).put(value);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  function idbDelete(storeName, key) {
-    return new Promise((resolve, reject) => {
-      const tx = idb.transaction(storeName, 'readwrite');
-      tx.objectStore(storeName).delete(key);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  // --- AUTENTICACIÓN GOOGLE & SINCRONIZACIÓN ---
-  fbAuth.onAuthStateChanged((user) => {
-    currentUser = user;
-    const bar = document.getElementById('authStatusBar');
-    const btnLogin = document.getElementById('btnGoogleLogin');
-    if (user) {
-      bar.textContent = `Conectado: ${user.email}`;
-      btnLogin.textContent = '🚪 Cerrar sesión Google';
-      if (!document.getElementById('subEmail').value) {
-        document.getElementById('subEmail').value = user.email;
-      }
-      if (navigator.onLine) syncWithFirestore();
-    } else {
-      bar.textContent = 'Modo local (sin sesión Google)';
-      btnLogin.textContent = '🔐 Iniciar sesión con Gmail';
-    }
-  });
-
-  document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
-    closeMenu();
-    if (currentUser) {
-      await fbAuth.signOut();
-      showToast('Sesión cerrada');
-      return;
-    }
-    try {
-      const provider = new firebase.auth.GoogleAuthProvider();
-      await fbAuth.signInWithPopup(provider);
-      showToast('Sesión iniciada con Google');
-    } catch (err) {
-      alert('Error en login con Google: ' + err.message);
-    }
-  });
-
-  document.getElementById('btnSyncNow').addEventListener('click', () => {
-    closeMenu();
-    if (!navigator.onLine) {
-      showToast('Estás offline. Se sincronizará al volver la red.');
-      return;
-    }
-    syncWithFirestore();
-  });
-
-  async function syncWithFirestore() {
-    if (!navigator.onLine) return;
-    try {
-      // 1. Subir operaciones pendientes creadas offline
-      const pending = await idbGetAll('pendingOps');
-      for (const op of pending) {
-        if (op.type === 'upsert') {
-          const { id, pendingSync, ...docData } = op.data;
-          await fbDb.collection('productos').doc(id).set(docData, { merge: true });
-          const localItem = { ...op.data, pendingSync: false };
-          await idbPut('productos', localItem);
-        } else if (op.type === 'delete') {
-          await fbDb.collection('productos').doc(op.id).delete();
-        }
-        await idbDelete('pendingOps', op.id);
-      }
-
-      // 2. Descargar estado actual desde Firestore y mezclar por updatedAt
-      const snap = await fbDb.collection('productos').get();
-      const localItems = await idbGetAll('productos');
-      const localMap = new Map(localItems.map(i => [i.id, i]));
-
-      for (const doc of snap.docs) {
-        const remote = doc.data();
-        const local = localMap.get(doc.id);
-        if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) {
-          await idbPut('productos', {
-            id: doc.id,
-            name: remote.name || 'Sin nombre',
-            date: remote.date || '',
-            location: remote.location || 'Nevera',
-            photos: Array.isArray(remote.photos) ? remote.photos : [],
-            updatedAt: remote.updatedAt || Date.now(),
-            pendingSync: false
-          });
-        }
-      }
-
-      await renderProducts();
-      showToast('Sincronizado con Firestore');
-    } catch (err) {
-      console.error('Sync error:', err);
-      showToast('Error al sincronizar: ' + err.message);
-    }
-  }
-
-  // --- SUSCRIPCIÓN CORREO DIARIO (Colección 'suscriptores') ---
-  document.getElementById('btnSubscribeModal').addEventListener('click', () => {
-    closeMenu();
-    openModal('subscribeModal');
-  });
-
-  document.getElementById('subscribeForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('subEmail').value.trim().toLowerCase();
-    const diasAviso = Number(document.getElementById('subDays').value);
-    if (!navigator.onLine) {
-      showToast('Necesitas conexión para registrar tu correo.');
-      return;
-    }
-    try {
-      await fbDb.collection('suscriptores').doc(email).set({
-        email,
-        activo: true,
-        diasAviso,
-        updatedAt: Date.now()
-      }, { merge: true });
-      localStorage.setItem('caduca2_sub_email', email);
-      closeModal('subscribeModal');
-      showToast(`Suscrito: ${email}`);
-    } catch (err) {
-      alert('No se pudo guardar la suscripción: ' + err.message);
-    }
-  });
-
-  document.getElementById('btnUnsubscribe').addEventListener('click', async () => {
-    const email = document.getElementById('subEmail').value.trim().toLowerCase();
-    if (!email) { alert('Introduce el correo a dar de baja.'); return; }
-    if (!navigator.onLine) { showToast('Necesitas conexión para tramitar la baja.'); return; }
-    try {
-      await fbDb.collection('suscriptores').doc(email).delete();
-      localStorage.removeItem('caduca2_sub_email');
-      closeModal('subscribeModal');
-      showToast(`Baja tramitada para ${email}`);
-    } catch (err) {
-      alert('Error al dar de baja: ' + err.message);
-    }
-  });
-
-  // --- GESTIÓN DE PRODUCTOS Y FOTOS ---
-  let currentPhotos = [];
-  let activeFilter = 'all';
-
-  function compressImage(file, maxDim = 800, quality = 0.72) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
-            else { width = Math.round(width * maxDim / height); height = maxDim; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function renderPhotoPreviews() {
-    const row = document.getElementById('photoPreviewRow');
-    row.innerHTML = '';
-    currentPhotos.forEach((src, idx) => {
-      const div = document.createElement('div');
-      div.className = 'photo-preview-item';
-      div.innerHTML = `<img src="${src}" alt="Foto ${idx+1}" /><button type="button" title="Quitar">&times;</button>`;
-      div.querySelector('button').addEventListener('click', () => {
-        currentPhotos.splice(idx, 1);
-        renderPhotoPreviews();
-      });
-      row.appendChild(div);
-    });
-  }
-
-  document.getElementById('prodPhotos').addEventListener('change', async (e) => {
-    const files = Array.from(e.target.files || []);
-    for (const file of files) {
-      if (currentPhotos.length >= 3) {
-        showToast('Máximo 3 fotos por producto');
-        break;
-      }
-      const b64 = await compressImage(file);
-      currentPhotos.push(b64);
-    }
-    e.target.value = '';
-    renderPhotoPreviews();
-  });
-
-  document.getElementById('btnAddProduct').addEventListener('click', () => {
-    document.getElementById('productModalTitle').textContent = 'Nuevo producto';
-    document.getElementById('prodId').value = '';
-    document.getElementById('prodName').value = '';
-    document.getElementById('prodDate').value = '';
-    document.getElementById('prodLocation').value = 'Nevera';
-    currentPhotos = [];
-    renderPhotoPreviews();
-    openModal('productModal');
-  });
-
-  document.getElementById('productForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const id = document.getElementById('prodId').value || ('prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
-    const item = {
-      id,
-      name: document.getElementById('prodName').value.trim(),
-      date: document.getElementById('prodDate').value,
-      location: document.getElementById('prodLocation').value,
-      photos: [...currentPhotos],
-      updatedAt: Date.now(),
-      pendingSync: true
-    };
-
-    await idbPut('productos', item);
-    await idbPut('pendingOps', { id, type: 'upsert', data: item });
-
-    closeModal('productModal');
-    await renderProducts();
-    showToast('Guardado localmente');
-
-    if (navigator.onLine) {
-      syncWithFirestore();
-    }
-  });
-
-  async function editProduct(id) {
-    const all = await idbGetAll('productos');
-    const item = all.find(x => x.id === id);
-    if (!item) return;
-    document.getElementById('productModalTitle').textContent = 'Editar producto';
-    document.getElementById('prodId').value = item.id;
-    document.getElementById('prodName').value = item.name;
-    document.getElementById('prodDate').value = item.date;
-    document.getElementById('prodLocation').value = item.location || 'Nevera';
-    currentPhotos = Array.isArray(item.photos) ? [...item.photos] : [];
-    renderPhotoPreviews();
-    openModal('productModal');
-  }
-
-  async function deleteProduct(id) {
-    if (!confirm('¿Eliminar este producto?')) return;
-    await idbDelete('productos', id);
-    await idbPut('pendingOps', { id, type: 'delete' });
-    await renderProducts();
-    showToast('Producto eliminado');
-    if (navigator.onLine) syncWithFirestore();
-  }
-
-  // --- CÁLCULO DÍAS Y RENDER ---
-  function getDaysDiff(dateStr) {
-    if (!dateStr) return 999;
-    const [y, m, d] = dateStr.split('-').map(Number);
-    const target = new Date(y, m - 1, d);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
-  }
-
-  function formatDateES(dateStr) {
-    if (!dateStr || !dateStr.includes('-')) return dateStr;
-    const [y, m, d] = dateStr.split('-');
-    return `${d}/${m}/${y}`;
-  }
-
-  async function renderProducts() {
-    const items = await idbGetAll('productos');
-    const query = document.getElementById('searchInput').value.trim().toLowerCase();
-    const locFilter = document.getElementById('locationFilter').value;
-
-    let expiredCount = 0;
-    let soonCount = 0;
-
-    items.forEach(it => {
-      const diff = getDaysDiff(it.date);
-      if (diff < 0) expiredCount++;
-      else if (diff <= 3) soonCount++;
-    });
-
-    document.getElementById('countExpired').textContent = expiredCount;
-    document.getElementById('countSoon').textContent = soonCount;
-    document.getElementById('countAll').textContent = items.length;
-
-    const filtered = items
-      .filter(it => {
-        const diff = getDaysDiff(it.date);
-        if (activeFilter === 'expired' && diff >= 0) return false;
-        if (activeFilter === 'soon' && (diff < 0 || diff > 3)) return false;
-        if (locFilter && it.location !== locFilter) return false;
-        if (query && !it.name.toLowerCase().includes(query)) return false;
-        return true;
-      })
-      .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-
-    const listEl = document.getElementById('productList');
-    if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="empty-state">No hay productos en esta vista.<br><small>Pulsa <strong>+</strong> para añadir uno.</small></div>`;
-      return;
-    }
-
-    listEl.innerHTML = '';
-    filtered.forEach(item => {
-      const diff = getDaysDiff(item.date);
-      let badgeClass = 'badge-ok';
-      let badgeText = `${formatDateES(item.date)} (${diff} d)`;
-      if (diff < 0) {
-        badgeClass = 'badge-danger';
-        badgeText = `Caducado (${Math.abs(diff)} d)`;
-      } else if (diff === 0) {
-        badgeClass = 'badge-warn';
-        badgeText = '¡Caduca HOY!';
-      } else if (diff <= 3) {
-        badgeClass = 'badge-warn';
-        badgeText = diff === 1 ? 'Caduca mañana' : `En ${diff} días`;
-      }
-
-      const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
-      const thumbHtml = hasPhoto
-        ? `<img class="product-thumb" src="${item.photos[0]}" alt="${escapeHtml(item.name)}" />`
-        : `<div class="product-thumb">🥫</div>`;
-
-      const card = document.createElement('div');
-      card.className = 'product-card';
-      card.innerHTML = `
-        ${thumbHtml}
-        <div class="product-info">
-          <h3 class="product-title">${escapeHtml(item.name)}</h3>
-          <div class="product-meta">
-            <span class="badge ${badgeClass}">${badgeText}</span>
-            <span class="badge badge-loc">${escapeHtml(item.location || 'Nevera')}</span>
-            ${item.pendingSync ? '<span class="badge badge-sync">Pendiente nube</span>' : ''}
+          <div style="border-top: 1px dashed var(--border-strong); padding-top: 12px;">
+            <label for="subEmailInput">Avisos diarios por correo (suscripción)</label>
+            <input type="email" id="subEmailInput" placeholder="tu@gmail.com" style="margin-bottom: 8px;">
+            <p class="helper-text">
+              Recibe un correo cada mañana cuando haya productos caducados o dentro de tus días de preaviso.
+            </p>
+            <div class="flex-row">
+              <button type="button" class="btn btn-primary flex-1" onclick="subscribeDailyEmail()">Suscribirme</button>
+              <button type="button" class="btn btn-danger" onclick="unsubscribeDailyEmail()">Dar de baja</button>
+            </div>
           </div>
         </div>
-        <div class="card-actions">
-          <button class="icon-btn edit" title="Editar">✏️</button>
-          <button class="icon-btn del" title="Eliminar">🗑️</button>
-        </div>
-      `;
+      </details>
 
-      if (hasPhoto) {
-        card.querySelector('.product-thumb').addEventListener('click', () => {
-          document.getElementById('viewerTitle').textContent = item.name;
-          document.getElementById('viewerImg').src = item.photos[0];
-          openModal('photoViewerModal');
+      <!-- Apartado 3: Inteligencia Artificial (Gemini) -->
+      <details class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
+            </svg>
+            <span>Inteligencia Artificial (Gemini)</span>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <label for="apiKeyInput">Google AI Studio API Key</label>
+          <div class="flex-row" style="margin-bottom: 11px;">
+            <input type="password" id="apiKeyInput" placeholder="AIzaSy..." style="margin-bottom: 0; flex: 1;">
+            <button type="button" class="btn btn-secondary" onclick="saveApiKeyOnly()" style="white-space: nowrap;">Guardar clave</button>
+          </div>
+
+          <label for="modelSelect">Modelo Gemini (generateContent)</label>
+          <div class="model-sync-row">
+            <select id="modelSelect">
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
+              <option value="gemini-3.8-flash-lite">gemini-3.8-flash-lite</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+              <option value="gemini-flash-latest">gemini-flash-latest</option>
+            </select>
+            <button type="button" id="syncModelsBtn" class="btn btn-secondary" onclick="syncModelsFromAPI()">Actualizar</button>
+          </div>
+
+          <label for="aiTimeoutInput">Tiempo máximo de espera / Timeout (segundos)</label>
+          <div class="location-chips" style="margin-bottom: 6px;">
+            <button type="button" class="chip-btn" onclick="setAiTimeoutPreset(8)">8s (Rápido)</button>
+            <button type="button" class="chip-btn" onclick="setAiTimeoutPreset(15)">15s</button>
+            <button type="button" class="chip-btn" onclick="setAiTimeoutPreset(25)">25s (Normal)</button>
+            <button type="button" class="chip-btn" onclick="setAiTimeoutPreset(45)">45s (Red lenta)</button>
+          </div>
+          <input type="number" id="aiTimeoutInput" min="3" max="120" value="25" placeholder="25">
+          <p class="helper-text">
+            Si la API tarda más de estos segundos, salta automáticamente al siguiente modelo de respaldo o al Modo B.
+          </p>
+
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="saveGeneralSettings()">Guardar configuración IA</button>
+        </div>
+      </details>
+
+      <!-- Apartado 4: Copia de seguridad JSON -->
+      <details class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            <span>Copia de seguridad (JSON)</span>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <p class="helper-text" style="margin-top: 0;">
+            Exporta o importa tus productos (incluidas sus fotos guardadas). Si estás conectado en la nube, los datos importados se subirán a Firestore.
+          </p>
+          <div class="flex-row">
+            <button type="button" class="btn btn-secondary flex-1" onclick="exportJSON()">Exportar JSON</button>
+            <button type="button" class="btn btn-secondary flex-1" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
+          </div>
+        </div>
+      </details>
+
+      <!-- Apartado 5: Instalar App (Pantalla completa) -->
+      <details id="installSettingsSection" class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/>
+            </svg>
+            <span>Instalar App (Pantalla completa)</span>
+          </span>
+        </summary>
+        <div class="accordion-body">
+          <p id="installStatusDesc" class="helper-text" style="margin-top: 0;">
+            Instala Caduca2 en tu dispositivo para abrirla a pantalla completa sin barra de navegación.
+          </p>
+          <button type="button" id="installPwaBtn" class="btn btn-primary" style="width: 100%;" onclick="triggerPwaInstall()">
+            Instalar aplicación
+          </button>
+        </div>
+      </details>
+
+      <!-- Apartado 6: Manual de ayuda -->
+      <details class="settings-accordion">
+        <summary>
+          <span class="summary-left">
+            <svg class="m-icon" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+            </svg>
+            <span>Manual de ayuda</span>
+          </span>
+        </summary>
+        <div class="accordion-body manual-guide-box">
+          <h3>Guía rápida: Gemini y Sincronización</h3>
+          <ol>
+            <li><strong>API Key gratuita de Gemini:</strong> Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> con tu cuenta Google, pulsa <em>"Create API key"</em> y copia la clave (<code>AIzaSy...</code>).</li>
+            <li><strong>Configurar IA:</strong> Abre el apartado <em>Inteligencia Artificial (Gemini)</em>, pega la clave, pulsa <strong>Guardar clave</strong> y luego <strong>Actualizar</strong>.</li>
+            <li><strong>Fotos guardadas en cada producto:</strong> Puedes adjuntar hasta 3 fotos por producto (por ejemplo, envase frontal + detalle de la fecha). Se guardan comprimidas en color y puedes verlas pulsando el icono de imagen en su tarjeta.</li>
+            <li><strong>Modo A y Modo B:</strong> Con <strong>Modo A</strong> la app detecta producto y fecha automáticamente con <code>gemini-3.1-flash-lite</code>. Si no tienes clave o hay saturación, usa <strong>Modo B</strong> para enviar las fotos a tu app oficial de Gemini y pegar su respuesta.</li>
+            <li><strong>Sincronización en la nube:</strong> Abre <em>Cuenta y Sincronización</em> e inicia sesión con Google para compartir los productos en tiempo real entre dispositivos.</li>
+          </ol>
+          <div class="manual-tip">
+            Puedes borrar cualquier producto deslizándolo hacia la izquierda o pulsando el icono de papelera; aparecerá abajo el botón <strong>Deshacer</strong> durante 6 segundos.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. Panel de Captura, Galería Multi-Foto, Formulario y Modos -->
+    <section id="mainCaptureCard" class="card">
+      <h2 class="capture-section-header">Añadir producto</h2>
+
+      <!-- Inputs principales -->
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handlePrimaryImageSelected(event, 'Cámara')">
+      <input type="file" id="galleryInput" accept="image/*" class="hidden" onchange="handlePrimaryImageSelected(event, 'Galería')">
+
+      <!-- Inputs adicionales (hasta 3 fotos por producto) -->
+      <input type="file" id="extraCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleExtraImageSelected(event, 'Cámara')">
+      <input type="file" id="extraGalleryInput" accept="image/*" class="hidden" onchange="handleExtraImageSelected(event, 'Galería')">
+
+      <div class="capture-grid">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('cameraInput').click()">
+          <svg class="m-icon-sm" viewBox="0 0 24 24">
+            <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
+          </svg>
+          <span>Cámara</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('galleryInput').click()">
+          <svg class="m-icon-sm" viewBox="0 0 24 24" style="color: var(--icon-gray);">
+            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+          </svg>
+          <span>Galería</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="openNewProductForm()">
+          <svg class="m-icon-sm" viewBox="0 0 24 24" style="color: var(--icon-gray);">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+          <span>Manual</span>
+        </button>
+      </div>
+
+      <!-- Galería de miniaturas en color (hasta 3 fotos) + botones para añadir más -->
+      <div id="previewHub" class="preview-hub hidden">
+        <div class="preview-header-row">
+          <span id="previewCounter" class="preview-counter">1 / 3 fotos adjuntas</span>
+          <button type="button" class="clear-all-photos-btn" onclick="clearAllSelectedImages()">Quitar fotos</button>
+        </div>
+
+        <div id="thumbsStrip" class="thumbs-strip"></div>
+
+        <div id="addMorePhotosRow" class="add-more-photos-row">
+          <button type="button" class="btn btn-secondary add-more-btn" onclick="document.getElementById('extraCameraInput').click()">
+            + Otra foto (Cámara)
+          </button>
+          <button type="button" class="btn btn-secondary add-more-btn" onclick="document.getElementById('extraGalleryInput').click()">
+            + Otra foto (Galería)
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario editable (Debajo de las imágenes y encima de los mensajes de estado / Modo B) -->
+      <div id="productFormSection" class="form-section hidden">
+        <div class="form-title-bar">
+          <h2 id="formHeading" class="form-title">Nuevo producto</h2>
+        </div>
+
+        <div id="existingPhotosNotice" class="saved-photos-hint hidden">
+          <span id="existingPhotosText">Este producto conserva 1 foto guardada.</span>
+          <button type="button" class="clear-all-photos-btn" onclick="clearExistingEditingPhotos()">Borrar fotos</button>
+        </div>
+
+        <label for="prodName">Producto detectado</label>
+        <input type="text" id="prodName" placeholder="Ej. Yogur natural, Leche entera...">
+
+        <label for="prodDate">Fecha de caducidad</label>
+        <div class="quick-date-grid">
+          <button type="button" class="quick-date-btn" onclick="addDaysToDate(3)">+3d</button>
+          <button type="button" class="quick-date-btn" onclick="addDaysToDate(7)">+7d</button>
+          <button type="button" class="quick-date-btn" onclick="addDaysToDate(15)">+15d</button>
+          <button type="button" class="quick-date-btn" onclick="addDaysToDate(30)">+30d</button>
+        </div>
+        <input type="date" id="prodDate">
+
+        <label for="prodNote">Ubicación / Notas</label>
+        <div class="location-chips">
+          <button type="button" class="chip-btn" onclick="setNote('Nevera')">Nevera</button>
+          <button type="button" class="chip-btn" onclick="setNote('Congelador')">Congelador</button>
+          <button type="button" class="chip-btn" onclick="setNote('Despensa')">Despensa</button>
+        </div>
+        <input type="text" id="prodNote" placeholder="Nevera, Congelador, Despensa...">
+
+        <div class="flex-row">
+          <button type="button" id="saveProductBtn" class="btn btn-success flex-1" onclick="saveProduct()">Guardar producto</button>
+          <button type="button" class="btn btn-secondary" onclick="closeProductForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Contenedor de Modos (Modo A arriba, Modo B debajo) -->
+      <div id="modesHub" class="modes-stack hidden">
+        <!-- MODO A: Análisis directo con IA (API Gemini) -->
+        <div class="mode-box highlight-api">
+          <div class="mode-header">
+            <span class="mode-tag api">Modo A · Análisis con IA (API Gemini)</span>
+          </div>
+          <p class="mode-desc" id="modeADescText">
+            Analiza todas las fotos juntas con <code>gemini-3.1-flash-lite</code> (timeout <span id="modeATimeoutLabel">25</span>s + fallback automático) y guarda las fotos en color comprimidas con el producto.
+          </p>
+          <button type="button" id="runApiBtn" class="btn btn-gemini" style="width: 100%;" onclick="runOptimizedApiAnalysis()">
+            <svg class="m-icon-sm" viewBox="0 0 24 24">
+              <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/>
+            </svg>
+            <span>Analizar con IA (API)</span>
+          </button>
+
+          <!-- Monitor de progreso de 4 fases en vivo -->
+          <div id="progressPanel" class="progress-panel hidden">
+            <div class="progress-header">
+              <span class="progress-title">Progreso API en vivo</span>
+              <span id="liveTimer" class="timer-badge">0.0s</span>
+            </div>
+
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <ul class="steps-list">
+              <li id="step1" class="step-item">
+                <span class="step-icon" id="step1Icon">•</span>
+                <span id="step1Text">Paso 1: Preparando imágenes para análisis y almacenamiento...</span>
+              </li>
+              <li id="step2" class="step-item">
+                <span class="step-icon" id="step2Icon">•</span>
+                <span id="step2Text">Paso 2: Enviando imágenes a la API...</span>
+              </li>
+              <li id="step3" class="step-item">
+                <span class="step-icon" id="step3Icon">•</span>
+                <span id="step3Text">Paso 3: Control de timeout y fallback...</span>
+              </li>
+              <li id="step4" class="step-item">
+                <span class="step-icon" id="step4Icon">•</span>
+                <span id="step4Text">Paso 4: Extrayendo producto y fecha...</span>
+              </li>
+            </ul>
+
+            <button type="button" id="cancelAnalysisBtn" class="btn btn-danger" style="width: 100%; padding: 9px;" onclick="cancelApiAnalysis()">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <!-- MODO B: Usar mi app Gemini local (Sin API Key) -->
+        <div class="mode-box highlight-purple">
+          <div class="mode-header">
+            <span class="mode-tag local-app">Modo B · Usar mi app Gemini local (Sin API Key)</span>
+          </div>
+          <p class="mode-desc">
+            Copia el prompt <code>PRODUCTO | YYYY-MM-DD</code> y abre el menú compartir con todas las fotos adjuntas para enviarlas a tu app de Gemini.
+          </p>
+          <div class="flex-row" style="flex-wrap: wrap;">
+            <button type="button" class="btn btn-purple flex-1" onclick="sendToLocalGeminiApp()">
+              Enviar a mi app Gemini
+            </button>
+            <button type="button" class="btn btn-secondary flex-1" onclick="pasteFromGeminiClipboard()">
+              Pegar respuesta
+            </button>
+          </div>
+
+          <div id="pasteFallbackBox" class="paste-fallback-box hidden">
+            <label for="manualPasteArea">Pega aquí la respuesta de Gemini:</label>
+            <textarea id="manualPasteArea" rows="2" placeholder="Ej. Yogur natural | 2026-12-05"></textarea>
+            <div class="flex-row">
+              <button type="button" class="btn btn-success flex-1" style="padding: 8px;" onclick="applyManualPasteText()">Aplicar texto</button>
+              <button type="button" class="btn btn-secondary" style="padding: 8px;" onclick="document.getElementById('pasteFallbackBox').classList.add('hidden')">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Buscador y Lista Ultra-Compacta de Productos -->
+    <input type="text" id="searchInput" class="search-input" placeholder="Filtrar productos o ubicación..." oninput="renderProducts()">
+
+    <div class="warning-summary-bar">
+      <span id="totalCounterLabel">0 productos</span>
+      <span id="warningDaysBadge">Preaviso: 3 días</span>
+    </div>
+
+    <main id="itemsList" class="items-container"></main>
+  </div>
+
+  <!-- Modal Descripción e Instrucciones (al pulsar icono/título principal) -->
+  <div id="helpModal" class="photo-modal-backdrop hidden" onclick="if(event.target===this) closeHelpModal()">
+    <div class="photo-modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="photo-modal-header">
+        <div class="photo-modal-title-group">
+          <h3 id="helpModalTitle" class="photo-modal-title">Caduca2 · Descripción e Instrucciones</h3>
+          <p class="photo-modal-sub">Control inteligente de caducidades offline y en la nube</p>
+        </div>
+        <button type="button" class="photo-modal-close" onclick="closeHelpModal()" title="Cerrar ventana">✕</button>
+      </div>
+      <div class="photo-modal-body manual-guide-box">
+        <p style="margin-top:0;"><strong>Caduca2</strong> gestiona las fechas de caducidad de tu despensa, nevera y congelador funcionando <strong>100% sin conexión (offline)</strong>, con reconocimiento automático por IA (Gemini), sincronización con Google/Firestore y avisos diarios por correo.</p>
+        <h3>Cómo usar la aplicación</h3>
+        <ol>
+          <li><strong>Añadir con IA o Manual:</strong> Haz hasta 3 fotos con <em>Cámara</em> o <em>Galería</em> y pulsa <strong>Analizar con IA (API)</strong> (Modo A) o envíalas a tu app local de Gemini (Modo B). También puedes pulsar <strong>Manual</strong>.</li>
+          <li><strong>Ajustar Timeout de IA:</strong> En <em>Ajustes &gt; Inteligencia Artificial (Gemini)</em> puedes modificar el tiempo máximo de espera (en segundos) según la velocidad de tu conexión.</li>
+          <li><strong>Sincronización en la nube:</strong> Abre <em>Ajustes &gt; Cuenta y Sincronización</em> e inicia sesión con tu cuenta Google para sincronizar productos y fotos en tiempo real.</li>
+          <li><strong>Avisos diarios por correo:</strong> En <em>Ajustes &gt; Notificaciones y Preaviso</em> suscribe tu email para recibir alertas cada mañana cuando algo vaya a caducar.</li>
+          <li><strong>Gestión rápida:</strong> Desliza cualquier producto hacia la izquierda para eliminarlo (con botón <em>Deshacer</em>), descarga recordatorios <code>.ics</code> o exporta/importa copias en JSON.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Visor de Fotos del Producto -->
+  <div id="photoViewerModal" class="photo-modal-backdrop hidden" onclick="handlePhotoModalBackdropClick(event)">
+    <div class="photo-modal-card" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+      <div class="photo-modal-header">
+        <div class="photo-modal-title-group">
+          <h3 id="photoModalTitle" class="photo-modal-title">Producto</h3>
+          <p id="photoModalSub" class="photo-modal-sub">Caducidad: 00-00-0000</p>
+        </div>
+        <button type="button" class="photo-modal-close" onclick="closePhotoViewer()" title="Cerrar ventana">✕</button>
+      </div>
+      <div id="photoModalBody" class="photo-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast auto-ocultable (3 segundos) -->
+  <div id="toastBanner" class="toast-banner hidden">
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Barra flotante inferior con botón Deshacer -->
+  <div id="undoSnackbar" class="undo-snackbar hidden" role="status" aria-live="polite">
+    <span id="undoMessage">Eliminado</span>
+    <button type="button" class="undo-btn" onclick="undoLastDelete()">Deshacer</button>
+  </div>
+
+  <script type="module">
+    // Importación modular oficial de Firebase v11.0.2 desde gstatic.com
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // Claves de almacenamiento local
+    const FIREBASE_CONFIG_STORAGE = 'caduca2_fb_config';
+    const LOCAL_DB_STORAGE = 'caduca2_local_db';
+    const WARNING_DAYS_STORAGE = 'caduca2_warning_days';
+    const LEGACY_WARNING_DAYS_STORAGE = 'warning_days_v5';
+    const API_KEY_STORAGE = 'caduca2_gemini_api_key_v1';
+    const SELECTED_MODEL_STORAGE = 'caduca2_selected_model_v2';
+    const MODELS_CACHE_STORAGE = 'caduca2_models_list_v2';
+    const AI_TIMEOUT_STORAGE = 'caduca2_ai_timeout_sec_v1';
+    const SUB_EMAIL_STORAGE = 'caduca2_sub_email';
+
+    const MAX_ATTACHED_IMAGES = 3;
+
+    // Configuración de Firebase precargada por defecto (caduca2-app)
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAjEqkm3sQK6rKUMYTf5SVTsKCwCEOhvqY",
+      authDomain: "caduca2-app.firebaseapp.com",
+      projectId: "caduca2-app",
+      storageBucket: "caduca2-app.firebasestorage.app",
+      messagingSenderId: "621332652148",
+      appId: "1:621332652148:web:1d10b769a9df5c092bb121",
+      measurementId: "G-DTQM06PM8H"
+    };
+
+    const DEFAULT_MODELS = [
+      'gemini-3.1-flash-lite',
+      'gemini-3.8-flash-lite',
+      'gemini-3.8-flash',
+      'gemini-flash-latest'
+    ];
+
+    const LOCAL_GEMINI_PROMPT = 'Identifica el producto y su fecha de caducidad combinando todas las fotos adjuntas. Responde únicamente en una línea con este formato exacto: PRODUCTO | YYYY-MM-DD';
+
+    // SVGs minimalistas reutilizables
+    const CLOUD_ON_SVG = `<path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>`;
+    const CLOUD_OFF_SVG = `<path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46A5.48 5.48 0 0 1 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19a3 3 0 0 1 2.29 4.93l1.42 1.42A4.99 4.99 0 0 0 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74A6.002 6.002 0 0 0 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/>`;
+
+    // Estado de la aplicación
+    let firebaseApp = null;
+    let firebaseAuth = null;
+    let firestoreDb = null;
+    let currentUser = null;
+    let unsubscribeFirestore = null;
+    let unsubscribeAuth = null;
+
+    let products = [];
+    let editingId = null;
+    let editingExistingPhotos = [];
+    let warningDays = 3;
+    let aiTimeoutSeconds = 25;
+    let availableModels = [...DEFAULT_MODELS];
+
+    let attachedImages = [];
+
+    let deferredInstallPrompt = null;
+    let activeAbortController = null;
+    let userCancelled = false;
+    let timerInterval = null;
+    let analysisStartTime = 0;
+    let initialNotifChecked = false;
+    let toastAutoHideTimer = null;
+    let lastDeletedBackup = null;
+    let undoSnackbarTimer = null;
+
+    // =========================================================================
+    // 1. PWA Instalable a Pantalla Completa en Chrome (Icono minimalista gris/blanco)
+    // =========================================================================
+    function setupDynamicPwaManifest() {
+      // Registrar Service Worker para soporte offline completo
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        const installSection = document.getElementById('installSettingsSection');
+        if (installSection) installSection.classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installSection = document.getElementById('installSettingsSection');
+      const installDesc = document.getElementById('installStatusDesc');
+      if (installSection) installSection.classList.remove('hidden');
+      if (installDesc) {
+        installDesc.textContent = 'Tu navegador permite instalar Caduca2 como aplicación nativa a pantalla completa.';
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const installSection = document.getElementById('installSettingsSection');
+      if (installSection) installSection.classList.add('hidden');
+      showToast('Caduca2 instalada a pantalla completa.', 'info');
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) {
+        showToast('Abre el menú de tu navegador (⋮ o Compartir) y pulsa "Instalar aplicación" o "Añadir a pantalla de inicio".', 'info', 4500);
+        return;
+      }
+
+      deferredInstallPrompt.prompt();
+      const choiceResult = await deferredInstallPrompt.userChoice;
+      if (choiceResult.outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        const installSection = document.getElementById('installSettingsSection');
+        if (installSection) installSection.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // Arranque de la aplicación
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      setupDynamicPwaManifest();
+      loadSettingsFromStorage();
+      updateNotifPermissionLabel();
+      loadLocalProducts();
+      renderProducts();
+
+      await initFirebaseServices(DEFAULT_FIREBASE_CONFIG, true);
+    });
+
+    function loadSettingsFromStorage() {
+      const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      const savedModel = localStorage.getItem(SELECTED_MODEL_STORAGE) || 'gemini-3.1-flash-lite';
+
+      const storedWarn = localStorage.getItem(WARNING_DAYS_STORAGE) ?? localStorage.getItem(LEGACY_WARNING_DAYS_STORAGE);
+      if (storedWarn !== null && !isNaN(parseInt(storedWarn, 10))) {
+        warningDays = Math.max(0, parseInt(storedWarn, 10));
+      } else {
+        warningDays = 3;
+        localStorage.setItem(WARNING_DAYS_STORAGE, String(warningDays));
+      }
+
+      try {
+        const cachedModels = JSON.parse(localStorage.getItem(MODELS_CACHE_STORAGE) || 'null');
+        if (Array.isArray(cachedModels) && cachedModels.length > 0) {
+          availableModels = sortModelsPriority(cachedModels);
+        }
+      } catch (e) {}
+
+      const storedTimeout = localStorage.getItem(AI_TIMEOUT_STORAGE);
+      if (storedTimeout !== null && !isNaN(parseInt(storedTimeout, 10))) {
+        aiTimeoutSeconds = Math.min(120, Math.max(3, parseInt(storedTimeout, 10)));
+      } else {
+        aiTimeoutSeconds = 25;
+      }
+
+      const savedSubEmail = localStorage.getItem(SUB_EMAIL_STORAGE) || '';
+      const subInput = document.getElementById('subEmailInput');
+      if (subInput && savedSubEmail) subInput.value = savedSubEmail;
+
+      document.getElementById('apiKeyInput').value = savedKey;
+      document.getElementById('warningDaysInput').value = warningDays;
+      const timeoutInput = document.getElementById('aiTimeoutInput');
+      if (timeoutInput) timeoutInput.value = aiTimeoutSeconds;
+      updateAiTimeoutLabels();
+      updateWarningSummaryLabel();
+      renderModelSelect(availableModels, savedModel);
+    }
+
+    function updateWarningSummaryLabel() {
+      const badge = document.getElementById('warningDaysBadge');
+      badge.textContent = `Preaviso: ${warningDays} ${warningDays === 1 ? 'día' : 'días'}`;
+    }
+
+    function updateNotifPermissionLabel() {
+      const statusEl = document.getElementById('notifPermissionStatus');
+      if (!statusEl) return;
+      if (!('Notification' in window)) {
+        statusEl.textContent = 'Este navegador no soporta notificaciones nativas';
+      } else if (Notification.permission === 'granted') {
+        statusEl.textContent = 'Notificaciones activas en este dispositivo';
+      } else if (Notification.permission === 'denied') {
+        statusEl.textContent = 'Permiso bloqueado en los ajustes del navegador';
+      } else {
+        statusEl.textContent = 'Pulsa activar para recibir alertas al abrir';
+      }
+    }
+
+    // =========================================================================
+    // Notificación Toast auto-ocultable (3 segundos)
+    // =========================================================================
+    function showToast(msg, type = 'info', durationMs = 3000) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastMessage');
+      banner.className = `toast-banner ${type}`;
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+
+      if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+      }
+      toastAutoHideTimer = setTimeout(() => {
+        hideToast();
+      }, durationMs);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+      if (toastAutoHideTimer) {
+        clearTimeout(toastAutoHideTimer);
+        toastAutoHideTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // 2. Firebase Authentication & Cloud Firestore
+    // =========================================================================
+    function parseFirebaseConfigText(rawInput) {
+      if (!rawInput || !rawInput.trim()) return null;
+      const text = rawInput.trim();
+
+      try {
+        const obj = JSON.parse(text);
+        if (obj && typeof obj === 'object' && obj.apiKey && obj.projectId) {
+          return obj;
+        }
+      } catch (e) {}
+
+      const keys = [
+        'apiKey',
+        'authDomain',
+        'databaseURL',
+        'projectId',
+        'storageBucket',
+        'messagingSenderId',
+        'appId',
+        'measurementId'
+      ];
+
+      const extracted = {};
+      keys.forEach((key) => {
+        const regex = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
+        const match = text.match(regex);
+        if (match && match[1]) {
+          extracted[key] = match[1].trim();
+        }
+      });
+
+      if (extracted.apiKey && extracted.projectId) {
+        return extracted;
+      }
+
+      return null;
+    }
+
+    async function initFirebaseServices(configObj, isAutoBoot = false) {
+      try {
+        if (unsubscribeFirestore) {
+          unsubscribeFirestore();
+          unsubscribeFirestore = null;
+        }
+        if (unsubscribeAuth) {
+          unsubscribeAuth();
+          unsubscribeAuth = null;
+        }
+
+        const existingApps = getApps();
+        for (const appInstance of existingApps) {
+          await deleteApp(appInstance);
+        }
+
+        firebaseApp = initializeApp(configObj);
+        firebaseAuth = getAuth(firebaseApp);
+        firestoreDb = getFirestore(firebaseApp);
+
+        updateSyncUIState();
+
+        try {
+          await getRedirectResult(firebaseAuth);
+        } catch (redirectErr) {
+          showToast('Error al completar acceso con Google: ' + redirectErr.message, 'error');
+        }
+
+        unsubscribeAuth = onAuthStateChanged(firebaseAuth, (user) => {
+          currentUser = user;
+          updateSyncUIState();
+
+          if (user) {
+            subscribeToFirestoreProducts();
+          } else {
+            if (unsubscribeFirestore) {
+              unsubscribeFirestore();
+              unsubscribeFirestore = null;
+            }
+            loadLocalProducts();
+            renderProducts();
+            if (!initialNotifChecked) {
+              initialNotifChecked = true;
+              checkUrgentNotificationsOnLoad();
+            }
+          }
+        });
+
+        if (!isAutoBoot) {
+          showToast('Firebase conectado. Inicia sesión en Cuenta y Sincronización.', 'info');
+        }
+      } catch (err) {
+        firebaseApp = null;
+        firebaseAuth = null;
+        firestoreDb = null;
+        currentUser = null;
+        updateSyncUIState();
+        showToast('Error al inicializar Firebase: ' + err.message, 'error');
+      }
+    }
+
+    function subscribeToFirestoreProducts() {
+      if (!firestoreDb || !currentUser) return;
+
+      if (unsubscribeFirestore) {
+        unsubscribeFirestore();
+      }
+
+      const colRef = collection(firestoreDb, 'productos');
+      unsubscribeFirestore = onSnapshot(
+        colRef,
+        (snapshot) => {
+          const cloudItems = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            cloudItems.push({
+              id: docSnap.id,
+              name: data.name || 'Sin nombre',
+              date: data.date || '',
+              note: data.note || '',
+              photos: Array.isArray(data.photos) ? data.photos : [],
+              updatedBy: data.updatedBy || ''
+            });
+          });
+
+          products = cloudItems;
+          renderProducts();
+
+          if (!initialNotifChecked) {
+            initialNotifChecked = true;
+            checkUrgentNotificationsOnLoad();
+          }
+        },
+        (error) => {
+          showToast('Error de Firestore (revisa tus reglas): ' + error.message, 'error');
+        }
+      );
+    }
+
+    function updateSyncUIState() {
+      const cloudBtn = document.getElementById('cloudStatusBtn');
+      const cloudSvg = document.getElementById('cloudIconSvg');
+      const loginBtn = document.getElementById('googleLoginBtn');
+      const logoutBtn = document.getElementById('googleLogoutBtn');
+      const avatarImg = document.getElementById('accountAvatarImg');
+      const avatarFallback = document.getElementById('accountAvatarFallback');
+      const nameLabel = document.getElementById('accountNameLabel');
+      const subLabel = document.getElementById('accountSubLabel');
+
+      const hasFirebaseConfigured = Boolean(firebaseAuth && firestoreDb);
+
+      if (hasFirebaseConfigured && currentUser) {
+        const displayName = currentUser.displayName || 'Usuario Google';
+        const emailText = currentUser.email || 'Sincronizado en la nube';
+
+        // Icono nube conectada en barra superior
+        cloudBtn.className = 'cloud-status-icon connected';
+        cloudBtn.title = `Conectado en la nube (${emailText})`;
+        cloudSvg.innerHTML = CLOUD_ON_SVG;
+
+        // Estado dentro del menú de cuenta
+        loginBtn.classList.add('hidden');
+        logoutBtn.classList.remove('hidden');
+        nameLabel.textContent = displayName;
+        subLabel.textContent = emailText;
+        const subInput = document.getElementById('subEmailInput');
+        if (subInput && !subInput.value && currentUser.email) {
+          subInput.value = currentUser.email;
+        }
+
+        if (currentUser.photoURL) {
+          avatarImg.src = currentUser.photoURL;
+          avatarImg.classList.remove('hidden');
+          avatarFallback.classList.add('hidden');
+        } else {
+          avatarImg.classList.add('hidden');
+          avatarFallback.textContent = displayName.charAt(0).toUpperCase();
+          avatarFallback.classList.remove('hidden');
+        }
+      } else {
+        // Icono nube desconectada en barra superior
+        cloudBtn.className = 'cloud-status-icon offline';
+        cloudBtn.title = hasFirebaseConfigured
+          ? 'Modo local (sin sesión). Pulsa para iniciar sesión con Google.'
+          : 'Modo local (Firebase sin configurar).';
+        cloudSvg.innerHTML = CLOUD_OFF_SVG;
+
+        // Estado dentro del menú de cuenta
+        loginBtn.classList.remove('hidden');
+        logoutBtn.classList.add('hidden');
+        avatarImg.classList.add('hidden');
+        avatarFallback.innerHTML = `<svg class="m-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg>`;
+        avatarFallback.classList.remove('hidden');
+        nameLabel.textContent = 'Modo local (sin sesión)';
+        subLabel.textContent = 'Inicia sesión con Google para sincronizar en la nube';
+      }
+    }
+
+    function handleCloudStatusClick() {
+      const panel = document.getElementById('settingsPanel');
+      const acc = document.getElementById('accountAccordion');
+      panel.classList.remove('hidden');
+      if (acc) acc.open = true;
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function signInWithGoogle() {
+      if (!firebaseAuth) {
+        showToast('Configura primero firebaseConfig en Cuenta y Sincronización.', 'warn');
+        handleCloudStatusClick();
+        return;
+      }
+
+      const provider = new GoogleAuthProvider();
+      try {
+        await signInWithPopup(firebaseAuth, provider);
+        showToast('Sesión iniciada con Google.', 'info');
+      } catch (err) {
+        if (
+          err.code === 'auth/popup-blocked' ||
+          err.code === 'auth/popup-closed-by-user' ||
+          err.code === 'auth/cancelled-popup-request'
+        ) {
+          try {
+            showToast('Redirigiendo a Google...', 'info');
+            await signInWithRedirect(firebaseAuth, provider);
+          } catch (redirErr) {
+            showToast('Error al iniciar sesión: ' + redirErr.message, 'error');
+          }
+        } else {
+          showToast('Error de autenticación Google: ' + err.message, 'error');
+        }
+      }
+    }
+
+    async function signOutGoogle() {
+      if (!firebaseAuth) return;
+      try {
+        await signOut(firebaseAuth);
+        closeProductForm();
+        showToast('Sesión cerrada. Usando modo local.', 'info');
+      } catch (err) {
+        showToast('Error al cerrar sesión: ' + err.message, 'error');
+      }
+    }
+
+    async function saveAndConnectFirebase() {
+      const rawText = document.getElementById('firebaseConfigInput').value.trim();
+      const parsed = parseFirebaseConfigText(rawText);
+
+      if (!parsed) {
+        showToast('firebaseConfig no válido (faltan apiKey o projectId).', 'error');
+        return;
+      }
+
+      localStorage.setItem(FIREBASE_CONFIG_STORAGE, rawText);
+      await initFirebaseServices(parsed, false);
+    }
+
+    async function resetDefaultFirebase() {
+      localStorage.removeItem(FIREBASE_CONFIG_STORAGE);
+      document.getElementById('firebaseConfigInput').value = '';
+      closeProductForm();
+      await initFirebaseServices(DEFAULT_FIREBASE_CONFIG, true);
+      showToast('Restaurada configuración por defecto (caduca2-app).', 'info');
+    }
+
+    function isCloudModeActive() {
+      return Boolean(firestoreDb && currentUser);
+    }
+
+    // =========================================================================
+    // Panel de Configuración y Modelos Gemini
+    // =========================================================================
+    function toggleSettingsPanel() {
+      document.getElementById('settingsPanel').classList.toggle('hidden');
+    }
+
+    function sortModelsPriority(modelsList) {
+      const unique = Array.from(new Set(['gemini-3.1-flash-lite', ...modelsList]));
+      return unique.sort((a, b) => {
+        const score = (name) => {
+          const lower = name.toLowerCase();
+          if (lower === 'gemini-3.1-flash-lite') return 0;
+          if (lower === 'gemini-3.8-flash-lite') return 1;
+          if (lower === 'gemini-3.8-flash') return 2;
+          if (lower === 'gemini-flash-latest') return 3;
+          if (lower.includes('lite')) return 4;
+          if (lower.includes('flash')) return 5;
+          return 10;
+        };
+        const diff = score(a) - score(b);
+        return diff !== 0 ? diff : a.localeCompare(b);
+      });
+    }
+
+    function renderModelSelect(models, preferred = 'gemini-3.1-flash-lite') {
+      const select = document.getElementById('modelSelect');
+      select.innerHTML = '';
+
+      models.forEach((modelId) => {
+        const opt = document.createElement('option');
+        opt.value = modelId;
+        opt.textContent = modelId;
+        select.appendChild(opt);
+      });
+
+      if (preferred && models.includes(preferred)) {
+        select.value = preferred;
+      } else if (models.length > 0) {
+        select.value = models[0];
+      }
+    }
+
+    function saveApiKeyOnly() {
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      if (!apiKey) {
+        showToast('Introduce una API Key válida.', 'error');
+        return;
+      }
+      localStorage.setItem(API_KEY_STORAGE, apiKey);
+      showToast('API Key guardada.', 'info');
+    }
+
+    async function syncModelsFromAPI(silent = false) {
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      if (!apiKey) {
+        if (!silent) showToast('Introduce primero tu Google AI Studio API Key.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('syncModelsBtn');
+      const originalText = btn.textContent;
+      btn.textContent = '...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+        );
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+          throw new Error(data.error?.message || `Error HTTP ${response.status}`);
+        }
+
+        const filtered = (data.models || [])
+          .filter((m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent')
+          )
+          .map((m) => m.name.replace(/^models\//, ''))
+          .filter((name) => name.toLowerCase().includes('gemini'));
+
+        if (filtered.length === 0) {
+          throw new Error('No se encontraron modelos Gemini compatibles.');
+        }
+
+        availableModels = sortModelsPriority(filtered);
+        localStorage.setItem(MODELS_CACHE_STORAGE, JSON.stringify(availableModels));
+
+        const currentSelection = document.getElementById('modelSelect').value || 'gemini-3.1-flash-lite';
+        renderModelSelect(availableModels, currentSelection);
+
+        if (!silent) {
+          showToast(`Modelos actualizados (${availableModels.length} disponibles).`, 'info');
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast('Error al actualizar modelos: ' + err.message, 'error');
+        }
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    async function saveGeneralSettings() {
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      if (apiKey) {
+        localStorage.setItem(API_KEY_STORAGE, apiKey);
+        if (!localStorage.getItem(MODELS_CACHE_STORAGE)) {
+          await syncModelsFromAPI(true);
+        }
+      } else {
+        localStorage.removeItem(API_KEY_STORAGE);
+      }
+
+      const selectedModel = document.getElementById('modelSelect').value;
+      if (selectedModel) {
+        localStorage.setItem(SELECTED_MODEL_STORAGE, selectedModel);
+      }
+
+      const rawDays = parseInt(document.getElementById('warningDaysInput').value, 10);
+      if (isNaN(rawDays) || rawDays < 0) {
+        showToast('Indica un número válido de días de preaviso.', 'error');
+        return;
+      }
+
+      const timeoutEl = document.getElementById('aiTimeoutInput');
+      if (timeoutEl) {
+        const rawTimeout = parseInt(timeoutEl.value, 10);
+        if (isNaN(rawTimeout) || rawTimeout < 3 || rawTimeout > 120) {
+          showToast('Indica un timeout válido entre 3 y 120 segundos.', 'error');
+          return;
+        }
+        aiTimeoutSeconds = rawTimeout;
+        localStorage.setItem(AI_TIMEOUT_STORAGE, String(aiTimeoutSeconds));
+        updateAiTimeoutLabels();
+      }
+
+      warningDays = rawDays;
+      localStorage.setItem(WARNING_DAYS_STORAGE, String(warningDays));
+      updateWarningSummaryLabel();
+
+      document.getElementById('settingsPanel').classList.add('hidden');
+      renderProducts();
+      showToast(`Ajustes guardados (Preaviso: ${warningDays}d · Timeout IA: ${aiTimeoutSeconds}s).`, 'info');
+    }
+
+    // =========================================================================
+    // 3. Captura Multi-Foto (Color comprimida ~20KB + Escala de grises IA)
+    // =========================================================================
+    function processImagePairFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Formato de imagen no válido.'));
+          img.onload = () => {
+            // a) Versión en COLOR comprimida (máx 360px, JPEG 0.62, ~20KB) para Firestore y localStorage
+            const colorMaxDim = 360;
+            const colorScale = Math.min(1, colorMaxDim / Math.max(img.width, img.height));
+            const colorW = Math.max(1, Math.round(img.width * colorScale));
+            const colorH = Math.max(1, Math.round(img.height * colorScale));
+
+            const colorCanvas = document.createElement('canvas');
+            colorCanvas.width = colorW;
+            colorCanvas.height = colorH;
+            const colorCtx = colorCanvas.getContext('2d');
+            colorCtx.drawImage(img, 0, 0, colorW, colorH);
+            const colorDataUrl = colorCanvas.toDataURL('image/jpeg', 0.62);
+
+            // b) Versión en ESCALA DE GRISES optimizada (máx 512px, JPEG 0.72) para análisis IA
+            const grayMaxDim = 512;
+            const grayScale = Math.min(1, grayMaxDim / Math.max(img.width, img.height));
+            const grayW = Math.max(1, Math.round(img.width * grayScale));
+            const grayH = Math.max(1, Math.round(img.height * grayScale));
+
+            const grayCanvas = document.createElement('canvas');
+            grayCanvas.width = grayW;
+            grayCanvas.height = grayH;
+            const grayCtx = grayCanvas.getContext('2d');
+            grayCtx.drawImage(img, 0, 0, grayW, grayH);
+
+            const imgData = grayCtx.getImageData(0, 0, grayW, grayH);
+            const pixels = imgData.data;
+            for (let i = 0; i < pixels.length; i += 4) {
+              const lum = Math.round(0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2]);
+              pixels[i] = lum;
+              pixels[i + 1] = lum;
+              pixels[i + 2] = lum;
+            }
+            grayCtx.putImageData(imgData, 0, 0);
+
+            const grayDataUrl = grayCanvas.toDataURL('image/jpeg', 0.72);
+            const grayBase64 = grayDataUrl.split(',')[1];
+            const approxGrayKB = Math.max(1, Math.round((grayBase64.length * 3) / 4 / 1024));
+
+            resolve({
+              colorDataUrl,
+              grayBase64,
+              approxGrayKB
+            });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePrimaryImageSelected(event, sourceLabel) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+
+      hideToast();
+      cancelApiAnalysis(true);
+
+      editingId = null;
+      editingExistingPhotos = [];
+      document.getElementById('existingPhotosNotice').classList.add('hidden');
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodDate').value = '';
+      document.getElementById('prodNote').value = '';
+      document.getElementById('productFormSection').classList.add('hidden');
+      document.getElementById('productFormSection').classList.remove('editing-active');
+
+      revokeAttachedUrls();
+
+      try {
+        const selectedFiles = files.slice(0, MAX_ATTACHED_IMAGES);
+        const processed = await Promise.all(selectedFiles.map((f) => processImagePairFromFile(f)));
+
+        attachedImages = selectedFiles.map((file, i) => ({
+          file,
+          url: URL.createObjectURL(file),
+          source: sourceLabel,
+          colorDataUrl: processed[i].colorDataUrl,
+          grayBase64: processed[i].grayBase64,
+          approxGrayKB: processed[i].approxGrayKB
+        }));
+
+        refreshPreviewGalleryAndModes();
+      } catch (err) {
+        showToast('Error al procesar la imagen: ' + err.message, 'error');
+      }
+    }
+
+    async function handleExtraImageSelected(event, sourceLabel) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+
+      const remainingSlots = MAX_ATTACHED_IMAGES - attachedImages.length;
+      if (remainingSlots <= 0) {
+        showToast(`Máximo ${MAX_ATTACHED_IMAGES} fotos por producto.`, 'warn');
+        return;
+      }
+
+      try {
+        const filesToAdd = files.slice(0, remainingSlots);
+        const processed = await Promise.all(filesToAdd.map((f) => processImagePairFromFile(f)));
+
+        const newEntries = filesToAdd.map((file, i) => ({
+          file,
+          url: URL.createObjectURL(file),
+          source: sourceLabel,
+          colorDataUrl: processed[i].colorDataUrl,
+          grayBase64: processed[i].grayBase64,
+          approxGrayKB: processed[i].approxGrayKB
+        }));
+
+        attachedImages.push(...newEntries);
+        refreshPreviewGalleryAndModes();
+        showToast(`Foto añadida (${attachedImages.length}/${MAX_ATTACHED_IMAGES}).`, 'info');
+      } catch (err) {
+        showToast('Error al añadir foto adicional: ' + err.message, 'error');
+      }
+    }
+
+    function removeAttachedImage(index) {
+      if (index < 0 || index >= attachedImages.length) return;
+      const removed = attachedImages.splice(index, 1)[0];
+      if (removed && removed.url) {
+        URL.revokeObjectURL(removed.url);
+      }
+
+      if (attachedImages.length === 0) {
+        clearAllSelectedImages();
+      } else {
+        refreshPreviewGalleryAndModes();
+      }
+    }
+
+    function revokeAttachedUrls() {
+      attachedImages.forEach((item) => {
+        if (item.url) URL.revokeObjectURL(item.url);
+      });
+      attachedImages = [];
+    }
+
+    function clearAllSelectedImages() {
+      cancelApiAnalysis(true);
+      revokeAttachedUrls();
+      document.getElementById('previewHub').classList.add('hidden');
+      document.getElementById('modesHub').classList.add('hidden');
+      document.getElementById('thumbsStrip').innerHTML = '';
+    }
+
+    function refreshPreviewGalleryAndModes() {
+      const previewHub = document.getElementById('previewHub');
+      const modesHub = document.getElementById('modesHub');
+      const strip = document.getElementById('thumbsStrip');
+      const counter = document.getElementById('previewCounter');
+      const addMoreRow = document.getElementById('addMorePhotosRow');
+
+      if (attachedImages.length === 0) {
+        previewHub.classList.add('hidden');
+        modesHub.classList.add('hidden');
+        return;
+      }
+
+      counter.textContent = `${attachedImages.length} / ${MAX_ATTACHED_IMAGES} ${attachedImages.length === 1 ? 'foto adjunta' : 'fotos adjuntas'} (color)`;
+
+      strip.innerHTML = attachedImages.map((imgObj, idx) => `
+        <div class="thumb-item">
+          <img src="${imgObj.colorDataUrl || imgObj.url}" alt="Foto ${idx + 1}">
+          <span class="thumb-badge">#${idx + 1}</span>
+          <button type="button" class="thumb-remove-btn" onclick="removeAttachedImage(${idx})" title="Quitar esta foto">×</button>
+        </div>
+      `).join('');
+
+      if (attachedImages.length >= MAX_ATTACHED_IMAGES) {
+        addMoreRow.classList.add('hidden');
+      } else {
+        addMoreRow.classList.remove('hidden');
+      }
+
+      previewHub.classList.remove('hidden');
+      modesHub.classList.remove('hidden');
+      document.getElementById('progressPanel').classList.add('hidden');
+      document.getElementById('pasteFallbackBox').classList.add('hidden');
+    }
+
+    // MODO A: Análisis directo con API Gemini (gemini-3.1-flash-lite por defecto)
+    function startLiveTimer() {
+      analysisStartTime = performance.now();
+      const timerEl = document.getElementById('liveTimer');
+      timerEl.textContent = '0.0s';
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - analysisStartTime) / 1000;
+        timerEl.textContent = `${elapsed.toFixed(1)}s`;
+      }, 100);
+    }
+
+    function stopLiveTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateAiTimeoutLabels() {
+      const lbl = document.getElementById('modeATimeoutLabel');
+      if (lbl) lbl.textContent = String(aiTimeoutSeconds);
+    }
+
+    function setAiTimeoutPreset(sec) {
+      const input = document.getElementById('aiTimeoutInput');
+      if (input) input.value = String(sec);
+    }
+
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.add('hidden');
+    }
+
+    async function subscribeDailyEmail() {
+      const input = document.getElementById('subEmailInput');
+      const email = (input ? input.value : '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Introduce un correo electrónico válido.', 'error');
+        return;
+      }
+      if (!firestoreDb) {
+        showToast('Sin conexión con Firestore en este momento.', 'error');
+        return;
+      }
+      try {
+        await setDoc(doc(firestoreDb, 'suscriptores', email), {
+          email,
+          activo: true,
+          diasAviso: warningDays,
+          updatedAt: Date.now()
+        }, { merge: true });
+        localStorage.setItem(SUB_EMAIL_STORAGE, email);
+        showToast(`Suscrito a avisos diarios: ${email}`, 'info');
+      } catch (err) {
+        showToast('Error al suscribir correo: ' + err.message, 'error');
+      }
+    }
+
+    async function unsubscribeDailyEmail() {
+      const input = document.getElementById('subEmailInput');
+      const email = (input ? input.value : '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Introduce el correo que deseas dar de baja.', 'warn');
+        return;
+      }
+      if (!firestoreDb) {
+        showToast('Sin conexión con Firestore en este momento.', 'error');
+        return;
+      }
+      try {
+        await deleteDoc(doc(firestoreDb, 'suscriptores', email));
+        localStorage.removeItem(SUB_EMAIL_STORAGE);
+        showToast(`Baja tramitada para ${email}`, 'info');
+      } catch (err) {
+        showToast('Error al dar de baja: ' + err.message, 'error');
+      }
+    }
+
+    function resetProgressUI(photoCount) {
+      document.getElementById('progressFill').style.width = '10%';
+      setStep(1, 'active', `Paso 1: Preparando ${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'} (color + gris IA)...`);
+      setStep(2, 'pending', 'Paso 2: Enviando imágenes a la API...');
+      setStep(3, 'pending', `Paso 3: Control de timeout (${aiTimeoutSeconds}s) y fallback...`);
+      setStep(4, 'pending', 'Paso 4: Extrayendo producto y fecha...');
+    }
+
+    function setStep(num, state, text = null) {
+      const li = document.getElementById(`step${num}`);
+      const icon = document.getElementById(`step${num}Icon`);
+      const span = document.getElementById(`step${num}Text`);
+
+      li.className = 'step-item';
+      if (state === 'active') {
+        li.classList.add('active');
+        icon.textContent = '•';
+      } else if (state === 'done') {
+        li.classList.add('done');
+        icon.textContent = '✓';
+      } else if (state === 'error') {
+        li.classList.add('error');
+        icon.textContent = '✕';
+      } else {
+        icon.textContent = '•';
+      }
+
+      if (text) span.textContent = text;
+    }
+
+    function cancelApiAnalysis(silent = false) {
+      userCancelled = true;
+      if (activeAbortController) {
+        activeAbortController.abort();
+        activeAbortController = null;
+      }
+      stopLiveTimer();
+      const progressPanel = document.getElementById('progressPanel');
+      const runApiBtn = document.getElementById('runApiBtn');
+      if (progressPanel) progressPanel.classList.add('hidden');
+      if (runApiBtn) runApiBtn.disabled = false;
+      if (!silent) {
+        showToast('Análisis cancelado. Puedes usar el Modo B o rellenar manualmente.', 'warn');
+      }
+    }
+
+    function isRetryableApiError(status, message, isTimeout) {
+      if (isTimeout) return true;
+      const lower = (message || '').toLowerCase();
+      return (
+        status === 503 ||
+        status === 429 ||
+        status === 404 ||
+        lower.includes('high demand') ||
+        lower.includes('overloaded') ||
+        lower.includes('not found') ||
+        lower.includes('is not supported') ||
+        lower.includes('resource exhausted') ||
+        lower.includes('too many requests')
+      );
+    }
+
+    async function callModelWith25sTimeout(modelName, apiKey, imagesList, todayStr) {
+      const controller = new AbortController();
+      activeAbortController = controller;
+      let timedOut = false;
+      const timeoutMs = aiTimeoutSeconds * 1000;
+
+      const timeoutId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, timeoutMs);
+
+      const count = imagesList.length;
+      const prompt = `Analiza ${count > 1 ? `estas ${count} imágenes del mismo producto/envase` : 'esta imagen de un producto o envase'}. Hoy es ${todayStr}.
+1. Identifica qué producto es combinando la información visual de todas las fotos (nombre corto y claro en español, ej. "Yogur natural", "Leche entera"). Si en ninguna foto se identifica el envase, devuelve "Producto sin identificar".
+2. Lee la fecha de caducidad o consumo preferente en formato YYYY-MM-DD (puede estar en cualquiera de las fotos). Si solo pone mes y año (ej. 12/2026), usa el último día de ese mes (2026-12-31). Si no hay fecha visible, devuelve "".
+Responde ÚNICAMENTE con un objeto JSON válido:
+{"producto": "string", "fecha": "YYYY-MM-DD"}`;
+
+      const imageParts = imagesList.map((item) => ({
+        inline_data: { mime_type: 'image/jpeg', data: item.grayBase64 }
+      }));
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  ...imageParts
+                ]
+              }],
+              generationConfig: {
+                responseMimeType: 'application/json'
+              }
+            })
+          }
+        );
+
+        clearTimeout(timeoutId);
+
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          const err = new Error(data.error?.message || `Error HTTP ${res.status}`);
+          err.status = res.status;
+          err.isTimeout = false;
+          throw err;
+        }
+
+        return data;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        if (timedOut) {
+          const tErr = new Error(`Timeout de ${aiTimeoutSeconds}s agotado en ${modelName}`);
+          tErr.isTimeout = true;
+          throw tErr;
+        }
+        throw err;
+      } finally {
+        activeAbortController = null;
+      }
+    }
+
+    async function runOptimizedApiAnalysis() {
+      if (attachedImages.length === 0) {
+        showToast('Selecciona primero al menos una foto con Cámara o Galería.', 'warn');
+        return;
+      }
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+      if (!apiKey) {
+        showToast('Para el Modo A configura tu API Key de Gemini en Ajustes (o usa el Modo B).', 'warn');
+        const panel = document.getElementById('settingsPanel');
+        panel.classList.remove('hidden');
+        const accordions = panel.querySelectorAll('details.settings-accordion');
+        if (accordions[2]) accordions[2].open = true;
+        return;
+      }
+
+      hideToast();
+      userCancelled = false;
+
+      const progressPanel = document.getElementById('progressPanel');
+      const runApiBtn = document.getElementById('runApiBtn');
+
+      progressPanel.classList.remove('hidden');
+      document.getElementById('cancelAnalysisBtn').classList.remove('hidden');
+      runApiBtn.disabled = true;
+
+      resetProgressUI(attachedImages.length);
+      startLiveTimer();
+
+      try {
+        const totalKB = attachedImages.reduce((acc, c) => acc + (c.approxGrayKB || 20), 0);
+        setStep(1, 'done', `Paso 1: ${attachedImages.length} ${attachedImages.length === 1 ? 'foto lista' : 'fotos listas'} (~${totalKB} KB IA + color en caché).`);
+        document.getElementById('progressFill').style.width = '28%';
+
+        const primaryModel = document.getElementById('modelSelect').value || localStorage.getItem(SELECTED_MODEL_STORAGE) || 'gemini-3.1-flash-lite';
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        const fallbackPool = availableModels.filter((m) =>
+          m !== primaryModel && (m.toLowerCase().includes('flash') || m.toLowerCase().includes('lite'))
+        );
+        const modelsQueue = [primaryModel, ...fallbackPool];
+
+        let apiResponse = null;
+        let usedModel = primaryModel;
+        let lastError = null;
+
+        for (let i = 0; i < modelsQueue.length; i++) {
+          if (userCancelled) return;
+
+          const modelName = modelsQueue[i];
+          usedModel = modelName;
+
+          if (i === 0) {
+            setStep(2, 'active', `Paso 2: Consultando ${modelName} (~${totalKB} KB)...`);
+            setStep(3, 'pending', `Paso 3: Límite de espera ${aiTimeoutSeconds}s por intento...`);
+            document.getElementById('progressFill').style.width = '50%';
+          } else {
+            setStep(2, 'error', 'Paso 2: Modelo anterior saturado o sin respuesta.');
+            setStep(3, 'active', `Paso 3: Fallback automático a ${modelName} (${i + 1}/${modelsQueue.length})...`);
+            document.getElementById('progressFill').style.width = `${Math.min(82, 50 + i * 10)}%`;
+          }
+
+          try {
+            apiResponse = await callModelWith25sTimeout(modelName, apiKey, attachedImages, todayStr);
+            setStep(2, 'done', `Paso 2: Respuesta recibida de ${modelName}.`);
+            setStep(3, 'done', i === 0
+              ? `Paso 3: Completado en el primer intento (<${aiTimeoutSeconds}s).`
+              : `Paso 3: Recuperado con éxito mediante ${modelName}.`
+            );
+            break;
+          } catch (err) {
+            if (userCancelled) return;
+            lastError = err;
+            if (isRetryableApiError(err.status, err.message, err.isTimeout) && i < modelsQueue.length - 1) {
+              continue;
+            }
+            setStep(3, 'error', `Paso 3: ${err.message}`);
+            throw err;
+          }
+        }
+
+        if (!apiResponse) {
+          throw lastError || new Error('No se obtuvo respuesta de la API.');
+        }
+
+        setStep(4, 'active', 'Paso 4: Extrayendo producto y fecha en JSON...');
+        document.getElementById('progressFill').style.width = '92%';
+
+        const rawText = apiResponse.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+
+        setStep(4, 'done', 'Paso 4: Datos listos para guardar.');
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('cancelAnalysisBtn').classList.add('hidden');
+        stopLiveTimer();
+
+        // Mostrar formulario inmediatamente debajo de las imágenes y encima de los mensajes de estado
+        openNewProductForm(false);
+        document.getElementById('prodName').value = parsed.producto || '';
+        document.getElementById('prodDate').value = normalizeExtractedDate(parsed.fecha || '') || parsed.fecha || '';
+        document.getElementById('productFormSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        showToast(
+          usedModel === primaryModel
+            ? `Análisis completado con ${usedModel}.`
+            : `Completado mediante fallback con ${usedModel}.`,
+          'info'
+        );
+      } catch (err) {
+        if (userCancelled) return;
+        stopLiveTimer();
+        setStep(4, 'error', 'Paso 4: No se pudo completar vía API.');
+        showToast(`API saturada o sin respuesta (${err.message}). Prueba el Modo B debajo.`, 'error');
+      } finally {
+        runApiBtn.disabled = false;
+      }
+    }
+
+    // MODO B: App Gemini local + Portapapeles
+    function copyToClipboardFallback(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(area);
+    }
+
+    async function sendToLocalGeminiApp() {
+      if (attachedImages.length === 0) {
+        showToast('Selecciona primero al menos una foto con Cámara o Galería.', 'warn');
+        return;
+      }
+
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(LOCAL_GEMINI_PROMPT);
+          copied = true;
+        } catch (e) {}
+      }
+      if (!copied) {
+        copyToClipboardFallback(LOCAL_GEMINI_PROMPT);
+      }
+
+      const formSec = document.getElementById('productFormSection');
+      if (formSec.classList.contains('hidden')) {
+        openNewProductForm(false);
+      }
+
+      const filesToShare = attachedImages.map((item) => item.file);
+      const shareData = {
+        files: filesToShare,
+        title: 'Analizar caducidad',
+        text: LOCAL_GEMINI_PROMPT
+      };
+
+      if (navigator.canShare && navigator.canShare({ files: filesToShare })) {
+        try {
+          showToast('Prompt copiado. Elige "Gemini" en el menú para enviar las fotos.', 'info');
+          await navigator.share(shareData);
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            showToast('No se pudo compartir directamente: ' + err.message, 'warn');
+          }
+        }
+      } else {
+        showToast('Prompt copiado. Abre Gemini manualmente, adjunta las fotos y pega el texto.', 'warn');
+      }
+    }
+
+    async function pasteFromGeminiClipboard() {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        try {
+          const clipText = await navigator.clipboard.readText();
+          if (clipText && clipText.trim()) {
+            parseAndFillGeminiResponse(clipText);
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const fallbackBox = document.getElementById('pasteFallbackBox');
+      const area = document.getElementById('manualPasteArea');
+      area.value = '';
+      fallbackBox.classList.remove('hidden');
+      area.focus();
+      showToast('Pega la respuesta de Gemini en el cuadro inferior y pulsa "Aplicar texto".', 'info');
+    }
+
+    function applyManualPasteText() {
+      const raw = document.getElementById('manualPasteArea').value.trim();
+      if (!raw) {
+        showToast('El cuadro de texto está vacío.', 'warn');
+        return;
+      }
+      document.getElementById('pasteFallbackBox').classList.add('hidden');
+      parseAndFillGeminiResponse(raw);
+    }
+
+    function normalizeExtractedDate(rawDateStr) {
+      if (!rawDateStr) return '';
+      const clean = rawDateStr.trim();
+
+      let m = clean.match(/\b(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/);
+      if (m) {
+        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      }
+
+      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})\b/);
+      if (m) {
+        return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      }
+
+      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})\b/);
+      if (m) {
+        return `20${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      }
+
+      m = clean.match(/\b(\d{1,2})[-\/.](20\d{2})\b/);
+      if (m) {
+        const year = parseInt(m[2], 10);
+        const month = parseInt(m[1], 10);
+        if (month >= 1 && month <= 12) {
+          const lastDay = new Date(year, month, 0).getDate();
+          return `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+        }
+      }
+
+      return '';
+    }
+
+    function parseAndFillGeminiResponse(rawText) {
+      const text = rawText.replace(/```json|```/gi, '').trim();
+      let detectedProduct = '';
+      let detectedDate = '';
+
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        try {
+          const obj = JSON.parse(jsonMatch[0]);
+          detectedProduct = (obj.producto || obj.product || obj.nombre || '').trim();
+          detectedDate = normalizeExtractedDate(obj.fecha || obj.date || obj.caducidad || '');
+        } catch (e) {}
+      }
+
+      if (!detectedProduct && text.includes('|')) {
+        const parts = text.split('|').map((s) => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          if (parts[0].toUpperCase() !== 'PRODUCTO') {
+            detectedProduct = parts[0];
+          }
+          detectedDate = normalizeExtractedDate(parts[1]);
+        }
+      }
+
+      if (!detectedDate) {
+        detectedDate = normalizeExtractedDate(text);
+      }
+
+      if (!detectedProduct) {
+        const stripped = text
+          .replace(/\b20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g, '')
+          .replace(/\b\d{1,2}[-\/.]\d{1,2}[-\/.](?:20)?\d{2}\b/g, '')
+          .replace(/\b\d{1,2}[-\/.]20\d{2}\b/g, '')
+          .replace(/\|/g, ' ')
+          .replace(/^(producto|caducidad|fecha)\s*:\s*/i, '')
+          .trim();
+
+        if (stripped && stripped.toUpperCase() !== 'PRODUCTO') {
+          detectedProduct = stripped.split('\n')[0].trim();
+        }
+      }
+
+      document.getElementById('productFormSection').classList.remove('hidden');
+      if (detectedProduct) document.getElementById('prodName').value = detectedProduct;
+      if (detectedDate) document.getElementById('prodDate').value = detectedDate;
+
+      if (detectedProduct || detectedDate) {
+        showToast(
+          `Extraído: ${detectedProduct || '(sin nombre)'}${detectedDate ? ' • ' + formatDisplayDate(detectedDate) : ''}`,
+          'info'
+        );
+      } else {
+        showToast('No se detectó un formato válido. Complétalo manualmente.', 'warn');
+      }
+    }
+
+    // =========================================================================
+    // 4. CRUD de Productos con Fotos en Color + Visor Modal + Deshacer
+    // =========================================================================
+    function loadLocalProducts() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DB_STORAGE);
+        products = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(products)) products = [];
+      } catch (e) {
+        products = [];
+      }
+    }
+
+    function persistLocalProducts() {
+      try {
+        localStorage.setItem(LOCAL_DB_STORAGE, JSON.stringify(products));
+      } catch (err) {
+        showToast('Almacenamiento local lleno. Borra productos antiguos o sincroniza con la nube.', 'warn');
+      }
+    }
+
+    function openNewProductForm(clearFields = true) {
+      editingId = null;
+      editingExistingPhotos = [];
+      document.getElementById('existingPhotosNotice').classList.add('hidden');
+
+      const section = document.getElementById('productFormSection');
+      const heading = document.getElementById('formHeading');
+
+      section.classList.remove('hidden', 'editing-active');
+      heading.textContent = 'Nuevo producto';
+      heading.classList.remove('is-editing');
+
+      if (clearFields) {
+        document.getElementById('prodName').value = '';
+        document.getElementById('prodDate').value = '';
+        document.getElementById('prodNote').value = '';
+      }
+
+      renderProducts();
+    }
+
+    function editProduct(id) {
+      const target = products.find((p) => String(p.id) === String(id));
+      if (!target) return;
+
+      clearAllSelectedImages();
+
+      editingId = target.id;
+      editingExistingPhotos = Array.isArray(target.photos) ? [...target.photos] : [];
+
+      const section = document.getElementById('productFormSection');
+      const heading = document.getElementById('formHeading');
+      const photosNotice = document.getElementById('existingPhotosNotice');
+      const photosText = document.getElementById('existingPhotosText');
+
+      section.classList.remove('hidden');
+      section.classList.add('editing-active');
+      heading.textContent = 'Editando producto';
+      heading.classList.add('is-editing');
+
+      if (editingExistingPhotos.length > 0) {
+        photosText.textContent = `Este producto conserva ${editingExistingPhotos.length} ${editingExistingPhotos.length === 1 ? 'foto guardada' : 'fotos guardadas'}.`;
+        photosNotice.classList.remove('hidden');
+      } else {
+        photosNotice.classList.add('hidden');
+      }
+
+      document.getElementById('prodName').value = target.name;
+      document.getElementById('prodDate').value = target.date;
+      document.getElementById('prodNote').value = target.note || '';
+
+      renderProducts();
+      document.getElementById('mainCaptureCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearExistingEditingPhotos() {
+      editingExistingPhotos = [];
+      document.getElementById('existingPhotosNotice').classList.add('hidden');
+      showToast('Fotos marcadas para quitar al guardar.', 'info');
+    }
+
+    function closeProductForm() {
+      editingId = null;
+      editingExistingPhotos = [];
+      const section = document.getElementById('productFormSection');
+      section.classList.add('hidden');
+      section.classList.remove('editing-active');
+      document.getElementById('existingPhotosNotice').classList.add('hidden');
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodDate').value = '';
+      document.getElementById('prodNote').value = '';
+      renderProducts();
+    }
+
+    function addDaysToDate(days) {
+      const target = new Date();
+      target.setDate(target.getDate() + days);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, '0');
+      const dd = String(target.getDate()).padStart(2, '0');
+      document.getElementById('prodDate').value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function setNote(locationText) {
+      document.getElementById('prodNote').value = locationText;
+    }
+
+    async function saveProduct() {
+      const name = document.getElementById('prodName').value.trim();
+      const date = document.getElementById('prodDate').value;
+      const note = document.getElementById('prodNote').value.trim();
+
+      if (!name || !date) {
+        showToast('Indica el nombre del producto y la fecha de caducidad.', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveProductBtn');
+      saveBtn.disabled = true;
+      const wasEditing = editingId !== null;
+      const targetEditId = editingId;
+
+      const newColorPhotos = attachedImages
+        .map((item) => item.colorDataUrl)
+        .filter(Boolean);
+      const finalPhotos = newColorPhotos.length > 0
+        ? newColorPhotos
+        : (wasEditing ? editingExistingPhotos : []);
+
+      try {
+        if (isCloudModeActive()) {
+          const author = currentUser.displayName || currentUser.email || 'Usuario Google';
+          if (wasEditing) {
+            const docRef = doc(firestoreDb, 'productos', String(targetEditId));
+            await updateDoc(docRef, {
+              name,
+              date,
+              note,
+              photos: finalPhotos,
+              updatedBy: author,
+              updatedAt: serverTimestamp()
+            });
+            showToast(`Producto actualizado en la nube: "${name}"`, 'info');
+          } else {
+            await addDoc(collection(firestoreDb, 'productos'), {
+              name,
+              date,
+              note,
+              photos: finalPhotos,
+              updatedBy: author,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            showToast(`"${name}" guardado en la nube${finalPhotos.length ? ` (${finalPhotos.length} foto/s)` : ''}.`, 'info');
+          }
+        } else {
+          if (wasEditing) {
+            const idx = products.findIndex((p) => String(p.id) === String(targetEditId));
+            if (idx !== -1) {
+              products[idx] = {
+                ...products[idx],
+                name,
+                date,
+                note,
+                photos: finalPhotos
+              };
+              showToast(`Producto actualizado: "${name}"`, 'info');
+            }
+          } else {
+            products.push({
+              id: String(Date.now()),
+              name,
+              date,
+              note,
+              photos: finalPhotos
+            });
+            showToast(`"${name}" guardado localmente.`, 'info');
+          }
+          persistLocalProducts();
+          renderProducts();
+        }
+
+        closeProductForm();
+        clearAllSelectedImages();
+      } catch (err) {
+        showToast('Error al guardar: ' + err.message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function deleteProduct(id) {
+      const targetItem = products.find((p) => String(p.id) === String(id));
+      if (!targetItem) return;
+
+      if (String(editingId) === String(id)) {
+        closeProductForm();
+      }
+
+      lastDeletedBackup = {
+        item: {
+          ...targetItem,
+          photos: Array.isArray(targetItem.photos) ? [...targetItem.photos] : []
+        },
+        wasCloud: isCloudModeActive()
+      };
+
+      try {
+        if (isCloudModeActive()) {
+          await deleteDoc(doc(firestoreDb, 'productos', String(id)));
+        } else {
+          products = products.filter((p) => String(p.id) !== String(id));
+          persistLocalProducts();
+          renderProducts();
+        }
+        showUndoSnackbar(targetItem.name);
+      } catch (err) {
+        lastDeletedBackup = null;
+        showToast('Error al eliminar: ' + err.message, 'error');
+      }
+    }
+
+    function showUndoSnackbar(productName) {
+      const snackbar = document.getElementById('undoSnackbar');
+      const msg = document.getElementById('undoMessage');
+      if (!snackbar || !msg) return;
+
+      msg.textContent = `Eliminado: ${productName}`;
+      snackbar.classList.remove('hidden');
+
+      if (undoSnackbarTimer) {
+        clearTimeout(undoSnackbarTimer);
+      }
+      undoSnackbarTimer = setTimeout(() => {
+        snackbar.classList.add('hidden');
+        lastDeletedBackup = null;
+      }, 6000);
+    }
+
+    async function undoLastDelete() {
+      if (!lastDeletedBackup) return;
+
+      const { item, wasCloud } = lastDeletedBackup;
+      lastDeletedBackup = null;
+
+      if (undoSnackbarTimer) {
+        clearTimeout(undoSnackbarTimer);
+        undoSnackbarTimer = null;
+      }
+      const snackbar = document.getElementById('undoSnackbar');
+      if (snackbar) snackbar.classList.add('hidden');
+
+      try {
+        if (wasCloud && isCloudModeActive()) {
+          const author = currentUser.displayName || currentUser.email || 'Usuario Google';
+          await addDoc(collection(firestoreDb, 'productos'), {
+            name: item.name,
+            date: item.date,
+            note: item.note || '',
+            photos: Array.isArray(item.photos) ? item.photos : [],
+            updatedBy: author,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          showToast(`"${item.name}" restaurado en la nube.`, 'info');
+        } else {
+          products.push({
+            id: item.id || String(Date.now()),
+            name: item.name,
+            date: item.date,
+            note: item.note || '',
+            photos: Array.isArray(item.photos) ? item.photos : []
+          });
+          persistLocalProducts();
+          renderProducts();
+          showToast(`"${item.name}" restaurado.`, 'info');
+        }
+      } catch (err) {
+        showToast('Error al restaurar: ' + err.message, 'error');
+      }
+    }
+
+    // =========================================================================
+    // Modal Visor de Fotos por Producto
+    // =========================================================================
+    function openProductPhotos(id) {
+      const target = products.find((p) => String(p.id) === String(id));
+      if (!target || !Array.isArray(target.photos) || target.photos.length === 0) {
+        showToast('Este producto no tiene fotos guardadas.', 'warn');
+        return;
+      }
+
+      document.getElementById('photoModalTitle').textContent = target.name;
+      const locStr = target.note ? ` · ${target.note}` : '';
+      document.getElementById('photoModalSub').textContent = `Caducidad: ${formatDisplayDate(target.date)}${locStr}`;
+
+      const body = document.getElementById('photoModalBody');
+      body.innerHTML = target.photos.map((src, idx) => `
+        <div class="modal-photo-frame" onclick="this.classList.toggle('zoomed')" title="Pulsa para ampliar o reducir">
+          <img src="${src}" alt="${escapeHtml(target.name)} - Foto ${idx + 1}">
+          <span class="modal-photo-caption">Foto ${idx + 1} de ${target.photos.length} (toca para ampliar)</span>
+        </div>
+      `).join('');
+
+      document.getElementById('photoViewerModal').classList.remove('hidden');
+    }
+
+    function closePhotoViewer() {
+      document.getElementById('photoViewerModal').classList.add('hidden');
+      document.getElementById('photoModalBody').innerHTML = '';
+    }
+
+    function handlePhotoModalBackdropClick(event) {
+      if (event.target === event.currentTarget) {
+        closePhotoViewer();
+      }
+    }
+
+    // =========================================================================
+    // Renderizado Ultra-Compacto de Productos (dd-mm-aaaa + ubicación derecha)
+    // =========================================================================
+    function formatDisplayDate(isoDateStr) {
+      if (!isoDateStr || typeof isoDateStr !== 'string') return '';
+      const parts = isoDateStr.split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}-${parts[1]}-${parts[0]}`;
+      }
+      return isoDateStr;
+    }
+
+    function getDaysRemaining(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('itemsList');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const sorted = [...products]
+        .filter((item) =>
+          item.name.toLowerCase().includes(query) ||
+          (item.note && item.note.toLowerCase().includes(query))
+        )
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      document.getElementById('totalCounterLabel').textContent =
+        `${sorted.length} ${sorted.length === 1 ? 'producto' : 'productos'}`;
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="empty-state">No hay productos registrados${query ? ' que coincidan con tu búsqueda' : ''}.</div>`;
+        return;
+      }
+
+      const urgentThreshold = warningDays;
+      const warnThreshold = warningDays + 4;
+
+      // Iconos SVG monocromos Material Design para las tarjetas
+      const ICON_PHOTO = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`;
+      const ICON_EDIT = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`;
+      const ICON_CAL = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>`;
+      const ICON_DEL = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
+      const ICON_PIN = `<svg style="width:12px;height:12px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>`;
+
+      container.innerHTML = sorted.map((item) => {
+        const days = getDaysRemaining(item.date);
+        let cardClass = '';
+        let pillClass = 'ok';
+        let statusLabel = `Quedan ${days} d.`;
+
+        if (days < 0) {
+          cardClass = 'danger';
+          pillClass = 'danger';
+          statusLabel = `Caducado hace ${Math.abs(days)} d.`;
+        } else if (days === 0) {
+          cardClass = 'danger';
+          pillClass = 'danger';
+          statusLabel = '¡Caduca HOY!';
+        } else if (days <= urgentThreshold) {
+          cardClass = 'danger';
+          pillClass = 'danger';
+          statusLabel = `Caduca en ${days} d.`;
+        } else if (days <= warnThreshold) {
+          cardClass = 'warn';
+          pillClass = 'warn';
+          statusLabel = `Quedan ${days} d.`;
+        }
+
+        const hasPhotos = Array.isArray(item.photos) && item.photos.length > 0;
+        const editingHighlight = String(editingId) === String(item.id) ? ' being-edited' : '';
+        const safeName = escapeHtml(item.name);
+        const formattedDate = escapeHtml(formatDisplayDate(item.date));
+        const safeNote = item.note ? escapeHtml(item.note) : '';
+        const safeId = escapeHtml(String(item.id));
+        const jsId = String(item.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsTitle = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const authorHint = item.updatedBy ? ` title="Añadido/editado por: ${escapeHtml(item.updatedBy)}"` : '';
+
+        return `
+          <div class="swipe-wrapper" data-id="${safeId}">
+            <div class="swipe-delete-bg">
+              <span>Eliminar</span>
+            </div>
+            <article class="product-card ${cardClass}${editingHighlight}" data-id="${safeId}"${authorHint}>
+              <div class="product-left-col">
+                <h3 class="product-name">${safeName}</h3>
+                <div class="product-date-row">
+                  <span class="meta-date">${formattedDate}</span>
+                  <span class="status-pill ${pillClass}">${statusLabel}</span>
+                </div>
+              </div>
+              <div class="product-right-col">
+                <div class="card-actions">
+                  ${hasPhotos ? `<button type="button" class="action-mini-btn photos-btn" onclick="openProductPhotos('${jsId}')" title="Ver ${item.photos.length} foto(s) del producto">${ICON_PHOTO}</button>` : ''}
+                  <button type="button" class="action-mini-btn" onclick="editProduct('${jsId}')" title="Editar producto">${ICON_EDIT}</button>
+                  <button type="button" class="action-mini-btn" onclick="downloadICS('${jsTitle}', '${escapeHtml(item.date)}')" title="Descargar recordatorio .ics (${warningDays} días antes a las 09:00)">${ICON_CAL}</button>
+                  <button type="button" class="action-mini-btn delete-btn" onclick="deleteProduct('${jsId}')" title="Eliminar producto">${ICON_DEL}</button>
+                </div>
+                ${safeNote ? `<div class="meta-location-right">${ICON_PIN}<span>${safeNote}</span></div>` : ''}
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      attachSwipeListeners();
+    }
+
+    function attachSwipeListeners() {
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach((card) => {
+        let startX = 0;
+        let startY = 0;
+        let currentDeltaX = 0;
+        let isHorizontalSwipe = null;
+
+        card.addEventListener('touchstart', (e) => {
+          if (e.target.closest('button')) return;
+          const touch = e.touches[0];
+          startX = touch.clientX;
+          startY = touch.clientY;
+          currentDeltaX = 0;
+          isHorizontalSwipe = null;
+          card.classList.add('dragging');
+        }, { passive: true });
+
+        card.addEventListener('touchmove', (e) => {
+          if (!startX) return;
+          const touch = e.touches[0];
+          const diffX = touch.clientX - startX;
+          const diffY = touch.clientY - startY;
+
+          if (isHorizontalSwipe === null) {
+            if (Math.abs(diffX) > 8 || Math.abs(diffY) > 8) {
+              isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY);
+            }
+          }
+
+          if (isHorizontalSwipe) {
+            if (e.cancelable) e.preventDefault();
+            currentDeltaX = Math.min(0, diffX);
+            card.style.transform = `translateX(${currentDeltaX}px)`;
+          }
+        }, { passive: false });
+
+        const finishSwipe = () => {
+          card.classList.remove('dragging');
+          const threshold = -80;
+
+          if (isHorizontalSwipe && currentDeltaX < threshold) {
+            const productId = card.getAttribute('data-id');
+            card.style.transform = 'translateX(-110%)';
+            setTimeout(() => {
+              deleteProduct(productId);
+            }, 160);
+          } else {
+            card.style.transform = 'translateX(0)';
+          }
+
+          startX = 0;
+          startY = 0;
+          currentDeltaX = 0;
+          isHorizontalSwipe = null;
+        };
+
+        card.addEventListener('touchend', finishSwipe);
+        card.addEventListener('touchcancel', finishSwipe);
+      });
+    }
+
+    // Descargar evento .ics con alarma programada a las 09:00 AM con warningDays de antelación
+    function downloadICS(title, dateStr) {
+      const alarmDate = new Date(dateStr + 'T09:00:00');
+      alarmDate.setDate(alarmDate.getDate() - warningDays);
+
+      const pad = (n) => String(n).padStart(2, '0');
+      const yyyy = alarmDate.getFullYear();
+      const mm = pad(alarmDate.getMonth() + 1);
+      const dd = pad(alarmDate.getDate());
+      const dtStart = `${yyyy}${mm}${dd}T090000`;
+      const dtEnd = `${yyyy}${mm}${dd}T093000`;
+      const displayDate = formatDisplayDate(dateStr);
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Caduca2//ES',
+        'BEGIN:VEVENT',
+        `UID:caduca2-${Date.now()}@local`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:Caduca pronto: ${title} (${displayDate})`,
+        `DESCRIPTION:Recordatorio (${warningDays} días de preaviso): "${title}" caduca el ${displayDate}.`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Recordatorio de caducidad Caduca2',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `caduca2_${title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Recordatorio .ics descargado (alarma ${warningDays} ${warningDays === 1 ? 'día' : 'días'} antes a las 09:00).`, 'info');
+    }
+
+    // =========================================================================
+    // Notificaciones y Copia de Seguridad JSON
+    // =========================================================================
+    function requestNotifPermission() {
+      if (!('Notification' in window)) {
+        showToast('Este navegador no soporta notificaciones nativas.', 'error');
+        return;
+      }
+      Notification.requestPermission().then((permission) => {
+        updateNotifPermissionLabel();
+        if (permission === 'granted') {
+          new Notification('Caduca2 · Avisos activados', {
+            body: `Te avisaremos al abrir la app si algún producto caduca en ${warningDays} días o menos.`
+          });
+          showToast('Notificaciones activadas.', 'info');
+        } else {
+          showToast('Permiso de notificaciones denegado.', 'warn');
+        }
+      });
+    }
+
+    function checkUrgentNotificationsOnLoad() {
+      const urgent = products.filter((p) => getDaysRemaining(p.date) <= warningDays);
+      if (urgent.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
+        new Notification(`Caduca2: ${urgent.length} producto(s) por caducar`, {
+          body: urgent.map((u) => `${u.name} (${formatDisplayDate(u.date)})`).join(', ')
         });
       }
-      card.querySelector('.edit').addEventListener('click', () => editProduct(item.id));
-      card.querySelector('.del').addEventListener('click', () => deleteProduct(item.id));
-      listEl.appendChild(card);
-    });
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-  }
-
-  // Filtros
-  document.querySelectorAll('.stat-card').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      activeFilter = card.dataset.filter;
-      renderProducts();
-    });
-  });
-  document.getElementById('searchInput').addEventListener('input', renderProducts);
-  document.getElementById('locationFilter').addEventListener('change', renderProducts);
-
-  // --- EXPORTAR / IMPORTAR JSON ---
-  document.getElementById('btnExportJson').addEventListener('click', async () => {
-    closeMenu();
-    const items = await idbGetAll('productos');
-    const clean = items.map(({ pendingSync, ...rest }) => rest);
-    const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `caduca2_backup_${new Date().toISOString().slice(0,10)}.json`;
-    a.click();
-    showToast(`Exportados ${clean.length} productos`);
-  });
-
-  document.getElementById('btnImportJson').addEventListener('click', () => {
-    closeMenu();
-    document.getElementById('importFileInput').click();
-  });
-
-  document.getElementById('importFileInput').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const arr = JSON.parse(text);
-      if (!Array.isArray(arr)) throw new Error('El archivo debe contener un array JSON de productos.');
-      for (const raw of arr) {
-        const id = raw.id || ('prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
-        const item = {
-          id,
-          name: raw.name || raw.nombre || 'Producto importado',
-          date: raw.date || raw.fechaCaducidad || '',
-          location: raw.location || raw.ubicacion || 'Nevera',
-          photos: Array.isArray(raw.photos) ? raw.photos : [],
-          updatedAt: raw.updatedAt || Date.now(),
-          pendingSync: true
-        };
-        await idbPut('productos', item);
-        await idbPut('pendingOps', { id, type: 'upsert', data: item });
-      }
-      await renderProducts();
-      showToast(`Importados ${arr.length} productos`);
-      if (navigator.onLine) syncWithFirestore();
-    } catch (err) {
-      alert('Error al importar JSON: ' + err.message);
-    } finally {
-      e.target.value = '';
     }
-  });
 
-  // --- ARRANQUE ---
-  (async () => {
-    await initIDB();
-    updateNetStatus();
-    const savedEmail = localStorage.getItem('caduca2_sub_email');
-    if (savedEmail) document.getElementById('subEmail').value = savedEmail;
-    await renderProducts();
-    if (navigator.onLine) syncWithFirestore();
-  })();
-})();
-</script>
+    function exportJSON() {
+      const cleanExport = products.map(({ name, date, note, photos }) => ({
+        name,
+        date,
+        note: note || '',
+        photos: Array.isArray(photos) ? photos : []
+      }));
+      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `caduca2_backup_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Copia de seguridad JSON exportada.', 'info');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported)) throw new Error('Formato inválido');
+
+          const validEntries = imported.filter((item) => item && item.name && item.date);
+          if (validEntries.length === 0) {
+            showToast('El archivo JSON no contiene productos válidos.', 'warn');
+            return;
+          }
+
+          if (isCloudModeActive()) {
+            const author = currentUser.displayName || currentUser.email || 'Importación JSON';
+            const colRef = collection(firestoreDb, 'productos');
+            for (const entry of validEntries) {
+              await addDoc(colRef, {
+                name: String(entry.name).trim(),
+                date: String(entry.date).trim(),
+                note: entry.note ? String(entry.note).trim() : '',
+                photos: Array.isArray(entry.photos) ? entry.photos : [],
+                updatedBy: author,
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+              });
+            }
+            showToast(`Se subieron ${validEntries.length} productos a Firestore.`, 'info');
+          } else {
+            products = validEntries.map((entry, idx) => ({
+              id: String(Date.now() + idx),
+              name: String(entry.name).trim(),
+              date: String(entry.date).trim(),
+              note: entry.note ? String(entry.note).trim() : '',
+              photos: Array.isArray(entry.photos) ? entry.photos : []
+            }));
+            persistLocalProducts();
+            renderProducts();
+            showToast(`Se importaron ${products.length} productos localmente.`, 'info');
+          }
+
+          closeProductForm();
+        } catch (err) {
+          showToast('Error al importar JSON: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    // Exponer funciones al ámbito global window
+    Object.assign(window, {
+      triggerPwaInstall,
+      toggleSettingsPanel,
+      openHelpModal,
+      closeHelpModal,
+      setAiTimeoutPreset,
+      subscribeDailyEmail,
+      unsubscribeDailyEmail,
+      handleCloudStatusClick,
+      saveAndConnectFirebase,
+      resetDefaultFirebase,
+      saveApiKeyOnly,
+      syncModelsFromAPI,
+      saveGeneralSettings,
+      signInWithGoogle,
+      signOutGoogle,
+      requestNotifPermission,
+      hideToast,
+      handlePrimaryImageSelected,
+      handleExtraImageSelected,
+      removeAttachedImage,
+      clearAllSelectedImages,
+      runOptimizedApiAnalysis,
+      cancelApiAnalysis,
+      sendToLocalGeminiApp,
+      pasteFromGeminiClipboard,
+      applyManualPasteText,
+      openNewProductForm,
+      editProduct,
+      clearExistingEditingPhotos,
+      closeProductForm,
+      addDaysToDate,
+      setNote,
+      saveProduct,
+      deleteProduct,
+      undoLastDelete,
+      openProductPhotos,
+      closePhotoViewer,
+      handlePhotoModalBackdropClick,
+      renderProducts,
+      downloadICS,
+      exportJSON,
+      importJSON
+    });
+  </script>
 </body>
 </html>
