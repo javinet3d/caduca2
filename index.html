@@ -25,23 +25,41 @@
       --ok-bg: #e8f5e9;
       --border: #e5e7eb;
       --radius: 14px;
+      --container-max: 720px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       margin: 0;
+      padding: 0;
+    }
+    body {
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 88px;
+      padding-bottom: 92px;
     }
+
+    /* Header alineado con el contenedor principal */
     header {
+      width: 100%;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
-      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 30;
       box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -50,52 +68,65 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
+      min-width: 0;
+      flex: 1;
     }
     .brand img {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
+      flex-shrink: 0;
       box-shadow: 0 2px 6px rgba(0,0,0,0.25);
       transition: transform 0.15s ease;
     }
     .brand:active img { transform: scale(0.94); }
+    .brand-text {
+      min-width: 0;
+    }
     .brand-text h1 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
     .brand-text small {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
     .status-pill {
       font-size: 0.72rem;
-      padding: 4px 9px;
+      padding: 5px 9px;
       border-radius: 999px;
       background: rgba(255,255,255,0.18);
       display: flex;
       align-items: center;
       gap: 5px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #4ade80;
+      flex-shrink: 0;
     }
     .dot.offline { background: #fbbf24; }
     .menu-btn {
@@ -110,15 +141,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .menu-btn:hover { background: rgba(255,255,255,0.28); }
 
     /* Dropdown Menu Agrupado */
     .dropdown-menu {
       position: fixed;
-      top: 66px;
-      right: 12px;
-      width: 280px;
+      top: 64px;
+      right: 16px;
+      width: min(280px, calc(100vw - 32px));
       background: var(--card);
       border-radius: var(--radius);
       box-shadow: 0 12px 32px rgba(0,0,0,0.22);
@@ -157,55 +189,77 @@
       font-size: 0.8rem;
       color: var(--primary-dark);
       border-bottom: 1px solid #dbeafe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
+    /* Contenedor Principal perfectamente alineado */
     main {
-      max-width: 720px;
+      width: 100%;
+      max-width: var(--container-max);
       margin: 0 auto;
-      padding: 14px;
+      padding: 16px;
     }
 
     /* Resumen rápido */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
+      width: 100%;
     }
     .stat-card {
       background: var(--card);
       border-radius: 12px;
-      padding: 10px;
+      padding: 12px 8px;
       text-align: center;
       border: 1px solid var(--border);
       cursor: pointer;
+      min-width: 0;
     }
-    .stat-card.active { outline: 2px solid var(--primary); }
-    .stat-num { font-size: 1.35rem; font-weight: 800; display: block; }
-    .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .stat-card.active { outline: 2px solid var(--primary); outline-offset: -2px; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; display: block; line-height: 1.2; }
+    .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; }
     .stat-danger .stat-num { color: var(--danger); }
     .stat-warn .stat-num { color: var(--warn); }
     .stat-ok .stat-num { color: var(--ok); }
 
-    /* Buscador y filtros */
+    /* Buscador y filtros alineados */
     .toolbar {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 10px;
       margin-bottom: 14px;
+      width: 100%;
+    }
+    @media (max-width: 440px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
     }
     .toolbar input, .toolbar select {
-      padding: 10px 12px;
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card);
       font-size: 0.92rem;
       color: var(--text);
     }
-    .toolbar input { flex: 1; }
 
     /* Lista de productos */
-    .product-list { display: flex; flex-direction: column; gap: 10px; }
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
     .product-card {
+      width: 100%;
       background: var(--card);
       border-radius: var(--radius);
       padding: 12px;
@@ -229,11 +283,14 @@
       color: var(--muted);
       cursor: pointer;
     }
-    .product-info { flex: 1; min-width: 0; }
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
     .product-title {
       font-weight: 700;
-      font-size: 1rem;
-      margin: 0 0 4px;
+      font-size: 0.98rem;
+      margin: 0 0 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -249,7 +306,8 @@
       padding: 3px 8px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
+      white-space: nowrap;
     }
     .badge-danger { background: var(--danger-bg); color: var(--danger); }
     .badge-warn { background: var(--warn-bg); color: var(--warn); }
@@ -261,6 +319,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex-shrink: 0;
     }
     .icon-btn {
       border: 1px solid var(--border);
@@ -340,7 +399,7 @@
       margin-bottom: 5px;
       color: #374151;
     }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -392,7 +451,6 @@
       gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
 
     .toast {
@@ -407,9 +465,14 @@
       font-size: 0.85rem;
       z-index: 80;
       display: none;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     .empty-state {
+      width: 100%;
       text-align: center;
       padding: 40px 20px;
       color: var(--muted);
@@ -423,30 +486,31 @@
 <body>
 
 <header>
-  <div class="brand" id="brandBtn" title="Pulsa para ver descripción e instrucciones">
-    <img src="./icon-192.png" alt="Icono Caduca2" />
-    <div class="brand-text">
-      <h1>Caduca2 <span style="font-size:0.75rem;opacity:0.85;">ⓘ</span></h1>
-      <small>Control de despensa y avisos</small>
+  <div class="header-inner">
+    <div class="brand" id="brandBtn" title="Pulsa para ver descripción e instrucciones">
+      <img src="./icon-192.png" alt="Icono Caduca2" />
+      <div class="brand-text">
+        <h1>Caduca2 <span style="font-size:0.75rem;opacity:0.85;">ⓘ</span></h1>
+        <small>Control de despensa y avisos</small>
+      </div>
     </div>
-  </div>
-  <div class="header-actions">
-    <div class="status-pill" id="netStatus">
-      <span class="dot" id="netDot"></span>
-      <span id="netText">Online</span>
+    <div class="header-actions">
+      <div class="status-pill" id="netStatus">
+        <span class="dot" id="netDot"></span>
+        <span id="netText">Online</span>
+      </div>
+      <button class="menu-btn" id="menuToggle" aria-label="Menú principal">☰</button>
     </div>
-    <button class="menu-btn" id="menuToggle" aria-label="Menú principal">☰</button>
   </div>
 </header>
 
-<!-- Menú Agrupado -->
+<!-- Menú Agrupado (sin opciones técnicas de Firebase) -->
 <nav class="dropdown-menu" id="mainMenu">
   <div class="user-info-bar" id="authStatusBar">Modo local (sin sesión Google)</div>
 
-  <div class="menu-section-title">Cuenta y Nube (Firestore)</div>
+  <div class="menu-section-title">Cuenta y Sincronización</div>
   <button class="menu-item" id="btnGoogleLogin">🔐 Iniciar sesión con Gmail</button>
   <button class="menu-item" id="btnSyncNow">🔄 Sincronizar ahora</button>
-  <button class="menu-item" id="btnFirebaseCfg">⚙️ Configurar proyecto Firebase</button>
 
   <div class="menu-divider"></div>
   <div class="menu-section-title">Alertas por Correo</div>
@@ -544,7 +608,7 @@
       <button class="close-btn" data-close="subscribeModal">&times;</button>
     </div>
     <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">
-      Recibe un resumen automático cada mañana cuando haya alimentos caducados o próximos a caducar (lee la colección <code>suscriptores</code> de Firestore).
+      Recibe un resumen automático cada mañana cuando haya alimentos caducados o próximos a caducar.
     </p>
     <form id="subscribeForm">
       <div class="form-group">
@@ -569,24 +633,6 @@
   </div>
 </div>
 
-<!-- Modal Configuración Firebase -->
-<div class="modal-backdrop" id="firebaseModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>⚙️ Configuración de Firebase</h2>
-      <button class="close-btn" data-close="firebaseModal">&times;</button>
-    </div>
-    <p style="font-size:0.83rem;color:var(--muted);margin-top:0;">
-      Pega el objeto <code>firebaseConfig</code> de tu proyecto <strong>caduca2-app</strong> (Consola Firebase &gt; Configuración del proyecto &gt; Tus apps). Se guarda localmente en este navegador.
-    </p>
-    <div class="form-group">
-      <label for="fbConfigInput">JSON / Objeto firebaseConfig</label>
-      <textarea id="fbConfigInput" rows="7" placeholder='{"apiKey": "...", "authDomain": "caduca2-app.firebaseapp.com", "projectId": "caduca2-app", ...}'></textarea>
-    </div>
-    <button type="button" class="btn btn-primary" id="btnSaveFbConfig">Guardar y conectar</button>
-  </div>
-</div>
-
 <!-- Modal Descripción e Instrucciones (al pulsar icono/título) -->
 <div class="modal-backdrop" id="helpModal">
   <div class="modal">
@@ -599,12 +645,12 @@
     </div>
     <div style="font-size:0.9rem;line-height:1.5;color:#374151;">
       <p><strong>¿Qué es Caduca2?</strong><br>
-      Una aplicación web progresiva (PWA) para controlar las fechas de caducidad de tus alimentos en Nevera, Congelador y Despensa, diseñada para funcionar <strong>100% sin conexión (offline)</strong> y sincronizarse con Firestore.</p>
+      Una aplicación web progresiva (PWA) para controlar las fechas de caducidad de tus alimentos en Nevera, Congelador y Despensa, diseñada para funcionar <strong>100% sin conexión (offline)</strong> y sincronizarse con la nube.</p>
       <p><strong>Instrucciones de uso:</strong></p>
       <ol style="padding-left:20px;margin:6px 0;">
         <li><strong>Añadir productos:</strong> Pulsa el botón azul <strong>+</strong>, indica nombre, fecha, ubicación y haz fotos del envase si lo deseas.</li>
-        <li><strong>Trabajo Offline y Sincronización:</strong> Todo se guarda primero en tu dispositivo (IndexedDB). Abre el menú <strong>☰</strong> para iniciar sesión con tu cuenta de <strong>Gmail</strong> y sincronizar con Firestore automáticamente al tener red.</li>
-        <li><strong>Avisos diarios por correo:</strong> En el menú <strong>☰ &gt; Suscribirse a avisos diarios</strong> puedes registrar tu email en la colección <code>suscriptores</code> para recibir alertas matinales.</li>
+        <li><strong>Trabajo Offline y Sincronización:</strong> Todo se guarda primero en tu dispositivo (IndexedDB). Abre el menú <strong>☰</strong> para iniciar sesión con tu cuenta de <strong>Gmail</strong> y sincronizar automáticamente al tener conexión.</li>
+        <li><strong>Avisos diarios por correo:</strong> En el menú <strong>☰ &gt; Suscribirse a avisos diarios</strong> puedes registrar tu email para recibir alertas matinales.</li>
         <li><strong>Copia JSON:</strong> Exporta o importa toda tu base de datos en formato JSON desde el menú agrupado <strong>☰</strong>.</li>
         <li><strong>Instalar en Chrome:</strong> Usa <em>Instalar App</em> en el menú o el icono de instalación de la barra de direcciones de Chrome para usarla como app nativa.</li>
       </ol>
@@ -625,7 +671,7 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- Firebase SDKs (Compat para máxima compatibilidad en archivo único estático) -->
+<!-- Firebase SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -633,6 +679,22 @@
 <script>
 (() => {
   'use strict';
+
+  // --- CONFIGURACIÓN FIREBASE INTEGRADA ---
+  const firebaseConfig = {
+    apiKey: "AIzaSyAjEqkm3sQK6rKUMYTf5SVTsKCwCEOhvqY",
+    authDomain: "caduca2-app.firebaseapp.com",
+    projectId: "caduca2-app",
+    storageBucket: "caduca2-app.firebasestorage.app",
+    messagingSenderId: "621332652148",
+    appId: "1:621332652148:web:1d10b769a9df5c092bb121",
+    measurementId: "G-DTQM06PM8H"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const fbAuth = firebase.auth();
+  const fbDb = firebase.firestore();
+  let currentUser = null;
 
   // --- REGISTRO SERVICE WORKER ---
   if ('serviceWorker' in navigator) {
@@ -749,84 +811,26 @@
     });
   }
 
-  // --- FIREBASE & SINCRONIZACIÓN ---
-  let fbApp = null;
-  let fbAuth = null;
-  let fbDb = null;
-  let currentUser = null;
-
-  const DEFAULT_FB_CONFIG = {
-    projectId: "caduca2-app",
-    authDomain: "caduca2-app.firebaseapp.com"
-  };
-
-  function getSavedFbConfig() {
-    try {
-      const raw = localStorage.getItem('caduca2_fb_config');
-      return raw ? JSON.parse(raw) : DEFAULT_FB_CONFIG;
-    } catch { return DEFAULT_FB_CONFIG; }
-  }
-
-  function initFirebase() {
-    const cfg = getSavedFbConfig();
-    if (!cfg || !cfg.apiKey) {
-      document.getElementById('authStatusBar').textContent = 'Configura Firebase en el menú para nube';
-      return false;
-    }
-    try {
-      fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
-      fbAuth = firebase.auth();
-      fbDb = firebase.firestore();
-
-      fbAuth.onAuthStateChanged((user) => {
-        currentUser = user;
-        const bar = document.getElementById('authStatusBar');
-        const btnLogin = document.getElementById('btnGoogleLogin');
-        if (user) {
-          bar.textContent = `Conectado: ${user.email}`;
-          btnLogin.textContent = '🚪 Cerrar sesión Google';
-          document.getElementById('subEmail').value = user.email;
-          if (navigator.onLine) syncWithFirestore();
-        } else {
-          bar.textContent = 'Modo local (sin sesión Google)';
-          btnLogin.textContent = '🔐 Iniciar sesión con Gmail';
-        }
-      });
-      return true;
-    } catch (err) {
-      console.error('Error init Firebase:', err);
-      return false;
-    }
-  }
-
-  document.getElementById('btnFirebaseCfg').addEventListener('click', () => {
-    closeMenu();
-    document.getElementById('fbConfigInput').value = JSON.stringify(getSavedFbConfig(), null, 2);
-    openModal('firebaseModal');
-  });
-
-  document.getElementById('btnSaveFbConfig').addEventListener('click', () => {
-    try {
-      let text = document.getElementById('fbConfigInput').value.trim();
-      // Permitir pegar objeto JS sin comillas en claves si el usuario lo copia directo de Firebase Console
-      if (!text.startsWith('{')) text = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-      const parsed = JSON.parse(text);
-      localStorage.setItem('caduca2_fb_config', JSON.stringify(parsed));
-      closeModal('firebaseModal');
-      showToast('Configuración guardada. Recargando conexión...');
-      setTimeout(() => location.reload(), 700);
-    } catch (e) {
-      alert('Formato JSON inválido. Asegúrate de que las claves y valores tengan comillas dobles ("apiKey": "...").');
+  // --- AUTENTICACIÓN GOOGLE & SINCRONIZACIÓN ---
+  fbAuth.onAuthStateChanged((user) => {
+    currentUser = user;
+    const bar = document.getElementById('authStatusBar');
+    const btnLogin = document.getElementById('btnGoogleLogin');
+    if (user) {
+      bar.textContent = `Conectado: ${user.email}`;
+      btnLogin.textContent = '🚪 Cerrar sesión Google';
+      if (!document.getElementById('subEmail').value) {
+        document.getElementById('subEmail').value = user.email;
+      }
+      if (navigator.onLine) syncWithFirestore();
+    } else {
+      bar.textContent = 'Modo local (sin sesión Google)';
+      btnLogin.textContent = '🔐 Iniciar sesión con Gmail';
     }
   });
 
   document.getElementById('btnGoogleLogin').addEventListener('click', async () => {
     closeMenu();
-    if (!fbAuth) {
-      openModal('firebaseModal');
-      showToast('Primero pega tu firebaseConfig');
-      return;
-    }
     if (currentUser) {
       await fbAuth.signOut();
       showToast('Sesión cerrada');
@@ -847,15 +851,11 @@
       showToast('Estás offline. Se sincronizará al volver la red.');
       return;
     }
-    if (!fbDb) {
-      openModal('firebaseModal');
-      return;
-    }
     syncWithFirestore();
   });
 
   async function syncWithFirestore() {
-    if (!fbDb || !navigator.onLine) return;
+    if (!navigator.onLine) return;
     try {
       // 1. Subir operaciones pendientes creadas offline
       const pending = await idbGetAll('pendingOps');
@@ -910,10 +910,8 @@
     e.preventDefault();
     const email = document.getElementById('subEmail').value.trim().toLowerCase();
     const diasAviso = Number(document.getElementById('subDays').value);
-    if (!fbDb) {
-      closeModal('subscribeModal');
-      openModal('firebaseModal');
-      showToast('Configura Firebase para guardar suscripciones');
+    if (!navigator.onLine) {
+      showToast('Necesitas conexión para registrar tu correo.');
       return;
     }
     try {
@@ -934,9 +932,10 @@
   document.getElementById('btnUnsubscribe').addEventListener('click', async () => {
     const email = document.getElementById('subEmail').value.trim().toLowerCase();
     if (!email) { alert('Introduce el correo a dar de baja.'); return; }
-    if (!fbDb) { alert('Firebase no configurado.'); return; }
+    if (!navigator.onLine) { showToast('Necesitas conexión para tramitar la baja.'); return; }
     try {
       await fbDb.collection('suscriptores').doc(email).delete();
+      localStorage.removeItem('caduca2_sub_email');
       closeModal('subscribeModal');
       showToast(`Baja tramitada para ${email}`);
     } catch (err) {
@@ -1031,7 +1030,7 @@
     await renderProducts();
     showToast('Guardado localmente');
 
-    if (navigator.onLine && fbDb) {
+    if (navigator.onLine) {
       syncWithFirestore();
     }
   });
@@ -1056,7 +1055,7 @@
     await idbPut('pendingOps', { id, type: 'delete' });
     await renderProducts();
     showToast('Producto eliminado');
-    if (navigator.onLine && fbDb) syncWithFirestore();
+    if (navigator.onLine) syncWithFirestore();
   }
 
   // --- CÁLCULO DÍAS Y RENDER ---
@@ -1128,7 +1127,7 @@
 
       const hasPhoto = Array.isArray(item.photos) && item.photos.length > 0;
       const thumbHtml = hasPhoto
-        ? `<img class="product-thumb" src="${item.photos[0]}" alt="${item.name}" />`
+        ? `<img class="product-thumb" src="${item.photos[0]}" alt="${escapeHtml(item.name)}" />`
         : `<div class="product-thumb">🥫</div>`;
 
       const card = document.createElement('div');
@@ -1219,7 +1218,7 @@
       }
       await renderProducts();
       showToast(`Importados ${arr.length} productos`);
-      if (navigator.onLine && fbDb) syncWithFirestore();
+      if (navigator.onLine) syncWithFirestore();
     } catch (err) {
       alert('Error al importar JSON: ' + err.message);
     } finally {
@@ -1233,8 +1232,8 @@
     updateNetStatus();
     const savedEmail = localStorage.getItem('caduca2_sub_email');
     if (savedEmail) document.getElementById('subEmail').value = savedEmail;
-    initFirebase();
     await renderProducts();
+    if (navigator.onLine) syncWithFirestore();
   })();
 })();
 </script>
