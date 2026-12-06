@@ -3727,11 +3727,10 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         const itemLoc = (item.location || item.note || '').trim();
         const safeLoc = itemLoc ? escapeHtml(itemLoc) : '';
         const safeId = escapeHtml(String(item.id));
-        const jsId = String(item.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        const jsTitle = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeDate = escapeHtml(String(item.date || ''));
 
         const thumbHtml = hasPhotos
-          ? `<img class="product-list-thumb" src="${item.photos[0]}" alt="${safeName}" onclick="openProductPhotos('${jsId}')" title="Ver ${item.photos.length} foto(s)">`
+          ? `<img class="product-list-thumb" src="${item.photos[0]}" alt="${safeName}" data-action="photos" data-id="${safeId}" title="Ver ${item.photos.length} foto(s)">`
           : `<div class="product-list-thumb-placeholder" title="Sin foto">${ICON_NO_IMG}</div>`;
 
         return `
@@ -3751,9 +3750,9 @@ Responde ÚNICAMENTE con un objeto JSON válido:
               </div>
               <div class="product-right-col">
                 <div class="card-actions">
-                  <button type="button" class="action-mini-btn" onclick="editProduct('${jsId}')" title="Editar">${ICON_EDIT}</button>
-                  <button type="button" class="action-mini-btn" onclick="downloadICS('${jsTitle}', '${escapeHtml(item.date)}')" title="Recordatorio .ics">${ICON_CAL}</button>
-                  <button type="button" class="action-mini-btn delete-btn" onclick="deleteProduct('${jsId}')" title="Eliminar">${ICON_DEL}</button>
+                  <button type="button" class="action-mini-btn" data-action="edit" data-id="${safeId}" title="Editar">${ICON_EDIT}</button>
+                  <button type="button" class="action-mini-btn" data-action="ics" data-title="${safeName}" data-date="${safeDate}" title="Recordatorio .ics">${ICON_CAL}</button>
+                  <button type="button" class="action-mini-btn delete-btn" data-action="delete" data-id="${safeId}" title="Eliminar">${ICON_DEL}</button>
                 </div>
                 ${safeLoc ? `<div class="meta-location-right">${ICON_PIN}<span>${safeLoc}</span></div>` : ''}
               </div>
@@ -3763,6 +3762,25 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       }).join('');
 
       attachSwipeListeners();
+      bindListActionButtons();
+    }
+
+    function bindListActionButtons() {
+      const container = document.getElementById('itemsList');
+      if (!container || container._delegatedBound) return;
+      container._delegatedBound = true;
+      container.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.getAttribute('data-action');
+        const id = target.getAttribute('data-id');
+        if (action === 'photos' && id) openProductPhotos(id);
+        else if (action === 'edit' && id) editProduct(id);
+        else if (action === 'delete' && id) deleteProduct(id);
+        else if (action === 'ics') {
+          downloadICS(target.getAttribute('data-title') || 'Producto', target.getAttribute('data-date') || '');
+        }
+      });
     }
 
     function attachSwipeListeners() {
@@ -3849,8 +3867,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         'END:VALARM',
         'END:VEVENT',
         'END:VCALENDAR'
-      ].join('
-');
+      ].join('\r\n');
 
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
