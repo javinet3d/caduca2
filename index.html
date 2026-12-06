@@ -2088,25 +2088,42 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      onSnapshot,
-      setDoc,
-      deleteDoc,
-      doc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    // Firebase SDK se carga de forma dinámica (import()) para que, sin conexión,
+    // un fallo de red NO impida que arranque la app y se lean los datos locales.
+    let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+        getRedirectResult, signOut, onAuthStateChanged,
+        getFirestore, collection, onSnapshot, setDoc, deleteDoc, doc, serverTimestamp;
+    let fbSdkPromise = null;
+    let firebaseInitDone = false;
+    let firebaseInitRunning = false;
+
+    async function loadFirebaseSdk() {
+      if (!fbSdkPromise) {
+        fbSdkPromise = (async () => {
+          // Esperar a que el Service Worker controle la página para que cachee el SDK
+          if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+            await Promise.race([
+              navigator.serviceWorker.ready.then(() => new Promise((r) => {
+                if (navigator.serviceWorker.controller) return r();
+                navigator.serviceWorker.addEventListener('controllerchange', () => r(), { once: true });
+              })),
+              new Promise((r) => setTimeout(r, 3000))
+            ]).catch(() => {});
+          }
+          const B = 'https://www.gstatic.com/firebasejs/11.0.2/';
+          const [appM, authM, fsM] = await Promise.all([
+            import(B + 'firebase-app.js'),
+            import(B + 'firebase-auth.js'),
+            import(B + 'firebase-firestore.js')
+          ]);
+          ({ initializeApp } = appM);
+          ({ getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+             getRedirectResult, signOut, onAuthStateChanged } = authM);
+          ({ getFirestore, collection, onSnapshot, setDoc, deleteDoc, doc, serverTimestamp } = fsM);
+        })().catch((e) => { fbSdkPromise = null; throw e; });
+      }
+      return fbSdkPromise;
+    }
 
     // Configuración Firebase integrada (oculta de los menús)
     const FIREBASE_CONFIG = {
@@ -2297,7 +2314,9 @@
       const txt = document.getElementById('netStatusText');
       if (dot) dot.classList.toggle('offline', !online);
       if (txt) txt.textContent = online ? 'Online' : 'Offline';
-      if (online && currentUser && firestoreDb) {
+      if (online && !firebaseInitDone) {
+        initFirebase();
+      } else if (online && currentUser && firestoreDb) {
         flushPendingOpsAndSync();
       }
     }
@@ -2307,14 +2326,24 @@
     // =========================================================================
     // Arranque Principal
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', async () => {
+    async function bootApp() {
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
+      } catch (e) {}
       await initIDB();
       await migrateLegacyLocalStorageIfNeeded();
       loadSettingsFromStorage();
       await reloadLocalProducts();
       updateNetworkUI();
       await initFirebase();
-    });
+    }
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
 
     function loadSettingsFromStorage() {
       const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';
@@ -2391,10 +2420,16 @@
     // 3. Firebase Auth (Gmail) + Sincronización Offline/Online con Firestore
     // =========================================================================
     async function initFirebase() {
+      if (firebaseInitDone || firebaseInitRunning) return;
+      if (!navigator.onLine) return; // se reintenta al volver la conexión
+      firebaseInitRunning = true;
       try {
+        await loadFirebaseSdk();
+
         firebaseApp = initializeApp(FIREBASE_CONFIG);
         firebaseAuth = getAuth(firebaseApp);
         firestoreDb = getFirestore(firebaseApp);
+        firebaseInitDone = true;
 
         try {
           await getRedirectResult(firebaseAuth);
@@ -2416,7 +2451,9 @@
           }
         });
       } catch (err) {
-        console.error('Firebase init error:', err);
+        console.warn('Firebase no disponible (modo offline):', err);
+      } finally {
+        firebaseInitRunning = false;
       }
     }
 
@@ -2463,6 +2500,9 @@
       unsubscribeFirestore = onSnapshot(
         colRef,
         async (snapshot) => {
+          // Sin conexión Firestore emite un snapshot vacío "desde caché":
+          // tratarlo como verdad borraba todos los productos locales.
+          if (snapshot.metadata.fromCache || !navigator.onLine) return;
           const pendingOps = await idbGetAll('pendingOps');
           const pendingIds = new Set(pendingOps.map((p) => String(p.id)));
           const remoteIds = new Set();
