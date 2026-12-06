@@ -3332,13 +3332,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     function normalizeExtractedDate(rawDateStr) {
       if (!rawDateStr) return '';
       const clean = rawDateStr.trim();
-      let m = clean.match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      let m = clean.match(/\b(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/);
       if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      m = clean.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})/);
+      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})\b/);
       if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      m = clean.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})/);
+      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})\b/);
       if (m) return `20${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      m = clean.match(/(\d{1,2})[-\/.](20\d{2})/);
+      m = clean.match(/\b(\d{1,2})[-\/.](20\d{2})\b/);
       if (m) {
         const year = parseInt(m[2], 10);
         const month = parseInt(m[1], 10);
@@ -3376,15 +3376,14 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
       if (!detectedProduct) {
         const stripped = text
-          .replace(/20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}/g, '')
-          .replace(/\d{1,2}[-\/.]\d{1,2}[-\/.](?:20)?\d{2}/g, '')
-          .replace(/\d{1,2}[-\/.]20\d{2}/g, '')
+          .replace(/\b20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g, '')
+          .replace(/\b\d{1,2}[-\/.]\d{1,2}[-\/.](?:20)?\d{2}\b/g, '')
+          .replace(/\b\d{1,2}[-\/.]20\d{2}\b/g, '')
           .replace(/\|/g, ' ')
           .replace(/^(producto|caducidad|fecha)\s*:\s*/i, '')
           .trim();
         if (stripped && stripped.toUpperCase() !== 'PRODUCTO') {
-          detectedProduct = stripped.split('
-')[0].trim();
+          detectedProduct = stripped.split('\n')[0].trim();
         }
       }
 
@@ -3728,8 +3727,8 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         const itemLoc = (item.location || item.note || '').trim();
         const safeLoc = itemLoc ? escapeHtml(itemLoc) : '';
         const safeId = escapeHtml(String(item.id));
-        const jsId = String(item.id).replace(/\/g, '\\').replace(/'/g, "\'");
-        const jsTitle = item.name.replace(/\/g, '\\').replace(/'/g, "\'");
+        const jsId = String(item.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const jsTitle = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
         const thumbHtml = hasPhotos
           ? `<img class="product-list-thumb" src="${item.photos[0]}" alt="${safeName}" onclick="openProductPhotos('${jsId}')" title="Ver ${item.photos.length} foto(s)">`
