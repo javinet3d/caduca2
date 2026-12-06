@@ -1,4 +1,4 @@
-const CACHE_NAME = 'caduca2-pwa-v5';
+const CACHE_NAME = 'caduca2-pwa-v6';
 const LOCAL_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const LOCAL_ASSETS = [
   './icon-180.png',
   './icon-192.png',
   './icon-512.png',
-  './icon-maskable-512.png'
+  './icon-maskable-512.png',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,16 +37,16 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Nunca interceptar llamadas dinámicas a Firebase Auth/Firestore ni API de Gemini
+  // No interceptar tráfico dinámico de Firestore, Firebase Auth ni API Gemini
   if (
-    url.hostname.includes('googleapis.com') && !url.hostname.includes('fonts.googleapis.com') ||
+    (url.hostname.includes('googleapis.com') && !url.hostname.includes('fonts.googleapis.com')) ||
     url.hostname.includes('firebaseio.com') ||
     url.hostname.includes('firebaseapp.com')
   ) {
     return;
   }
 
-  // Navegación HTML: Network-first con respaldo inmediato en caché offline
+  // Navegación HTML: Network-first con respaldo offline inmediato
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -59,15 +60,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Recursos estáticos (app, iconos, fuentes, SDKs): Cache-first con actualización en segundo plano
+  // Estáticos (app, iconos, fuentes, SDKs): Cache-first con actualización en segundo plano
   event.respondWith(
     caches.match(req).then((cached) => {
-      if (cached) {
-        return cached;
-      }
+      if (cached) return cached;
       return fetch(req)
         .then((res) => {
-          if (res && res.status === 200 && (url.origin === self.location.origin || url.hostname.includes('gstatic.com') || url.hostname.includes('fonts.'))) {
+          if (
+            res &&
+            res.status === 200 &&
+            (url.origin === self.location.origin ||
+              url.hostname.includes('gstatic.com') ||
+              url.hostname.includes('fonts.'))
+          ) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }

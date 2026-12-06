@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#1a73e8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Caduca2">
-  <title>Caduca2</title>
-  <!-- Favicon, Apple Touch Icon y Manifest PWA (Material Design 3) -->
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-  <link rel="manifest" href="manifest.json">
-  <!-- Tipografía Inter / Google Sans -->
+  <title>Caduca2 · Control de Caducidades</title>
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Paleta clara minimalista estilo Google Gemini / Material Design 3 */
     :root {
       --bg: #ffffff;
       --surface: #f8fafd;
@@ -32,14 +30,12 @@
       --border: #e3e8ee;
       --border-strong: #d2d9e2;
 
-      /* Acentos Google / Gemini */
       --primary: #1a73e8;
       --primary-dark: #0b57d0;
       --primary-soft: #e8f0fe;
       --gemini-gradient: linear-gradient(135deg, #1a73e8 0%, #4285f4 55%, #669df6 100%);
       --gemini-subtle-bg: linear-gradient(135deg, #f3f7fe 0%, #eef3fc 100%);
 
-      /* Estados semánticos pastel */
       --success: #137333;
       --success-bg: #e6f4ea;
       --success-border: #ceead6;
@@ -59,11 +55,11 @@
 
       --shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.06);
       --shadow-sm: 0 2px 8px rgba(60, 64, 67, 0.08);
-      --shadow-md: 0 6px 20px rgba(60, 64, 67, 0.12);
-      --shadow-lg: 0 12px 32px rgba(60, 64, 67, 0.18);
+      --shadow-md: 0 6px 20px rgba(60, 64, 67, 0.14);
+      --shadow-lg: 0 12px 32px rgba(60, 64, 67, 0.22);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: 'Google Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -80,7 +76,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 0 14px 96px 14px;
+      padding: 0 14px 104px 14px;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
@@ -95,7 +91,6 @@
       display: none !important;
     }
 
-    /* Iconos SVG inline estandarizados */
     .m-icon {
       width: 20px;
       height: 20px;
@@ -114,12 +109,12 @@
       vertical-align: middle;
     }
 
-    /* 1. Barra superior ultra limpia (Material Design 3) */
+    /* 1. Barra superior limpia */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       display: flex;
@@ -127,8 +122,8 @@
       justify-content: space-between;
       gap: 8px;
       padding: 12px 2px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(227, 232, 238, 0.75);
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(227, 232, 238, 0.8);
     }
 
     .brand-group {
@@ -138,34 +133,47 @@
       min-width: 0;
       cursor: pointer;
       user-select: none;
-      border-radius: 12px;
-      padding: 2px 6px 2px 2px;
+      border-radius: 14px;
+      padding: 3px 8px 3px 3px;
       transition: background-color 0.15s ease;
     }
+
     .brand-group:hover {
       background: var(--surface-container);
     }
 
-    .brand-logo-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: var(--surface-container);
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .brand-logo-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       flex-shrink: 0;
       box-shadow: var(--shadow-xs);
     }
 
+    .brand-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     header h1 {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--text);
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
@@ -175,7 +183,29 @@
       flex-shrink: 0;
     }
 
-    /* Indicador único de nube en cabecera */
+    .net-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-container);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34a853;
+    }
+
+    .net-dot.offline {
+      background: #f9ab00;
+    }
+
     .cloud-status-icon {
       width: 36px;
       height: 36px;
@@ -226,7 +256,7 @@
       transform: scale(0.94);
     }
 
-    /* Notificación Toast flotante auto-ocultable (3s) */
+    /* Toast flotante */
     .toast-banner {
       position: fixed;
       top: 16px;
@@ -274,10 +304,10 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    /* Barra flotante inferior con botón Deshacer */
+    /* Snackbar Deshacer */
     .undo-snackbar {
       position: fixed;
-      bottom: 20px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
@@ -308,15 +338,6 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
-    }
-
-    .undo-btn:hover {
-      background: #aecbfa;
-    }
-
-    .undo-btn:active {
-      transform: scale(0.95);
     }
 
     @keyframes undoSlideUp {
@@ -324,7 +345,7 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
 
-    /* Tarjetas estructurales Material Design 3 */
+    /* Tarjetas estructurales */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -349,18 +370,7 @@
       margin: 0;
     }
 
-    .capture-section-header {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-      margin: 0 0 11px 2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Acordeones plegables de Configuración (<details>/<summary>) */
+    /* Acordeones agrupados de Configuración */
     .settings-accordion {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -392,7 +402,6 @@
       gap: 10px;
       user-select: none;
       background: #ffffff;
-      transition: background-color 0.15s ease;
     }
 
     .settings-accordion summary:hover {
@@ -437,13 +446,12 @@
       background: var(--surface);
     }
 
-    /* Tarjeta de perfil de usuario Google dentro del menú */
     .account-status-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -498,24 +506,10 @@
       text-overflow: ellipsis;
     }
 
-    .sub-config-details {
-      margin-top: 6px;
-      border-top: 1px dashed var(--border-strong);
-      padding-top: 10px;
-    }
-
-    .sub-config-details summary {
-      padding: 4px 2px !important;
-      background: transparent !important;
-      font-size: 0.78rem !important;
-      color: var(--text-muted) !important;
-    }
-
-    /* Manual de ayuda */
     .manual-guide-box {
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.52;
     }
 
     .manual-guide-box h3 {
@@ -572,6 +566,7 @@
     }
 
     input[type="text"],
+    input[type="email"],
     input[type="password"],
     input[type="number"],
     input[type="date"],
@@ -589,14 +584,6 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    textarea.code-area {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.35;
-      resize: vertical;
-      background: #ffffff;
-    }
-
     input:focus,
     select:focus,
     textarea:focus {
@@ -611,7 +598,7 @@
       line-height: 1.4;
     }
 
-    /* Botones estilo Material Design 3 */
+    /* Botones */
     .btn {
       border: none;
       border-radius: 999px;
@@ -643,7 +630,6 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-dark);
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-gemini {
@@ -652,40 +638,21 @@
       box-shadow: 0 2px 6px rgba(26, 115, 232, 0.25);
     }
 
-    .btn-gemini:hover:not(:disabled) {
-      filter: brightness(0.96);
-      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.32);
-    }
-
     .btn-purple {
       background: var(--purple-bg);
       border: 1px solid var(--purple-border);
       color: var(--purple);
     }
 
-    .btn-purple:hover:not(:disabled) {
-      background: #ead7fc;
-    }
-
     .btn-success {
       background: var(--success);
       color: #ffffff;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .btn-success:hover:not(:disabled) {
-      background: #0d652d;
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-danger {
       background: var(--danger-bg);
       border: 1px solid var(--danger-border);
       color: var(--danger);
-    }
-
-    .btn-danger:hover {
-      background: #f9d7d4;
     }
 
     .btn-secondary {
@@ -702,17 +669,6 @@
       background: var(--surface-container);
       border: 1px solid transparent;
       color: var(--text);
-    }
-
-    .btn-tonal:hover:not(:disabled) {
-      background: var(--surface-hover);
-    }
-
-    /* Botones superiores de captura: Cámara | Galería | Manual */
-    .capture-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
     }
 
     .flex-row {
@@ -742,11 +698,37 @@
       font-size: 0.8rem;
     }
 
+    /* Panel activo de captura / formulario / IA (solo visible cuando se abre una acción) */
+    .capture-workspace {
+      border: 1.5px solid #a8c7fa;
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      animation: fadeInPanel 0.18s ease-out;
+    }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .workspace-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .workspace-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
     /* Galería de miniaturas en color (hasta 3 fotos) */
     .preview-hub {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .preview-header-row {
@@ -767,11 +749,10 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 10px;
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .clear-all-photos-btn:hover {
@@ -817,7 +798,6 @@
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
-      box-shadow: var(--shadow-xs);
     }
 
     .thumb-remove-btn {
@@ -837,7 +817,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-xs);
     }
 
     .add-more-photos-row {
@@ -853,13 +832,11 @@
 
     /* Formulario de creación / edición */
     .form-section {
-      margin-top: 14px;
-      margin-bottom: 14px;
+      margin-top: 12px;
       padding: 14px;
       border-radius: 16px;
       background: #ffffff;
-      border: 1.5px solid #a8c7fa;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-strong);
     }
 
     .form-section.editing-active {
@@ -915,7 +892,6 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .quick-date-btn:hover {
@@ -940,7 +916,6 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .chip-btn:hover {
@@ -949,7 +924,7 @@
       background: var(--primary-soft);
     }
 
-    /* Modos (Modo A arriba, Modo B debajo) */
+    /* Modos IA (Modo A y Modo B) */
     .modes-stack {
       display: flex;
       flex-direction: column;
@@ -967,11 +942,6 @@
     .mode-box.highlight-api {
       border-color: #d2e3fc;
       background: var(--gemini-subtle-bg);
-    }
-
-    .mode-box.highlight-purple {
-      border-color: var(--border);
-      background: #ffffff;
     }
 
     .mode-header {
@@ -1015,7 +985,6 @@
       color: var(--text);
     }
 
-    /* Monitor de progreso en vivo (Modo A) */
     .progress-panel {
       margin-top: 10px;
       padding: 12px;
@@ -1104,7 +1073,6 @@
       text-align: center;
     }
 
-    /* Cuadro alternativo de pegado manual (Modo B) */
     .paste-fallback-box {
       margin-top: 9px;
       padding-top: 9px;
@@ -1117,17 +1085,55 @@
       resize: vertical;
     }
 
-    /* Buscador estilo píldora y resumen */
+    /* Buscador + Filtro Desplegable por Ubicación */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    @media (max-width: 430px) {
+      .filter-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .search-input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
       background: var(--surface-container) !important;
       border: 1px solid transparent !important;
       border-radius: 999px !important;
-      padding: 11px 16px !important;
-      margin-bottom: 8px !important;
+      padding: 0 16px !important;
+      margin-bottom: 0 !important;
       font-size: 0.9rem !important;
     }
 
     .search-input:focus {
+      background: #ffffff !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14) !important;
+    }
+
+    .location-select {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      background: var(--surface-container) !important;
+      border: 1px solid transparent !important;
+      border-radius: 999px !important;
+      padding: 0 14px !important;
+      margin-bottom: 0 !important;
+      font-size: 0.86rem !important;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .location-select:focus {
       background: #ffffff !important;
       border-color: var(--primary) !important;
       box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14) !important;
@@ -1144,7 +1150,7 @@
       padding-inline: 6px;
     }
 
-    /* 5. Lista Ultra-Compacta de Productos con Swipe hacia la izquierda */
+    /* 5. Lista de Productos con Miniatura Principal + Swipe */
     .items-container {
       display: flex;
       flex-direction: column;
@@ -1171,7 +1177,6 @@
       color: #ffffff;
       font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
       pointer-events: none;
     }
 
@@ -1182,11 +1187,11 @@
       border: 1px solid var(--border);
       border-left: 4px solid #34a853;
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       display: flex;
-      align-items: stretch;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       box-shadow: var(--shadow-xs);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
       will-change: transform;
@@ -1215,6 +1220,37 @@
       box-shadow: 0 0 0 3px rgba(249, 171, 0, 0.2);
     }
 
+    /* Miniatura de foto principal en la lista */
+    .product-list-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-container);
+      cursor: pointer;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .product-list-thumb:active {
+      transform: scale(0.94);
+    }
+
+    .product-list-thumb-placeholder {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-container);
+      color: var(--icon-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .product-left-col {
       min-width: 0;
       flex: 1;
@@ -1226,7 +1262,7 @@
 
     .product-name {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -1239,8 +1275,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
-      font-size: 0.76rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
       color: var(--text-muted);
       line-height: 1.2;
     }
@@ -1257,7 +1293,7 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1278,7 +1314,15 @@
       color: var(--danger);
     }
 
-    /* Columna derecha: Iconos arriba alineados horizontalmente, ubicación justo debajo */
+    .sync-pending-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     .product-right-col {
       display: flex;
       flex-direction: column;
@@ -1286,7 +1330,7 @@
       justify-content: space-between;
       gap: 5px;
       flex-shrink: 0;
-      max-width: 48%;
+      max-width: 44%;
     }
 
     .card-actions {
@@ -1300,7 +1344,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--icon-gray);
-      width: 29px;
+      width: 28px;
       height: 28px;
       border-radius: 9px;
       cursor: pointer;
@@ -1308,22 +1352,11 @@
       align-items: center;
       justify-content: center;
       padding: 0;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
     .action-mini-btn:hover {
       background: var(--surface-container);
       color: var(--text);
-    }
-
-    .action-mini-btn:active {
-      transform: scale(0.92);
-    }
-
-    .action-mini-btn.photos-btn {
-      border-color: #d2e3fc;
-      background: var(--primary-soft);
-      color: var(--primary);
     }
 
     .action-mini-btn.delete-btn:hover {
@@ -1351,13 +1384,110 @@
       border: 1.5px dashed var(--border-strong);
       background: var(--surface);
       border-radius: 20px;
-      padding: 26px 16px;
+      padding: 32px 16px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.86rem;
     }
 
-    /* 6. Modal visor de fotos por producto */
+    /* 6. Botón Flotante Inferior Derecha '+' con Menú Desplegable (Speed Dial) */
+    .fab-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.25);
+      backdrop-filter: blur(2px);
+      z-index: 190;
+      animation: fadeInModal 0.15s ease-out;
+    }
+
+    .fab-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .fab-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .fab-action-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      animation: fabItemPop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes fabItemPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fab-label {
+      background: #ffffff;
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .fab-mini-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .fab-mini-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .fab-main-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 20px rgba(26, 115, 232, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+    }
+
+    .fab-main-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .fab-main-btn.open {
+      transform: rotate(45deg);
+      background: #3c4043;
+      box-shadow: 0 6px 20px rgba(32, 33, 36, 0.35);
+    }
+
+    /* Modales */
     .photo-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1432,12 +1562,6 @@
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
-    }
-
-    .photo-modal-close:hover {
-      background: var(--surface-hover);
-      color: var(--text);
     }
 
     .photo-modal-body {
@@ -1468,7 +1592,6 @@
       object-fit: contain;
       display: block;
       margin: 0 auto;
-      transition: max-height 0.2s ease;
     }
 
     .modal-photo-frame.zoomed img {
@@ -1486,36 +1609,33 @@
       font-weight: 600;
       padding: 3px 10px;
       border-radius: 999px;
-      box-shadow: var(--shadow-xs);
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- 1. Barra superior ultra limpia Material Design 3 -->
+    <!-- 1. Cabecera con Icono + Título (al pulsar muestra descripción e instrucciones) -->
     <header>
-      <div class="brand-group" onclick="openHelpModal()" title="Pulsa para ver descripción e instrucciones de uso">
-        <!-- Logo minimalista gris y blanco -->
-        <span class="brand-logo-box" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="5" width="18" height="16" rx="4" fill="#ffffff" stroke="#5f6368" stroke-width="1.8"/>
-            <path d="M8 3v3.5M16 3v3.5M3 9.5h18" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="12" cy="15" r="2.3" fill="#5f6368"/>
-          </svg>
-        </span>
-        <h1>Caduca2 <span style="font-size:0.75rem;font-weight:500;color:var(--text-muted);">ⓘ</span></h1>
+      <div class="brand-group" onclick="openHelpModal()" title="Pulsa para ver descripción e instrucciones">
+        <img src="./icon-192.png" alt="Icono Caduca2" class="brand-logo-img">
+        <div class="brand-title-wrap">
+          <h1>Caduca2 <span style="font-size:0.75rem;font-weight:500;color:var(--text-muted);">ⓘ</span></h1>
+          <span class="brand-subtitle">Control de caducidades</span>
+        </div>
       </div>
 
       <div class="header-actions">
-        <!-- Único icono de estado de nube en cabecera -->
-        <button type="button" id="cloudStatusBtn" class="cloud-status-icon offline" onclick="handleCloudStatusClick()" title="Modo local (sin sesión en la nube). Pulsa para abrir ajustes de cuenta.">
+        <span class="net-badge" id="netStatusBadge">
+          <span class="net-dot" id="netStatusDot"></span>
+          <span id="netStatusText">Online</span>
+        </span>
+
+        <button type="button" id="cloudStatusBtn" class="cloud-status-icon offline" onclick="handleCloudStatusClick()" title="Modo local. Pulsa para iniciar sesión con Gmail.">
           <svg id="cloudIconSvg" class="m-icon" viewBox="0 0 24 24">
-            <!-- Nube tachada (estado inicial local) -->
             <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46A5.48 5.48 0 0 1 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19a3 3 0 0 1 2.29 4.93l1.42 1.42A4.99 4.99 0 0 0 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74A6.002 6.002 0 0 0 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/>
           </svg>
         </button>
 
-        <!-- Botón minimalista de menú/ajustes en gris -->
         <button type="button" class="icon-btn" onclick="toggleSettingsPanel()" title="Menú y Configuración">
           <svg class="m-icon" viewBox="0 0 24 24">
             <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/>
@@ -1524,25 +1644,24 @@
       </div>
     </header>
 
-    <!-- 2. Menú de Configuración Material Design 3 con iconos SVG monocromos grises -->
+    <!-- 2. Menú Agrupado de Configuración -->
     <section id="settingsPanel" class="card hidden">
       <div class="settings-panel-header">
-        <h2 class="settings-panel-title">Configuración y Cuenta</h2>
+        <h2 class="settings-panel-title">Menú y Configuración</h2>
         <button type="button" class="clear-all-photos-btn" onclick="toggleSettingsPanel()">Cerrar</button>
       </div>
 
-      <!-- Apartado 1: Cuenta Google y Sincronización Firebase -->
+      <!-- Grupo 1: Cuenta Gmail y Sincronización Offline/Online -->
       <details id="accountAccordion" class="settings-accordion">
         <summary>
           <span class="summary-left">
             <svg class="m-icon" viewBox="0 0 24 24">
               <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
             </svg>
-            <span>Cuenta y Sincronización</span>
+            <span>Cuenta Gmail y Sincronización</span>
           </span>
         </summary>
         <div class="accordion-body">
-          <!-- Tarjeta de sesión Google -->
           <div class="account-status-card">
             <div class="account-info-left">
               <img id="accountAvatarImg" class="account-avatar hidden" alt="Avatar">
@@ -1552,66 +1671,47 @@
                 </svg>
               </div>
               <div class="account-text-group">
-                <p id="accountNameLabel" class="account-name">Modo local (sin sesión)</p>
-                <p id="accountSubLabel" class="account-sub">Inicia sesión con Google para sincronizar en la nube</p>
+                <p id="accountNameLabel" class="account-name">Modo local offline (sin sesión)</p>
+                <p id="accountSubLabel" class="account-sub">Inicia sesión con Gmail para sincronizar cambios</p>
               </div>
             </div>
 
             <button type="button" id="googleLoginBtn" class="btn btn-primary" onclick="signInWithGoogle()" style="padding: 8px 14px; font-size: 0.8rem;">
-              Iniciar sesión
+              Login Gmail
             </button>
             <button type="button" id="googleLogoutBtn" class="btn btn-danger hidden" onclick="signOutGoogle()" style="padding: 8px 14px; font-size: 0.8rem;">
               Cerrar sesión
             </button>
           </div>
-
-
+          <button type="button" id="manualSyncBtn" class="btn btn-secondary hidden" style="width: 100%;" onclick="flushPendingOpsAndSync()">
+            Sincronizar cambios pendientes ahora
+          </button>
         </div>
       </details>
 
-      <!-- Apartado 2: Notificaciones (Campana) y Preaviso -->
+      <!-- Grupo 2: Preaviso y Avisos por Correo (sin notificaciones locales de navegador) -->
       <details class="settings-accordion">
         <summary>
           <span class="summary-left">
             <svg class="m-icon" viewBox="0 0 24 24">
-              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
-            <span>Notificaciones y Preaviso</span>
+            <span>Preaviso y Avisos por Correo</span>
           </span>
         </summary>
         <div class="accordion-body">
-          <div class="account-status-card">
-            <div class="account-info-left">
-              <div class="account-avatar" style="background: var(--surface-container);">
-                <svg class="m-icon" viewBox="0 0 24 24">
-                  <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-                </svg>
-              </div>
-              <div class="account-text-group">
-                <p class="account-name">Avisos del navegador</p>
-                <p id="notifPermissionStatus" class="account-sub">Pulsa activar para recibir alertas al abrir</p>
-              </div>
-            </div>
-            <button type="button" class="btn btn-tonal" onclick="requestNotifPermission()" style="padding: 8px 13px; font-size: 0.8rem;">
-              <svg class="m-icon-sm" viewBox="0 0 24 24">
-                <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
-              </svg>
-              <span>Activar</span>
-            </button>
-          </div>
-
           <label for="warningDaysInput">Días de preaviso</label>
           <input type="number" id="warningDaysInput" min="0" max="365" value="3" placeholder="3">
           <p class="helper-text">
-            Define cuándo una tarjeta pasa a rojo urgente, las notificaciones al abrir y la antelación de la alarma en los archivos .ics.
+            Define cuándo un producto pasa a rojo urgente, la antelación en recordatorios .ics y los días de aviso en el correo diario.
           </p>
           <button type="button" class="btn btn-primary" style="width: 100%; margin-bottom: 14px;" onclick="saveGeneralSettings()">Guardar preaviso</button>
 
           <div style="border-top: 1px dashed var(--border-strong); padding-top: 12px;">
-            <label for="subEmailInput">Avisos diarios por correo (suscripción)</label>
+            <label for="subEmailInput">Suscripción a avisos diarios por correo</label>
             <input type="email" id="subEmailInput" placeholder="tu@gmail.com" style="margin-bottom: 8px;">
             <p class="helper-text">
-              Recibe un correo cada mañana cuando haya productos caducados o dentro de tus días de preaviso.
+              Recibe un resumen automático cada mañana cuando haya productos caducados o dentro de tus días de preaviso.
             </p>
             <div class="flex-row">
               <button type="button" class="btn btn-primary flex-1" onclick="subscribeDailyEmail()">Suscribirme</button>
@@ -1621,7 +1721,7 @@
         </div>
       </details>
 
-      <!-- Apartado 3: Inteligencia Artificial (Gemini) -->
+      <!-- Grupo 3: Inteligencia Artificial (Gemini) con Timeout configurable -->
       <details class="settings-accordion">
         <summary>
           <span class="summary-left">
@@ -1658,48 +1758,48 @@
           </div>
           <input type="number" id="aiTimeoutInput" min="3" max="120" value="25" placeholder="25">
           <p class="helper-text">
-            Si la API tarda más de estos segundos, salta automáticamente al siguiente modelo de respaldo o al Modo B.
+            Si un modelo tarda más de estos segundos, salta automáticamente al siguiente modelo de respaldo o al Modo B.
           </p>
 
           <button type="button" class="btn btn-primary" style="width: 100%;" onclick="saveGeneralSettings()">Guardar configuración IA</button>
         </div>
       </details>
 
-      <!-- Apartado 4: Copia de seguridad JSON -->
+      <!-- Grupo 4: Copia de seguridad local JSON -->
       <details class="settings-accordion">
         <summary>
           <span class="summary-left">
             <svg class="m-icon" viewBox="0 0 24 24">
               <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
             </svg>
-            <span>Copia de seguridad (JSON)</span>
+            <span>Copia de seguridad local (JSON)</span>
           </span>
         </summary>
         <div class="accordion-body">
           <p class="helper-text" style="margin-top: 0;">
-            Exporta o importa tus productos (incluidas sus fotos guardadas). Si estás conectado en la nube, los datos importados se subirán a Firestore.
+            Exporta o importa tus productos y fotos en formato JSON local. Al importar con sesión activa, se sincronizan con la nube.
           </p>
           <div class="flex-row">
             <button type="button" class="btn btn-secondary flex-1" onclick="exportJSON()">Exportar JSON</button>
             <button type="button" class="btn btn-secondary flex-1" onclick="document.getElementById('importFile').click()">Importar JSON</button>
-            <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
+            <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importJSON(event)">
           </div>
         </div>
       </details>
 
-      <!-- Apartado 5: Instalar App (Pantalla completa) -->
+      <!-- Grupo 5: Instalar App en Chrome -->
       <details id="installSettingsSection" class="settings-accordion">
         <summary>
           <span class="summary-left">
             <svg class="m-icon" viewBox="0 0 24 24">
               <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/>
             </svg>
-            <span>Instalar App (Pantalla completa)</span>
+            <span>Instalar App (Chrome)</span>
           </span>
         </summary>
         <div class="accordion-body">
           <p id="installStatusDesc" class="helper-text" style="margin-top: 0;">
-            Instala Caduca2 en tu dispositivo para abrirla a pantalla completa sin barra de navegación.
+            Instala Caduca2 en Chrome como aplicación independiente a pantalla completa (sin barra de navegador).
           </p>
           <button type="button" id="installPwaBtn" class="btn btn-primary" style="width: 100%;" onclick="triggerPwaInstall()">
             Instalar aplicación
@@ -1707,66 +1807,42 @@
         </div>
       </details>
 
-      <!-- Apartado 6: Manual de ayuda -->
+      <!-- Grupo 6: Descripción e Instrucciones -->
       <details class="settings-accordion">
         <summary>
           <span class="summary-left">
             <svg class="m-icon" viewBox="0 0 24 24">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
             </svg>
-            <span>Manual de ayuda</span>
+            <span>Descripción e Instrucciones</span>
           </span>
         </summary>
         <div class="accordion-body manual-guide-box">
-          <h3>Guía rápida: Gemini y Sincronización</h3>
+          <h3>¿Cómo funciona Caduca2?</h3>
           <ol>
-            <li><strong>API Key gratuita de Gemini:</strong> Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> con tu cuenta Google, pulsa <em>"Create API key"</em> y copia la clave (<code>AIzaSy...</code>).</li>
-            <li><strong>Configurar IA:</strong> Abre el apartado <em>Inteligencia Artificial (Gemini)</em>, pega la clave, pulsa <strong>Guardar clave</strong> y luego <strong>Actualizar</strong>.</li>
-            <li><strong>Fotos guardadas en cada producto:</strong> Puedes adjuntar hasta 3 fotos por producto (por ejemplo, envase frontal + detalle de la fecha). Se guardan comprimidas en color y puedes verlas pulsando el icono de imagen en su tarjeta.</li>
-            <li><strong>Modo A y Modo B:</strong> Con <strong>Modo A</strong> la app detecta producto y fecha automáticamente con <code>gemini-3.1-flash-lite</code>. Si no tienes clave o hay saturación, usa <strong>Modo B</strong> para enviar las fotos a tu app oficial de Gemini y pegar su respuesta.</li>
-            <li><strong>Sincronización en la nube:</strong> Abre <em>Cuenta y Sincronización</em> e inicia sesión con Google para compartir los productos en tiempo real entre dispositivos.</li>
+            <li><strong>Botón flotante +:</strong> Pulsa el botón azul <strong>+</strong> abajo a la derecha para desplegar <em>Cámara</em>, <em>Galería</em> o <em>Manual</em>.</li>
+            <li><strong>Reconocimiento IA (Modo A y B):</strong> Con hasta 3 fotos por producto, la IA detecta el nombre y la fecha automáticamente. Ajusta el timeout en <em>Inteligencia Artificial (Gemini)</em>.</li>
+            <li><strong>100% Offline y Sincronización Gmail:</strong> Todos los cambios se guardan primero en tu dispositivo (IndexedDB) y se sincronizan automáticamente al iniciar sesión con Gmail y tener red.</li>
+            <li><strong>Avisos por correo y JSON:</strong> Suscríbete a los resúmenes diarios por email o exporta/importa copias en JSON desde este menú.</li>
           </ol>
-          <div class="manual-tip">
-            Puedes borrar cualquier producto deslizándolo hacia la izquierda o pulsando el icono de papelera; aparecerá abajo el botón <strong>Deshacer</strong> durante 6 segundos.
-          </div>
         </div>
       </details>
     </section>
 
-    <!-- 3. Panel de Captura, Galería Multi-Foto, Formulario y Modos -->
-    <section id="mainCaptureCard" class="card">
-      <h2 class="capture-section-header">Añadir producto</h2>
+    <!-- Inputs ocultos para Cámara y Galería -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handlePrimaryImageSelected(event, 'Cámara')">
+    <input type="file" id="galleryInput" accept="image/*" class="hidden" onchange="handlePrimaryImageSelected(event, 'Galería')">
+    <input type="file" id="extraCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleExtraImageSelected(event, 'Cámara')">
+    <input type="file" id="extraGalleryInput" accept="image/*" class="hidden" onchange="handleExtraImageSelected(event, 'Galería')">
 
-      <!-- Inputs principales -->
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" onchange="handlePrimaryImageSelected(event, 'Cámara')">
-      <input type="file" id="galleryInput" accept="image/*" class="hidden" onchange="handlePrimaryImageSelected(event, 'Galería')">
-
-      <!-- Inputs adicionales (hasta 3 fotos por producto) -->
-      <input type="file" id="extraCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleExtraImageSelected(event, 'Cámara')">
-      <input type="file" id="extraGalleryInput" accept="image/*" class="hidden" onchange="handleExtraImageSelected(event, 'Galería')">
-
-      <div class="capture-grid">
-        <button type="button" class="btn btn-primary" onclick="document.getElementById('cameraInput').click()">
-          <svg class="m-icon-sm" viewBox="0 0 24 24">
-            <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
-          </svg>
-          <span>Cámara</span>
-        </button>
-        <button type="button" class="btn btn-secondary" onclick="document.getElementById('galleryInput').click()">
-          <svg class="m-icon-sm" viewBox="0 0 24 24" style="color: var(--icon-gray);">
-            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
-          </svg>
-          <span>Galería</span>
-        </button>
-        <button type="button" class="btn btn-secondary" onclick="openNewProductForm()">
-          <svg class="m-icon-sm" viewBox="0 0 24 24" style="color: var(--icon-gray);">
-            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-          </svg>
-          <span>Manual</span>
-        </button>
+    <!-- 3. Área dinámica de Captura / Formulario / IA (se despliega al pulsar + o Editar) -->
+    <section id="captureWorkspace" class="card capture-workspace hidden">
+      <div class="workspace-top-bar">
+        <h2 id="workspaceHeading" class="workspace-title">Añadir producto</h2>
+        <button type="button" class="clear-all-photos-btn" onclick="closeCaptureWorkspace()">Cerrar ✕</button>
       </div>
 
-      <!-- Galería de miniaturas en color (hasta 3 fotos) + botones para añadir más -->
+      <!-- Galería de miniaturas en color (hasta 3 fotos) -->
       <div id="previewHub" class="preview-hub hidden">
         <div class="preview-header-row">
           <span id="previewCounter" class="preview-counter">1 / 3 fotos adjuntas</span>
@@ -1785,7 +1861,7 @@
         </div>
       </div>
 
-      <!-- Formulario editable (Debajo de las imágenes y encima de los mensajes de estado / Modo B) -->
+      <!-- Formulario de producto -->
       <div id="productFormSection" class="form-section hidden">
         <div class="form-title-bar">
           <h2 id="formHeading" class="form-title">Nuevo producto</h2>
@@ -1796,7 +1872,7 @@
           <button type="button" class="clear-all-photos-btn" onclick="clearExistingEditingPhotos()">Borrar fotos</button>
         </div>
 
-        <label for="prodName">Producto detectado</label>
+        <label for="prodName">Nombre del producto</label>
         <input type="text" id="prodName" placeholder="Ej. Yogur natural, Leche entera...">
 
         <label for="prodDate">Fecha de caducidad</label>
@@ -1808,29 +1884,29 @@
         </div>
         <input type="date" id="prodDate">
 
-        <label for="prodNote">Ubicación / Notas</label>
+        <label for="prodNote">Ubicación</label>
         <div class="location-chips">
           <button type="button" class="chip-btn" onclick="setNote('Nevera')">Nevera</button>
           <button type="button" class="chip-btn" onclick="setNote('Congelador')">Congelador</button>
           <button type="button" class="chip-btn" onclick="setNote('Despensa')">Despensa</button>
+          <button type="button" class="chip-btn" onclick="setNote('Frutero')">Frutero</button>
         </div>
         <input type="text" id="prodNote" placeholder="Nevera, Congelador, Despensa...">
 
         <div class="flex-row">
           <button type="button" id="saveProductBtn" class="btn btn-success flex-1" onclick="saveProduct()">Guardar producto</button>
-          <button type="button" class="btn btn-secondary" onclick="closeProductForm()">Cancelar</button>
+          <button type="button" class="btn btn-secondary" onclick="closeCaptureWorkspace()">Cancelar</button>
         </div>
       </div>
 
-      <!-- Contenedor de Modos (Modo A arriba, Modo B debajo) -->
+      <!-- Modos IA (Modo A y Modo B) -->
       <div id="modesHub" class="modes-stack hidden">
-        <!-- MODO A: Análisis directo con IA (API Gemini) -->
         <div class="mode-box highlight-api">
           <div class="mode-header">
             <span class="mode-tag api">Modo A · Análisis con IA (API Gemini)</span>
           </div>
           <p class="mode-desc" id="modeADescText">
-            Analiza todas las fotos juntas con <code>gemini-3.1-flash-lite</code> (timeout <span id="modeATimeoutLabel">25</span>s + fallback automático) y guarda las fotos en color comprimidas con el producto.
+            Analiza las fotos juntas con <code>gemini-3.1-flash-lite</code> (timeout <span id="modeATimeoutLabel">25</span>s + fallback automático) y guarda las fotos comprimidas con el producto.
           </p>
           <button type="button" id="runApiBtn" class="btn btn-gemini" style="width: 100%;" onclick="runOptimizedApiAnalysis()">
             <svg class="m-icon-sm" viewBox="0 0 24 24">
@@ -1839,21 +1915,18 @@
             <span>Analizar con IA (API)</span>
           </button>
 
-          <!-- Monitor de progreso de 4 fases en vivo -->
           <div id="progressPanel" class="progress-panel hidden">
             <div class="progress-header">
               <span class="progress-title">Progreso API en vivo</span>
               <span id="liveTimer" class="timer-badge">0.0s</span>
             </div>
-
             <div class="progress-track">
               <div id="progressFill" class="progress-fill"></div>
             </div>
-
             <ul class="steps-list">
               <li id="step1" class="step-item">
                 <span class="step-icon" id="step1Icon">•</span>
-                <span id="step1Text">Paso 1: Preparando imágenes para análisis y almacenamiento...</span>
+                <span id="step1Text">Paso 1: Preparando imágenes...</span>
               </li>
               <li id="step2" class="step-item">
                 <span class="step-icon" id="step2Icon">•</span>
@@ -1868,20 +1941,18 @@
                 <span id="step4Text">Paso 4: Extrayendo producto y fecha...</span>
               </li>
             </ul>
-
             <button type="button" id="cancelAnalysisBtn" class="btn btn-danger" style="width: 100%; padding: 9px;" onclick="cancelApiAnalysis()">
               Cancelar
             </button>
           </div>
         </div>
 
-        <!-- MODO B: Usar mi app Gemini local (Sin API Key) -->
-        <div class="mode-box highlight-purple">
+        <div class="mode-box">
           <div class="mode-header">
             <span class="mode-tag local-app">Modo B · Usar mi app Gemini local (Sin API Key)</span>
           </div>
           <p class="mode-desc">
-            Copia el prompt <code>PRODUCTO | YYYY-MM-DD</code> y abre el menú compartir con todas las fotos adjuntas para enviarlas a tu app de Gemini.
+            Copia el prompt <code>PRODUCTO | YYYY-MM-DD</code> y abre el menú compartir con todas las fotos adjuntas para enviarlas a tu app Gemini.
           </p>
           <div class="flex-row" style="flex-wrap: wrap;">
             <button type="button" class="btn btn-purple flex-1" onclick="sendToLocalGeminiApp()">
@@ -1904,36 +1975,88 @@
       </div>
     </section>
 
-    <!-- 5. Buscador y Lista Ultra-Compacta de Productos -->
-    <input type="text" id="searchInput" class="search-input" placeholder="Filtrar productos o ubicación..." oninput="renderProducts()">
+    <!-- 4. Buscador + Filtro Desplegable por Ubicación -->
+    <div class="filter-toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar producto..." oninput="renderProducts()">
+      <select id="locationFilterSelect" class="location-select" onchange="renderProducts()" aria-label="Filtrar por ubicación">
+        <option value="">Todas las ubicaciones</option>
+        <option value="Nevera">Nevera</option>
+        <option value="Congelador">Congelador</option>
+        <option value="Despensa">Despensa</option>
+        <option value="Frutero">Frutero</option>
+      </select>
+    </div>
 
     <div class="warning-summary-bar">
       <span id="totalCounterLabel">0 productos</span>
       <span id="warningDaysBadge">Preaviso: 3 días</span>
     </div>
 
+    <!-- 5. Lista de Productos con Miniatura Principal -->
     <main id="itemsList" class="items-container"></main>
+  </div>
+
+  <!-- 6. Botón Flotante Inferior Derecha '+' con Menú Desplegable -->
+  <div id="fabBackdrop" class="fab-backdrop hidden" onclick="closeFabMenu()"></div>
+  <div class="fab-container">
+    <div id="fabMenu" class="fab-menu hidden">
+      <div class="fab-action-row" onclick="triggerFabAction('camera')">
+        <span class="fab-label">Cámara (IA)</span>
+        <button type="button" class="fab-mini-btn" aria-label="Cámara">
+          <svg class="m-icon" viewBox="0 0 24 24">
+            <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fab-action-row" onclick="triggerFabAction('gallery')">
+        <span class="fab-label">Galería (IA)</span>
+        <button type="button" class="fab-mini-btn" aria-label="Galería">
+          <svg class="m-icon" viewBox="0 0 24 24">
+            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fab-action-row" onclick="triggerFabAction('manual')">
+        <span class="fab-label">Añadir manual</span>
+        <button type="button" class="fab-mini-btn" aria-label="Manual">
+          <svg class="m-icon" viewBox="0 0 24 24">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" id="fabMainBtn" class="fab-main-btn" onclick="toggleFabMenu()" title="Añadir producto" aria-label="Añadir producto">
+      <svg style="width:28px;height:28px;fill:currentColor;" viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+    </button>
   </div>
 
   <!-- Modal Descripción e Instrucciones (al pulsar icono/título principal) -->
   <div id="helpModal" class="photo-modal-backdrop hidden" onclick="if(event.target===this) closeHelpModal()">
     <div class="photo-modal-card" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
       <div class="photo-modal-header">
-        <div class="photo-modal-title-group">
-          <h3 id="helpModalTitle" class="photo-modal-title">Caduca2 · Descripción e Instrucciones</h3>
-          <p class="photo-modal-sub">Control inteligente de caducidades offline y en la nube</p>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./icon-192.png" alt="Caduca2" style="width:36px;height:36px;border-radius:10px;">
+          <div class="photo-modal-title-group">
+            <h3 id="helpModalTitle" class="photo-modal-title">Caduca2 · Descripción e Instrucciones</h3>
+            <p class="photo-modal-sub">PWA offline con IA Gemini y sincronización en la nube</p>
+          </div>
         </div>
-        <button type="button" class="photo-modal-close" onclick="closeHelpModal()" title="Cerrar ventana">✕</button>
+        <button type="button" class="photo-modal-close" onclick="closeHelpModal()" title="Cerrar">✕</button>
       </div>
       <div class="photo-modal-body manual-guide-box">
-        <p style="margin-top:0;"><strong>Caduca2</strong> gestiona las fechas de caducidad de tu despensa, nevera y congelador funcionando <strong>100% sin conexión (offline)</strong>, con reconocimiento automático por IA (Gemini), sincronización con Google/Firestore y avisos diarios por correo.</p>
-        <h3>Cómo usar la aplicación</h3>
+        <p style="margin-top:0;"><strong>Caduca2</strong> permite controlar las fechas de caducidad de tu nevera, congelador y despensa funcionando <strong>100% sin conexión (offline)</strong>, con reconocimiento visual mediante IA (Gemini), sincronización con tu cuenta Gmail y alertas diarias por correo.</p>
+        <h3>Instrucciones de uso</h3>
         <ol>
-          <li><strong>Añadir con IA o Manual:</strong> Haz hasta 3 fotos con <em>Cámara</em> o <em>Galería</em> y pulsa <strong>Analizar con IA (API)</strong> (Modo A) o envíalas a tu app local de Gemini (Modo B). También puedes pulsar <strong>Manual</strong>.</li>
-          <li><strong>Ajustar Timeout de IA:</strong> En <em>Ajustes &gt; Inteligencia Artificial (Gemini)</em> puedes modificar el tiempo máximo de espera (en segundos) según la velocidad de tu conexión.</li>
-          <li><strong>Sincronización en la nube:</strong> Abre <em>Ajustes &gt; Cuenta y Sincronización</em> e inicia sesión con tu cuenta Google para sincronizar productos y fotos en tiempo real.</li>
-          <li><strong>Avisos diarios por correo:</strong> En <em>Ajustes &gt; Notificaciones y Preaviso</em> suscribe tu email para recibir alertas cada mañana cuando algo vaya a caducar.</li>
-          <li><strong>Gestión rápida:</strong> Desliza cualquier producto hacia la izquierda para eliminarlo (con botón <em>Deshacer</em>), descarga recordatorios <code>.ics</code> o exporta/importa copias en JSON.</li>
+          <li><strong>Añadir productos (+):</strong> Pulsa el botón flotante azul <strong>+</strong> (abajo a la derecha) y elige <em>Cámara (IA)</em>, <em>Galería (IA)</em> o <em>Añadir manual</em>.</li>
+          <li><strong>Reconocimiento IA y Timeout:</strong> Adjunta hasta 3 fotos y pulsa <strong>Analizar con IA (API)</strong> (Modo A) o envíalas a tu app Gemini local (Modo B). Puedes ajustar el tiempo de timeout en el menú <em>Ajustes &gt; Inteligencia Artificial</em>.</li>
+          <li><strong>Modo Offline y Sincronización Gmail:</strong> Todos tus productos y fotos se almacenan localmente en IndexedDB. Al iniciar sesión con Gmail en el menú <em>Ajustes</em>, los cambios offline se sincronizan automáticamente con Firestore.</li>
+          <li><strong>Filtros y Vistas:</strong> Filtra por nombre o selecciona una ubicación en el desplegable junto al buscador. Pulsa la miniatura de cualquier producto para ampliar sus fotos.</li>
+          <li><strong>Copia JSON e Instalación:</strong> Exporta/importa tus datos en JSON o instala la app en Chrome desde el menú agrupado superior derecho.</li>
         </ol>
       </div>
     </div>
@@ -1947,26 +2070,25 @@
           <h3 id="photoModalTitle" class="photo-modal-title">Producto</h3>
           <p id="photoModalSub" class="photo-modal-sub">Caducidad: 00-00-0000</p>
         </div>
-        <button type="button" class="photo-modal-close" onclick="closePhotoViewer()" title="Cerrar ventana">✕</button>
+        <button type="button" class="photo-modal-close" onclick="closePhotoViewer()" title="Cerrar">✕</button>
       </div>
       <div id="photoModalBody" class="photo-modal-body"></div>
     </div>
   </div>
 
-  <!-- Toast auto-ocultable (3 segundos) -->
+  <!-- Toast auto-ocultable -->
   <div id="toastBanner" class="toast-banner hidden">
     <span id="toastMessage"></span>
   </div>
 
-  <!-- Barra flotante inferior con botón Deshacer -->
+  <!-- Snackbar Deshacer -->
   <div id="undoSnackbar" class="undo-snackbar hidden" role="status" aria-live="polite">
     <span id="undoMessage">Eliminado</span>
     <button type="button" class="undo-btn" onclick="undoLastDelete()">Deshacer</button>
   </div>
 
   <script type="module">
-    // Importación modular oficial de Firebase v11.0.2 desde gstatic.com
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -1980,29 +2102,14 @@
       getFirestore,
       collection,
       onSnapshot,
-      addDoc,
       setDoc,
-      updateDoc,
       deleteDoc,
       doc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // Claves de almacenamiento local
-    const FIREBASE_CONFIG_STORAGE = 'caduca2_fb_config';
-    const LOCAL_DB_STORAGE = 'caduca2_local_db';
-    const WARNING_DAYS_STORAGE = 'caduca2_warning_days';
-    const LEGACY_WARNING_DAYS_STORAGE = 'warning_days_v5';
-    const API_KEY_STORAGE = 'caduca2_gemini_api_key_v1';
-    const SELECTED_MODEL_STORAGE = 'caduca2_selected_model_v2';
-    const MODELS_CACHE_STORAGE = 'caduca2_models_list_v2';
-    const AI_TIMEOUT_STORAGE = 'caduca2_ai_timeout_sec_v1';
-    const SUB_EMAIL_STORAGE = 'caduca2_sub_email';
-
-    const MAX_ATTACHED_IMAGES = 3;
-
-    // Configuración de Firebase precargada por defecto (caduca2-app)
-    const DEFAULT_FIREBASE_CONFIG = {
+    // Configuración Firebase integrada (oculta de los menús)
+    const FIREBASE_CONFIG = {
       apiKey: "AIzaSyAjEqkm3sQK6rKUMYTf5SVTsKCwCEOhvqY",
       authDomain: "caduca2-app.firebaseapp.com",
       projectId: "caduca2-app",
@@ -2012,34 +2119,40 @@
       measurementId: "G-DTQM06PM8H"
     };
 
+    const WARNING_DAYS_STORAGE = 'caduca2_warning_days';
+    const LEGACY_WARNING_DAYS_STORAGE = 'warning_days_v5';
+    const LEGACY_LOCAL_DB_STORAGE = 'caduca2_local_db';
+    const API_KEY_STORAGE = 'caduca2_gemini_api_key_v1';
+    const SELECTED_MODEL_STORAGE = 'caduca2_selected_model_v2';
+    const MODELS_CACHE_STORAGE = 'caduca2_models_list_v2';
+    const AI_TIMEOUT_STORAGE = 'caduca2_ai_timeout_sec_v1';
+    const SUB_EMAIL_STORAGE = 'caduca2_sub_email';
+
+    const MAX_ATTACHED_IMAGES = 3;
     const DEFAULT_MODELS = [
       'gemini-3.1-flash-lite',
       'gemini-3.8-flash-lite',
       'gemini-3.8-flash',
       'gemini-flash-latest'
     ];
-
     const LOCAL_GEMINI_PROMPT = 'Identifica el producto y su fecha de caducidad combinando todas las fotos adjuntas. Responde únicamente en una línea con este formato exacto: PRODUCTO | YYYY-MM-DD';
 
-    // SVGs minimalistas reutilizables
     const CLOUD_ON_SVG = `<path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>`;
     const CLOUD_OFF_SVG = `<path d="M19.35 10.04A7.49 7.49 0 0 0 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46A5.48 5.48 0 0 1 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19a3 3 0 0 1 2.29 4.93l1.42 1.42A4.99 4.99 0 0 0 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74A6.002 6.002 0 0 0 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z"/>`;
 
-    // Estado de la aplicación
     let firebaseApp = null;
     let firebaseAuth = null;
     let firestoreDb = null;
     let currentUser = null;
     let unsubscribeFirestore = null;
-    let unsubscribeAuth = null;
 
+    let idb = null;
     let products = [];
     let editingId = null;
     let editingExistingPhotos = [];
     let warningDays = 3;
     let aiTimeoutSeconds = 25;
     let availableModels = [...DEFAULT_MODELS];
-
     let attachedImages = [];
 
     let deferredInstallPrompt = null;
@@ -2047,25 +2160,23 @@
     let userCancelled = false;
     let timerInterval = null;
     let analysisStartTime = 0;
-    let initialNotifChecked = false;
     let toastAutoHideTimer = null;
     let lastDeletedBackup = null;
     let undoSnackbarTimer = null;
 
     // =========================================================================
-    // 1. PWA Instalable a Pantalla Completa en Chrome (Icono minimalista gris/blanco)
+    // 1. Service Worker & Instalación Completa PWA Chrome
     // =========================================================================
-    function setupDynamicPwaManifest() {
-      // Registrar Service Worker para soporte offline completo
-      if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      });
+    }
 
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      if (isStandalone) {
-        const installSection = document.getElementById('installSettingsSection');
-        if (installSection) installSection.classList.add('hidden');
-      }
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (isStandalone) {
+      const installSection = document.getElementById('installSettingsSection');
+      if (installSection) installSection.classList.add('hidden');
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -2075,7 +2186,7 @@
       const installDesc = document.getElementById('installStatusDesc');
       if (installSection) installSection.classList.remove('hidden');
       if (installDesc) {
-        installDesc.textContent = 'Tu navegador permite instalar Caduca2 como aplicación nativa a pantalla completa.';
+        installDesc.textContent = 'Chrome permite instalar Caduca2 como aplicación nativa independiente a pantalla completa.';
       }
     });
 
@@ -2083,35 +2194,126 @@
       deferredInstallPrompt = null;
       const installSection = document.getElementById('installSettingsSection');
       if (installSection) installSection.classList.add('hidden');
-      showToast('Caduca2 instalada a pantalla completa.', 'info');
+      showToast('Caduca2 instalada correctamente en tu dispositivo.', 'info');
     });
 
     async function triggerPwaInstall() {
       if (!deferredInstallPrompt) {
-        showToast('Abre el menú de tu navegador (⋮ o Compartir) y pulsa "Instalar aplicación" o "Añadir a pantalla de inicio".', 'info', 4500);
+        showToast('Abre el menú de Chrome (⋮) y selecciona "Instalar aplicación".', 'info', 4200);
         return;
       }
-
       deferredInstallPrompt.prompt();
-      const choiceResult = await deferredInstallPrompt.userChoice;
-      if (choiceResult.outcome === 'accepted') {
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') {
         deferredInstallPrompt = null;
-        const installSection = document.getElementById('installSettingsSection');
-        if (installSection) installSection.classList.add('hidden');
       }
     }
 
     // =========================================================================
-    // Arranque de la aplicación
+    // 2. IndexedDB Offline Storage + Cola de Sincronización ('pendingOps')
+    // =========================================================================
+    function initIDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('Caduca2OfflineDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('productos')) {
+            db.createObjectStore('productos', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('pendingOps')) {
+            db.createObjectStore('pendingOps', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = (e) => {
+          idb = e.target.result;
+          resolve(idb);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(storeName, 'readonly');
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function idbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function idbDelete(storeName, key) {
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function migrateLegacyLocalStorageIfNeeded() {
+      try {
+        const raw = localStorage.getItem(LEGACY_LOCAL_DB_STORAGE);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length > 0) {
+          for (const item of arr) {
+            const id = String(item.id || Date.now() + Math.random().toString(36).slice(2, 6));
+            await idbPut('productos', {
+              id,
+              name: item.name || 'Sin nombre',
+              date: item.date || '',
+              location: item.location || item.note || 'Nevera',
+              photos: Array.isArray(item.photos) ? item.photos : [],
+              updatedAt: item.updatedAt || Date.now(),
+              pendingSync: true
+            });
+          }
+        }
+        localStorage.removeItem(LEGACY_LOCAL_DB_STORAGE);
+      } catch (e) {}
+    }
+
+    async function reloadLocalProducts() {
+      products = await idbGetAll('productos');
+      updateLocationFilterOptions();
+      renderProducts();
+    }
+
+    // =========================================================================
+    // Estado de red Online / Offline
+    // =========================================================================
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      const dot = document.getElementById('netStatusDot');
+      const txt = document.getElementById('netStatusText');
+      if (dot) dot.classList.toggle('offline', !online);
+      if (txt) txt.textContent = online ? 'Online' : 'Offline';
+      if (online && currentUser && firestoreDb) {
+        flushPendingOpsAndSync();
+      }
+    }
+    window.addEventListener('online', updateNetworkUI);
+    window.addEventListener('offline', updateNetworkUI);
+
+    // =========================================================================
+    // Arranque Principal
     // =========================================================================
     window.addEventListener('DOMContentLoaded', async () => {
-      setupDynamicPwaManifest();
+      await initIDB();
+      await migrateLegacyLocalStorageIfNeeded();
       loadSettingsFromStorage();
-      updateNotifPermissionLabel();
-      loadLocalProducts();
-      renderProducts();
-
-      await initFirebaseServices(DEFAULT_FIREBASE_CONFIG, true);
+      await reloadLocalProducts();
+      updateNetworkUI();
+      await initFirebase();
     });
 
     function loadSettingsFromStorage() {
@@ -2123,7 +2325,13 @@
         warningDays = Math.max(0, parseInt(storedWarn, 10));
       } else {
         warningDays = 3;
-        localStorage.setItem(WARNING_DAYS_STORAGE, String(warningDays));
+      }
+
+      const storedTimeout = localStorage.getItem(AI_TIMEOUT_STORAGE);
+      if (storedTimeout !== null && !isNaN(parseInt(storedTimeout, 10))) {
+        aiTimeoutSeconds = Math.min(120, Math.max(3, parseInt(storedTimeout, 10)));
+      } else {
+        aiTimeoutSeconds = 25;
       }
 
       try {
@@ -2133,21 +2341,14 @@
         }
       } catch (e) {}
 
-      const storedTimeout = localStorage.getItem(AI_TIMEOUT_STORAGE);
-      if (storedTimeout !== null && !isNaN(parseInt(storedTimeout, 10))) {
-        aiTimeoutSeconds = Math.min(120, Math.max(3, parseInt(storedTimeout, 10)));
-      } else {
-        aiTimeoutSeconds = 25;
-      }
-
       const savedSubEmail = localStorage.getItem(SUB_EMAIL_STORAGE) || '';
       const subInput = document.getElementById('subEmailInput');
       if (subInput && savedSubEmail) subInput.value = savedSubEmail;
 
       document.getElementById('apiKeyInput').value = savedKey;
       document.getElementById('warningDaysInput').value = warningDays;
-      const timeoutInput = document.getElementById('aiTimeoutInput');
-      if (timeoutInput) timeoutInput.value = aiTimeoutSeconds;
+      document.getElementById('aiTimeoutInput').value = aiTimeoutSeconds;
+
       updateAiTimeoutLabels();
       updateWarningSummaryLabel();
       renderModelSelect(availableModels, savedModel);
@@ -2155,25 +2356,23 @@
 
     function updateWarningSummaryLabel() {
       const badge = document.getElementById('warningDaysBadge');
-      badge.textContent = `Preaviso: ${warningDays} ${warningDays === 1 ? 'día' : 'días'}`;
-    }
-
-    function updateNotifPermissionLabel() {
-      const statusEl = document.getElementById('notifPermissionStatus');
-      if (!statusEl) return;
-      if (!('Notification' in window)) {
-        statusEl.textContent = 'Este navegador no soporta notificaciones nativas';
-      } else if (Notification.permission === 'granted') {
-        statusEl.textContent = 'Notificaciones activas en este dispositivo';
-      } else if (Notification.permission === 'denied') {
-        statusEl.textContent = 'Permiso bloqueado en los ajustes del navegador';
-      } else {
-        statusEl.textContent = 'Pulsa activar para recibir alertas al abrir';
+      if (badge) {
+        badge.textContent = `Preaviso: ${warningDays} ${warningDays === 1 ? 'día' : 'días'}`;
       }
     }
 
+    function updateAiTimeoutLabels() {
+      const lbl = document.getElementById('modeATimeoutLabel');
+      if (lbl) lbl.textContent = String(aiTimeoutSeconds);
+    }
+
+    function setAiTimeoutPreset(sec) {
+      const input = document.getElementById('aiTimeoutInput');
+      if (input) input.value = String(sec);
+    }
+
     // =========================================================================
-    // Notificación Toast auto-ocultable (3 segundos)
+    // Toast Notification
     // =========================================================================
     function showToast(msg, type = 'info', durationMs = 3000) {
       const banner = document.getElementById('toastBanner');
@@ -2182,159 +2381,127 @@
       text.textContent = msg;
       banner.classList.remove('hidden');
 
-      if (toastAutoHideTimer) {
-        clearTimeout(toastAutoHideTimer);
-      }
+      if (toastAutoHideTimer) clearTimeout(toastAutoHideTimer);
       toastAutoHideTimer = setTimeout(() => {
-        hideToast();
+        banner.classList.add('hidden');
       }, durationMs);
     }
 
-    function hideToast() {
-      const banner = document.getElementById('toastBanner');
-      if (banner) banner.classList.add('hidden');
-      if (toastAutoHideTimer) {
-        clearTimeout(toastAutoHideTimer);
-        toastAutoHideTimer = null;
-      }
-    }
-
     // =========================================================================
-    // 2. Firebase Authentication & Cloud Firestore
+    // 3. Firebase Auth (Gmail) + Sincronización Offline/Online con Firestore
     // =========================================================================
-    function parseFirebaseConfigText(rawInput) {
-      if (!rawInput || !rawInput.trim()) return null;
-      const text = rawInput.trim();
-
+    async function initFirebase() {
       try {
-        const obj = JSON.parse(text);
-        if (obj && typeof obj === 'object' && obj.apiKey && obj.projectId) {
-          return obj;
-        }
-      } catch (e) {}
-
-      const keys = [
-        'apiKey',
-        'authDomain',
-        'databaseURL',
-        'projectId',
-        'storageBucket',
-        'messagingSenderId',
-        'appId',
-        'measurementId'
-      ];
-
-      const extracted = {};
-      keys.forEach((key) => {
-        const regex = new RegExp(`["']?${key}["']?\\s*:\\s*["']([^"']+)["']`);
-        const match = text.match(regex);
-        if (match && match[1]) {
-          extracted[key] = match[1].trim();
-        }
-      });
-
-      if (extracted.apiKey && extracted.projectId) {
-        return extracted;
-      }
-
-      return null;
-    }
-
-    async function initFirebaseServices(configObj, isAutoBoot = false) {
-      try {
-        if (unsubscribeFirestore) {
-          unsubscribeFirestore();
-          unsubscribeFirestore = null;
-        }
-        if (unsubscribeAuth) {
-          unsubscribeAuth();
-          unsubscribeAuth = null;
-        }
-
-        const existingApps = getApps();
-        for (const appInstance of existingApps) {
-          await deleteApp(appInstance);
-        }
-
-        firebaseApp = initializeApp(configObj);
+        firebaseApp = initializeApp(FIREBASE_CONFIG);
         firebaseAuth = getAuth(firebaseApp);
         firestoreDb = getFirestore(firebaseApp);
 
-        updateSyncUIState();
-
         try {
           await getRedirectResult(firebaseAuth);
-        } catch (redirectErr) {
-          showToast('Error al completar acceso con Google: ' + redirectErr.message, 'error');
-        }
+        } catch (e) {}
 
-        unsubscribeAuth = onAuthStateChanged(firebaseAuth, (user) => {
+        onAuthStateChanged(firebaseAuth, async (user) => {
           currentUser = user;
           updateSyncUIState();
 
           if (user) {
+            await flushPendingOpsAndSync();
             subscribeToFirestoreProducts();
           } else {
             if (unsubscribeFirestore) {
               unsubscribeFirestore();
               unsubscribeFirestore = null;
             }
-            loadLocalProducts();
-            renderProducts();
-            if (!initialNotifChecked) {
-              initialNotifChecked = true;
-              checkUrgentNotificationsOnLoad();
-            }
+            await reloadLocalProducts();
           }
         });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+      }
+    }
 
-        if (!isAutoBoot) {
-          showToast('Firebase conectado. Inicia sesión en Cuenta y Sincronización.', 'info');
+    async function flushPendingOpsAndSync() {
+      if (!firestoreDb || !currentUser || !navigator.onLine) return;
+      try {
+        const pending = await idbGetAll('pendingOps');
+        const author = currentUser.displayName || currentUser.email || 'Usuario Gmail';
+
+        for (const op of pending) {
+          if (op.type === 'upsert' && op.data) {
+            const docRef = doc(firestoreDb, 'productos', String(op.id));
+            await setDoc(docRef, {
+              name: op.data.name,
+              date: op.data.date,
+              location: op.data.location || 'Nevera',
+              note: op.data.location || 'Nevera',
+              photos: Array.isArray(op.data.photos) ? op.data.photos : [],
+              updatedBy: author,
+              updatedAt: op.data.updatedAt || Date.now()
+            }, { merge: true });
+
+            await idbPut('productos', { ...op.data, pendingSync: false });
+          } else if (op.type === 'delete') {
+            await deleteDoc(doc(firestoreDb, 'productos', String(op.id)));
+          }
+          await idbDelete('pendingOps', op.id);
+        }
+
+        if (pending.length > 0) {
+          await reloadLocalProducts();
+          showToast(`Sincronizados ${pending.length} cambio(s) pendientes con la nube.`, 'info');
         }
       } catch (err) {
-        firebaseApp = null;
-        firebaseAuth = null;
-        firestoreDb = null;
-        currentUser = null;
-        updateSyncUIState();
-        showToast('Error al inicializar Firebase: ' + err.message, 'error');
+        console.warn('Error sincronizando cola offline:', err);
       }
     }
 
     function subscribeToFirestoreProducts() {
       if (!firestoreDb || !currentUser) return;
-
-      if (unsubscribeFirestore) {
-        unsubscribeFirestore();
-      }
+      if (unsubscribeFirestore) unsubscribeFirestore();
 
       const colRef = collection(firestoreDb, 'productos');
       unsubscribeFirestore = onSnapshot(
         colRef,
-        (snapshot) => {
-          const cloudItems = [];
-          snapshot.forEach((docSnap) => {
+        async (snapshot) => {
+          const pendingOps = await idbGetAll('pendingOps');
+          const pendingIds = new Set(pendingOps.map((p) => String(p.id)));
+          const remoteIds = new Set();
+
+          for (const docSnap of snapshot.docs) {
+            const id = docSnap.id;
+            remoteIds.add(id);
+            if (pendingIds.has(id)) continue; // Conservar cambios locales pendientes de subir
+
             const data = docSnap.data();
-            cloudItems.push({
-              id: docSnap.id,
+            const loc = data.location || data.note || 'Nevera';
+            const updatedAtNum = typeof data.updatedAt === 'number'
+              ? data.updatedAt
+              : (data.updatedAt?.toMillis ? data.updatedAt.toMillis() : Date.now());
+
+            await idbPut('productos', {
+              id,
               name: data.name || 'Sin nombre',
               date: data.date || '',
-              note: data.note || '',
+              location: loc,
               photos: Array.isArray(data.photos) ? data.photos : [],
-              updatedBy: data.updatedBy || ''
+              updatedBy: data.updatedBy || '',
+              updatedAt: updatedAtNum,
+              pendingSync: false
             });
-          });
-
-          products = cloudItems;
-          renderProducts();
-
-          if (!initialNotifChecked) {
-            initialNotifChecked = true;
-            checkUrgentNotificationsOnLoad();
           }
+
+          // Eliminar en local los que ya fueron borrados en Firestore (si no están pendientes)
+          const localAll = await idbGetAll('productos');
+          for (const localItem of localAll) {
+            if (!remoteIds.has(String(localItem.id)) && !localItem.pendingSync && !pendingIds.has(String(localItem.id))) {
+              await idbDelete('productos', localItem.id);
+            }
+          }
+
+          await reloadLocalProducts();
         },
-        (error) => {
-          showToast('Error de Firestore (revisa tus reglas): ' + error.message, 'error');
+        (err) => {
+          console.warn('Firestore snapshot error:', err);
         }
       );
     }
@@ -2344,27 +2511,26 @@
       const cloudSvg = document.getElementById('cloudIconSvg');
       const loginBtn = document.getElementById('googleLoginBtn');
       const logoutBtn = document.getElementById('googleLogoutBtn');
+      const syncBtn = document.getElementById('manualSyncBtn');
       const avatarImg = document.getElementById('accountAvatarImg');
       const avatarFallback = document.getElementById('accountAvatarFallback');
       const nameLabel = document.getElementById('accountNameLabel');
       const subLabel = document.getElementById('accountSubLabel');
 
-      const hasFirebaseConfigured = Boolean(firebaseAuth && firestoreDb);
+      if (currentUser) {
+        const displayName = currentUser.displayName || 'Usuario Gmail';
+        const emailText = currentUser.email || 'Sincronizado';
 
-      if (hasFirebaseConfigured && currentUser) {
-        const displayName = currentUser.displayName || 'Usuario Google';
-        const emailText = currentUser.email || 'Sincronizado en la nube';
-
-        // Icono nube conectada en barra superior
         cloudBtn.className = 'cloud-status-icon connected';
-        cloudBtn.title = `Conectado en la nube (${emailText})`;
+        cloudBtn.title = `Conectado con Gmail (${emailText})`;
         cloudSvg.innerHTML = CLOUD_ON_SVG;
 
-        // Estado dentro del menú de cuenta
         loginBtn.classList.add('hidden');
         logoutBtn.classList.remove('hidden');
+        syncBtn.classList.remove('hidden');
         nameLabel.textContent = displayName;
         subLabel.textContent = emailText;
+
         const subInput = document.getElementById('subEmailInput');
         if (subInput && !subInput.value && currentUser.email) {
           subInput.value = currentUser.email;
@@ -2380,21 +2546,18 @@
           avatarFallback.classList.remove('hidden');
         }
       } else {
-        // Icono nube desconectada en barra superior
         cloudBtn.className = 'cloud-status-icon offline';
-        cloudBtn.title = hasFirebaseConfigured
-          ? 'Modo local (sin sesión). Pulsa para iniciar sesión con Google.'
-          : 'Modo local (Firebase sin configurar).';
+        cloudBtn.title = 'Modo local offline. Pulsa para iniciar sesión con Gmail.';
         cloudSvg.innerHTML = CLOUD_OFF_SVG;
 
-        // Estado dentro del menú de cuenta
         loginBtn.classList.remove('hidden');
         logoutBtn.classList.add('hidden');
+        syncBtn.classList.add('hidden');
         avatarImg.classList.add('hidden');
         avatarFallback.innerHTML = `<svg class="m-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm0 14c-2.03 0-4.43-.82-6.14-2.88a9.947 9.947 0 0 1 12.28 0C16.43 19.18 14.03 20 12 20z"/></svg>`;
         avatarFallback.classList.remove('hidden');
-        nameLabel.textContent = 'Modo local (sin sesión)';
-        subLabel.textContent = 'Inicia sesión con Google para sincronizar en la nube';
+        nameLabel.textContent = 'Modo local offline (sin sesión)';
+        subLabel.textContent = 'Inicia sesión con Gmail para sincronizar cambios';
       }
     }
 
@@ -2407,16 +2570,14 @@
     }
 
     async function signInWithGoogle() {
-      if (!firebaseAuth) {
-        showToast('Configura primero firebaseConfig en Cuenta y Sincronización.', 'warn');
-        handleCloudStatusClick();
+      if (!navigator.onLine) {
+        showToast('Necesitas conexión a Internet para iniciar sesión con Gmail.', 'warn');
         return;
       }
-
       const provider = new GoogleAuthProvider();
       try {
         await signInWithPopup(firebaseAuth, provider);
-        showToast('Sesión iniciada con Google.', 'info');
+        showToast('Sesión iniciada con Gmail.', 'info');
       } catch (err) {
         if (
           err.code === 'auth/popup-blocked' ||
@@ -2424,58 +2585,86 @@
           err.code === 'auth/cancelled-popup-request'
         ) {
           try {
-            showToast('Redirigiendo a Google...', 'info');
             await signInWithRedirect(firebaseAuth, provider);
           } catch (redirErr) {
-            showToast('Error al iniciar sesión: ' + redirErr.message, 'error');
+            showToast('Error de inicio de sesión: ' + redirErr.message, 'error');
           }
         } else {
-          showToast('Error de autenticación Google: ' + err.message, 'error');
+          showToast('Error al conectar con Gmail: ' + err.message, 'error');
         }
       }
     }
 
     async function signOutGoogle() {
-      if (!firebaseAuth) return;
       try {
         await signOut(firebaseAuth);
-        closeProductForm();
-        showToast('Sesión cerrada. Usando modo local.', 'info');
+        showToast('Sesión cerrada. Sigues trabajando en modo offline local.', 'info');
       } catch (err) {
         showToast('Error al cerrar sesión: ' + err.message, 'error');
       }
     }
 
-    async function saveAndConnectFirebase() {
-      const rawText = document.getElementById('firebaseConfigInput').value.trim();
-      const parsed = parseFirebaseConfigText(rawText);
-
-      if (!parsed) {
-        showToast('firebaseConfig no válido (faltan apiKey o projectId).', 'error');
+    // =========================================================================
+    // Suscripción Avisos Diarios por Correo (Colección 'suscriptores')
+    // =========================================================================
+    async function subscribeDailyEmail() {
+      const input = document.getElementById('subEmailInput');
+      const email = (input ? input.value : '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Introduce un correo electrónico válido.', 'error');
         return;
       }
-
-      localStorage.setItem(FIREBASE_CONFIG_STORAGE, rawText);
-      await initFirebaseServices(parsed, false);
+      if (!navigator.onLine || !firestoreDb) {
+        showToast('Conéctate a Internet para guardar tu suscripción en la nube.', 'warn');
+        return;
+      }
+      try {
+        await setDoc(doc(firestoreDb, 'suscriptores', email), {
+          email,
+          activo: true,
+          diasAviso: warningDays,
+          updatedAt: Date.now()
+        }, { merge: true });
+        localStorage.setItem(SUB_EMAIL_STORAGE, email);
+        showToast(`Suscrito a avisos diarios: ${email}`, 'info');
+      } catch (err) {
+        showToast('Error al suscribir correo: ' + err.message, 'error');
+      }
     }
 
-    async function resetDefaultFirebase() {
-      localStorage.removeItem(FIREBASE_CONFIG_STORAGE);
-      document.getElementById('firebaseConfigInput').value = '';
-      closeProductForm();
-      await initFirebaseServices(DEFAULT_FIREBASE_CONFIG, true);
-      showToast('Restaurada configuración por defecto (caduca2-app).', 'info');
-    }
-
-    function isCloudModeActive() {
-      return Boolean(firestoreDb && currentUser);
+    async function unsubscribeDailyEmail() {
+      const input = document.getElementById('subEmailInput');
+      const email = (input ? input.value : '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        showToast('Introduce el correo que deseas dar de baja.', 'warn');
+        return;
+      }
+      if (!navigator.onLine || !firestoreDb) {
+        showToast('Conéctate a Internet para tramitar la baja.', 'warn');
+        return;
+      }
+      try {
+        await deleteDoc(doc(firestoreDb, 'suscriptores', email));
+        localStorage.removeItem(SUB_EMAIL_STORAGE);
+        showToast(`Baja tramitada para ${email}`, 'info');
+      } catch (err) {
+        showToast('Error al dar de baja: ' + err.message, 'error');
+      }
     }
 
     // =========================================================================
-    // Panel de Configuración y Modelos Gemini
+    // Ajustes Generales e IA
     // =========================================================================
     function toggleSettingsPanel() {
       document.getElementById('settingsPanel').classList.toggle('hidden');
+    }
+
+    function openHelpModal() {
+      document.getElementById('helpModal').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('helpModal').classList.add('hidden');
     }
 
     function sortModelsPriority(modelsList) {
@@ -2499,14 +2688,12 @@
     function renderModelSelect(models, preferred = 'gemini-3.1-flash-lite') {
       const select = document.getElementById('modelSelect');
       select.innerHTML = '';
-
       models.forEach((modelId) => {
         const opt = document.createElement('option');
         opt.value = modelId;
         opt.textContent = modelId;
         select.appendChild(opt);
       });
-
       if (preferred && models.includes(preferred)) {
         select.value = preferred;
       } else if (models.length > 0) {
@@ -2530,7 +2717,6 @@
         if (!silent) showToast('Introduce primero tu Google AI Studio API Key.', 'error');
         return;
       }
-
       const btn = document.getElementById('syncModelsBtn');
       const originalText = btn.textContent;
       btn.textContent = '...';
@@ -2541,36 +2727,23 @@
           `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
         );
         const data = await response.json();
-
         if (!response.ok || data.error) {
           throw new Error(data.error?.message || `Error HTTP ${response.status}`);
         }
-
         const filtered = (data.models || [])
-          .filter((m) =>
-            Array.isArray(m.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent')
-          )
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
           .map((m) => m.name.replace(/^models\//, ''))
           .filter((name) => name.toLowerCase().includes('gemini'));
 
-        if (filtered.length === 0) {
-          throw new Error('No se encontraron modelos Gemini compatibles.');
-        }
+        if (filtered.length === 0) throw new Error('No se encontraron modelos Gemini compatibles.');
 
         availableModels = sortModelsPriority(filtered);
         localStorage.setItem(MODELS_CACHE_STORAGE, JSON.stringify(availableModels));
-
         const currentSelection = document.getElementById('modelSelect').value || 'gemini-3.1-flash-lite';
         renderModelSelect(availableModels, currentSelection);
-
-        if (!silent) {
-          showToast(`Modelos actualizados (${availableModels.length} disponibles).`, 'info');
-        }
+        if (!silent) showToast(`Modelos actualizados (${availableModels.length} disponibles).`, 'info');
       } catch (err) {
-        if (!silent) {
-          showToast('Error al actualizar modelos: ' + err.message, 'error');
-        }
+        if (!silent) showToast('Error al actualizar modelos: ' + err.message, 'error');
       } finally {
         btn.textContent = originalText;
         btn.disabled = false;
@@ -2581,7 +2754,7 @@
       const apiKey = document.getElementById('apiKeyInput').value.trim();
       if (apiKey) {
         localStorage.setItem(API_KEY_STORAGE, apiKey);
-        if (!localStorage.getItem(MODELS_CACHE_STORAGE)) {
+        if (!localStorage.getItem(MODELS_CACHE_STORAGE) && navigator.onLine) {
           await syncModelsFromAPI(true);
         }
       } else {
@@ -2589,9 +2762,7 @@
       }
 
       const selectedModel = document.getElementById('modelSelect').value;
-      if (selectedModel) {
-        localStorage.setItem(SELECTED_MODEL_STORAGE, selectedModel);
-      }
+      if (selectedModel) localStorage.setItem(SELECTED_MODEL_STORAGE, selectedModel);
 
       const rawDays = parseInt(document.getElementById('warningDaysInput').value, 10);
       if (isNaN(rawDays) || rawDays < 0) {
@@ -2599,29 +2770,82 @@
         return;
       }
 
-      const timeoutEl = document.getElementById('aiTimeoutInput');
-      if (timeoutEl) {
-        const rawTimeout = parseInt(timeoutEl.value, 10);
-        if (isNaN(rawTimeout) || rawTimeout < 3 || rawTimeout > 120) {
-          showToast('Indica un timeout válido entre 3 y 120 segundos.', 'error');
-          return;
-        }
-        aiTimeoutSeconds = rawTimeout;
-        localStorage.setItem(AI_TIMEOUT_STORAGE, String(aiTimeoutSeconds));
-        updateAiTimeoutLabels();
+      const rawTimeout = parseInt(document.getElementById('aiTimeoutInput').value, 10);
+      if (isNaN(rawTimeout) || rawTimeout < 3 || rawTimeout > 120) {
+        showToast('Indica un timeout válido entre 3 y 120 segundos.', 'error');
+        return;
       }
 
       warningDays = rawDays;
+      aiTimeoutSeconds = rawTimeout;
       localStorage.setItem(WARNING_DAYS_STORAGE, String(warningDays));
-      updateWarningSummaryLabel();
+      localStorage.setItem(AI_TIMEOUT_STORAGE, String(aiTimeoutSeconds));
 
+      updateWarningSummaryLabel();
+      updateAiTimeoutLabels();
       document.getElementById('settingsPanel').classList.add('hidden');
       renderProducts();
       showToast(`Ajustes guardados (Preaviso: ${warningDays}d · Timeout IA: ${aiTimeoutSeconds}s).`, 'info');
     }
 
     // =========================================================================
-    // 3. Captura Multi-Foto (Color comprimida ~20KB + Escala de grises IA)
+    // 4. Botón Flotante '+' (FAB Speed-Dial) y Área de Captura
+    // =========================================================================
+    function toggleFabMenu() {
+      const menu = document.getElementById('fabMenu');
+      const backdrop = document.getElementById('fabBackdrop');
+      const btn = document.getElementById('fabMainBtn');
+      const isOpen = !menu.classList.contains('hidden');
+      if (isOpen) {
+        closeFabMenu();
+      } else {
+        menu.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        btn.classList.add('open');
+      }
+    }
+
+    function closeFabMenu() {
+      document.getElementById('fabMenu').classList.add('hidden');
+      document.getElementById('fabBackdrop').classList.add('hidden');
+      document.getElementById('fabMainBtn').classList.remove('open');
+    }
+
+    function triggerFabAction(action) {
+      closeFabMenu();
+      if (action === 'camera') {
+        document.getElementById('cameraInput').click();
+      } else if (action === 'gallery') {
+        document.getElementById('galleryInput').click();
+      } else if (action === 'manual') {
+        clearAllSelectedImages();
+        openNewProductForm(true);
+        document.getElementById('captureWorkspace').classList.remove('hidden');
+        document.getElementById('workspaceHeading').textContent = 'Nuevo producto';
+        document.getElementById('captureWorkspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function closeCaptureWorkspace() {
+      cancelApiAnalysis(true);
+      revokeAttachedUrls();
+      editingId = null;
+      editingExistingPhotos = [];
+      document.getElementById('captureWorkspace').classList.add('hidden');
+      document.getElementById('previewHub').classList.add('hidden');
+      document.getElementById('modesHub').classList.add('hidden');
+      document.getElementById('productFormSection').classList.add('hidden');
+      document.getElementById('productFormSection').classList.remove('editing-active');
+      document.getElementById('existingPhotosNotice').classList.add('hidden');
+      document.getElementById('thumbsStrip').innerHTML = '';
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodDate').value = '';
+      document.getElementById('prodNote').value = '';
+      renderProducts();
+    }
+
+    // =========================================================================
+    // Captura Multi-Foto + IA (Modo A y Modo B)
     // =========================================================================
     function processImagePairFromFile(file) {
       return new Promise((resolve, reject) => {
@@ -2631,7 +2855,6 @@
           const img = new Image();
           img.onerror = () => reject(new Error('Formato de imagen no válido.'));
           img.onload = () => {
-            // a) Versión en COLOR comprimida (máx 360px, JPEG 0.62, ~20KB) para Firestore y localStorage
             const colorMaxDim = 360;
             const colorScale = Math.min(1, colorMaxDim / Math.max(img.width, img.height));
             const colorW = Math.max(1, Math.round(img.width * colorScale));
@@ -2640,11 +2863,9 @@
             const colorCanvas = document.createElement('canvas');
             colorCanvas.width = colorW;
             colorCanvas.height = colorH;
-            const colorCtx = colorCanvas.getContext('2d');
-            colorCtx.drawImage(img, 0, 0, colorW, colorH);
+            colorCanvas.getContext('2d').drawImage(img, 0, 0, colorW, colorH);
             const colorDataUrl = colorCanvas.toDataURL('image/jpeg', 0.62);
 
-            // b) Versión en ESCALA DE GRISES optimizada (máx 512px, JPEG 0.72) para análisis IA
             const grayMaxDim = 512;
             const grayScale = Math.min(1, grayMaxDim / Math.max(img.width, img.height));
             const grayW = Math.max(1, Math.round(img.width * grayScale));
@@ -2670,11 +2891,7 @@
             const grayBase64 = grayDataUrl.split(',')[1];
             const approxGrayKB = Math.max(1, Math.round((grayBase64.length * 3) / 4 / 1024));
 
-            resolve({
-              colorDataUrl,
-              grayBase64,
-              approxGrayKB
-            });
+            resolve({ colorDataUrl, grayBase64, approxGrayKB });
           };
           img.src = e.target.result;
         };
@@ -2687,15 +2904,13 @@
       event.target.value = '';
       if (files.length === 0) return;
 
-      hideToast();
       cancelApiAnalysis(true);
-
       editingId = null;
       editingExistingPhotos = [];
       document.getElementById('existingPhotosNotice').classList.add('hidden');
       document.getElementById('prodName').value = '';
       document.getElementById('prodDate').value = '';
-      document.getElementById('prodNote').value = '';
+      document.getElementById('prodNote').value = 'Nevera';
       document.getElementById('productFormSection').classList.add('hidden');
       document.getElementById('productFormSection').classList.remove('editing-active');
 
@@ -2714,7 +2929,10 @@
           approxGrayKB: processed[i].approxGrayKB
         }));
 
+        document.getElementById('captureWorkspace').classList.remove('hidden');
+        document.getElementById('workspaceHeading').textContent = 'Analizar fotos con IA';
         refreshPreviewGalleryAndModes();
+        document.getElementById('captureWorkspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         showToast('Error al procesar la imagen: ' + err.message, 'error');
       }
@@ -2748,16 +2966,14 @@
         refreshPreviewGalleryAndModes();
         showToast(`Foto añadida (${attachedImages.length}/${MAX_ATTACHED_IMAGES}).`, 'info');
       } catch (err) {
-        showToast('Error al añadir foto adicional: ' + err.message, 'error');
+        showToast('Error al añadir foto: ' + err.message, 'error');
       }
     }
 
     function removeAttachedImage(index) {
       if (index < 0 || index >= attachedImages.length) return;
       const removed = attachedImages.splice(index, 1)[0];
-      if (removed && removed.url) {
-        URL.revokeObjectURL(removed.url);
-      }
+      if (removed && removed.url) URL.revokeObjectURL(removed.url);
 
       if (attachedImages.length === 0) {
         clearAllSelectedImages();
@@ -2794,34 +3010,27 @@
         return;
       }
 
-      counter.textContent = `${attachedImages.length} / ${MAX_ATTACHED_IMAGES} ${attachedImages.length === 1 ? 'foto adjunta' : 'fotos adjuntas'} (color)`;
+      counter.textContent = `${attachedImages.length} / ${MAX_ATTACHED_IMAGES} ${attachedImages.length === 1 ? 'foto adjunta' : 'fotos adjuntas'}`;
 
       strip.innerHTML = attachedImages.map((imgObj, idx) => `
         <div class="thumb-item">
           <img src="${imgObj.colorDataUrl || imgObj.url}" alt="Foto ${idx + 1}">
           <span class="thumb-badge">#${idx + 1}</span>
-          <button type="button" class="thumb-remove-btn" onclick="removeAttachedImage(${idx})" title="Quitar esta foto">×</button>
+          <button type="button" class="thumb-remove-btn" onclick="removeAttachedImage(${idx})" title="Quitar">×</button>
         </div>
       `).join('');
 
-      if (attachedImages.length >= MAX_ATTACHED_IMAGES) {
-        addMoreRow.classList.add('hidden');
-      } else {
-        addMoreRow.classList.remove('hidden');
-      }
-
+      addMoreRow.classList.toggle('hidden', attachedImages.length >= MAX_ATTACHED_IMAGES);
       previewHub.classList.remove('hidden');
       modesHub.classList.remove('hidden');
       document.getElementById('progressPanel').classList.add('hidden');
       document.getElementById('pasteFallbackBox').classList.add('hidden');
     }
 
-    // MODO A: Análisis directo con API Gemini (gemini-3.1-flash-lite por defecto)
     function startLiveTimer() {
       analysisStartTime = performance.now();
       const timerEl = document.getElementById('liveTimer');
       timerEl.textContent = '0.0s';
-
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         const elapsed = (performance.now() - analysisStartTime) / 1000;
@@ -2836,72 +3045,9 @@
       }
     }
 
-    function updateAiTimeoutLabels() {
-      const lbl = document.getElementById('modeATimeoutLabel');
-      if (lbl) lbl.textContent = String(aiTimeoutSeconds);
-    }
-
-    function setAiTimeoutPreset(sec) {
-      const input = document.getElementById('aiTimeoutInput');
-      if (input) input.value = String(sec);
-    }
-
-    function openHelpModal() {
-      document.getElementById('helpModal').classList.remove('hidden');
-    }
-
-    function closeHelpModal() {
-      document.getElementById('helpModal').classList.add('hidden');
-    }
-
-    async function subscribeDailyEmail() {
-      const input = document.getElementById('subEmailInput');
-      const email = (input ? input.value : '').trim().toLowerCase();
-      if (!email || !email.includes('@')) {
-        showToast('Introduce un correo electrónico válido.', 'error');
-        return;
-      }
-      if (!firestoreDb) {
-        showToast('Sin conexión con Firestore en este momento.', 'error');
-        return;
-      }
-      try {
-        await setDoc(doc(firestoreDb, 'suscriptores', email), {
-          email,
-          activo: true,
-          diasAviso: warningDays,
-          updatedAt: Date.now()
-        }, { merge: true });
-        localStorage.setItem(SUB_EMAIL_STORAGE, email);
-        showToast(`Suscrito a avisos diarios: ${email}`, 'info');
-      } catch (err) {
-        showToast('Error al suscribir correo: ' + err.message, 'error');
-      }
-    }
-
-    async function unsubscribeDailyEmail() {
-      const input = document.getElementById('subEmailInput');
-      const email = (input ? input.value : '').trim().toLowerCase();
-      if (!email || !email.includes('@')) {
-        showToast('Introduce el correo que deseas dar de baja.', 'warn');
-        return;
-      }
-      if (!firestoreDb) {
-        showToast('Sin conexión con Firestore en este momento.', 'error');
-        return;
-      }
-      try {
-        await deleteDoc(doc(firestoreDb, 'suscriptores', email));
-        localStorage.removeItem(SUB_EMAIL_STORAGE);
-        showToast(`Baja tramitada para ${email}`, 'info');
-      } catch (err) {
-        showToast('Error al dar de baja: ' + err.message, 'error');
-      }
-    }
-
     function resetProgressUI(photoCount) {
       document.getElementById('progressFill').style.width = '10%';
-      setStep(1, 'active', `Paso 1: Preparando ${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'} (color + gris IA)...`);
+      setStep(1, 'active', `Paso 1: Preparando ${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'}...`);
       setStep(2, 'pending', 'Paso 2: Enviando imágenes a la API...');
       setStep(3, 'pending', `Paso 3: Control de timeout (${aiTimeoutSeconds}s) y fallback...`);
       setStep(4, 'pending', 'Paso 4: Extrayendo producto y fecha...');
@@ -2911,21 +3057,11 @@
       const li = document.getElementById(`step${num}`);
       const icon = document.getElementById(`step${num}Icon`);
       const span = document.getElementById(`step${num}Text`);
-
       li.className = 'step-item';
-      if (state === 'active') {
-        li.classList.add('active');
-        icon.textContent = '•';
-      } else if (state === 'done') {
-        li.classList.add('done');
-        icon.textContent = '✓';
-      } else if (state === 'error') {
-        li.classList.add('error');
-        icon.textContent = '✕';
-      } else {
-        icon.textContent = '•';
-      }
-
+      if (state === 'active') { li.classList.add('active'); icon.textContent = '•'; }
+      else if (state === 'done') { li.classList.add('done'); icon.textContent = '✓'; }
+      else if (state === 'error') { li.classList.add('error'); icon.textContent = '✕'; }
+      else { icon.textContent = '•'; }
       if (text) span.textContent = text;
     }
 
@@ -2949,19 +3085,14 @@
       if (isTimeout) return true;
       const lower = (message || '').toLowerCase();
       return (
-        status === 503 ||
-        status === 429 ||
-        status === 404 ||
-        lower.includes('high demand') ||
-        lower.includes('overloaded') ||
-        lower.includes('not found') ||
-        lower.includes('is not supported') ||
-        lower.includes('resource exhausted') ||
-        lower.includes('too many requests')
+        status === 503 || status === 429 || status === 404 ||
+        lower.includes('high demand') || lower.includes('overloaded') ||
+        lower.includes('not found') || lower.includes('is not supported') ||
+        lower.includes('resource exhausted') || lower.includes('too many requests')
       );
     }
 
-    async function callModelWith25sTimeout(modelName, apiKey, imagesList, todayStr) {
+    async function callModelWithTimeout(modelName, apiKey, imagesList, todayStr) {
       const controller = new AbortController();
       activeAbortController = controller;
       let timedOut = false;
@@ -2991,21 +3122,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
             headers: { 'Content-Type': 'application/json' },
             signal: controller.signal,
             body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  ...imageParts
-                ]
-              }],
-              generationConfig: {
-                responseMimeType: 'application/json'
-              }
+              contents: [{ parts: [{ text: prompt }, ...imageParts] }],
+              generationConfig: { responseMimeType: 'application/json' }
             })
           }
         );
 
         clearTimeout(timeoutId);
-
         const data = await res.json();
         if (!res.ok || data.error) {
           const err = new Error(data.error?.message || `Error HTTP ${res.status}`);
@@ -3013,7 +3136,6 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           err.isTimeout = false;
           throw err;
         }
-
         return data;
       } catch (err) {
         clearTimeout(timeoutId);
@@ -3030,13 +3152,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
     async function runOptimizedApiAnalysis() {
       if (attachedImages.length === 0) {
-        showToast('Selecciona primero al menos una foto con Cámara o Galería.', 'warn');
+        showToast('Selecciona primero al menos una foto.', 'warn');
         return;
       }
 
       const apiKey = localStorage.getItem(API_KEY_STORAGE);
       if (!apiKey) {
-        showToast('Para el Modo A configura tu API Key de Gemini en Ajustes (o usa el Modo B).', 'warn');
+        showToast('Configura tu API Key de Gemini en Ajustes (o usa el Modo B).', 'warn');
         const panel = document.getElementById('settingsPanel');
         panel.classList.remove('hidden');
         const accordions = panel.querySelectorAll('details.settings-accordion');
@@ -3044,9 +3166,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         return;
       }
 
-      hideToast();
       userCancelled = false;
-
       const progressPanel = document.getElementById('progressPanel');
       const runApiBtn = document.getElementById('runApiBtn');
 
@@ -3059,7 +3179,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
       try {
         const totalKB = attachedImages.reduce((acc, c) => acc + (c.approxGrayKB || 20), 0);
-        setStep(1, 'done', `Paso 1: ${attachedImages.length} ${attachedImages.length === 1 ? 'foto lista' : 'fotos listas'} (~${totalKB} KB IA + color en caché).`);
+        setStep(1, 'done', `Paso 1: ${attachedImages.length} foto(s) listas (~${totalKB} KB IA).`);
         document.getElementById('progressFill').style.width = '28%';
 
         const primaryModel = document.getElementById('modelSelect').value || localStorage.getItem(SELECTED_MODEL_STORAGE) || 'gemini-3.1-flash-lite';
@@ -3076,26 +3196,25 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
         for (let i = 0; i < modelsQueue.length; i++) {
           if (userCancelled) return;
-
           const modelName = modelsQueue[i];
           usedModel = modelName;
 
           if (i === 0) {
-            setStep(2, 'active', `Paso 2: Consultando ${modelName} (~${totalKB} KB)...`);
-            setStep(3, 'pending', `Paso 3: Límite de espera ${aiTimeoutSeconds}s por intento...`);
+            setStep(2, 'active', `Paso 2: Consultando ${modelName}...`);
+            setStep(3, 'pending', `Paso 3: Límite de espera ${aiTimeoutSeconds}s...`);
             document.getElementById('progressFill').style.width = '50%';
           } else {
-            setStep(2, 'error', 'Paso 2: Modelo anterior saturado o sin respuesta.');
-            setStep(3, 'active', `Paso 3: Fallback automático a ${modelName} (${i + 1}/${modelsQueue.length})...`);
+            setStep(2, 'error', 'Paso 2: Modelo anterior sin respuesta.');
+            setStep(3, 'active', `Paso 3: Fallback a ${modelName} (${i + 1}/${modelsQueue.length})...`);
             document.getElementById('progressFill').style.width = `${Math.min(82, 50 + i * 10)}%`;
           }
 
           try {
-            apiResponse = await callModelWith25sTimeout(modelName, apiKey, attachedImages, todayStr);
+            apiResponse = await callModelWithTimeout(modelName, apiKey, attachedImages, todayStr);
             setStep(2, 'done', `Paso 2: Respuesta recibida de ${modelName}.`);
             setStep(3, 'done', i === 0
-              ? `Paso 3: Completado en el primer intento (<${aiTimeoutSeconds}s).`
-              : `Paso 3: Recuperado con éxito mediante ${modelName}.`
+              ? `Paso 3: Completado en <${aiTimeoutSeconds}s.`
+              : `Paso 3: Recuperado mediante ${modelName}.`
             );
             break;
           } catch (err) {
@@ -3109,11 +3228,9 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           }
         }
 
-        if (!apiResponse) {
-          throw lastError || new Error('No se obtuvo respuesta de la API.');
-        }
+        if (!apiResponse) throw lastError || new Error('Sin respuesta de la API.');
 
-        setStep(4, 'active', 'Paso 4: Extrayendo producto y fecha en JSON...');
+        setStep(4, 'active', 'Paso 4: Extrayendo producto y fecha...');
         document.getElementById('progressFill').style.width = '92%';
 
         const rawText = apiResponse.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
@@ -3124,23 +3241,17 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         document.getElementById('cancelAnalysisBtn').classList.add('hidden');
         stopLiveTimer();
 
-        // Mostrar formulario inmediatamente debajo de las imágenes y encima de los mensajes de estado
         openNewProductForm(false);
         document.getElementById('prodName').value = parsed.producto || '';
         document.getElementById('prodDate').value = normalizeExtractedDate(parsed.fecha || '') || parsed.fecha || '';
         document.getElementById('productFormSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-        showToast(
-          usedModel === primaryModel
-            ? `Análisis completado con ${usedModel}.`
-            : `Completado mediante fallback con ${usedModel}.`,
-          'info'
-        );
+        showToast(`Análisis completado con ${usedModel}.`, 'info');
       } catch (err) {
         if (userCancelled) return;
         stopLiveTimer();
         setStep(4, 'error', 'Paso 4: No se pudo completar vía API.');
-        showToast(`API saturada o sin respuesta (${err.message}). Prueba el Modo B debajo.`, 'error');
+        showToast(`API sin respuesta (${err.message}). Prueba el Modo B debajo.`, 'error');
       } finally {
         runApiBtn.disabled = false;
       }
@@ -3154,15 +3265,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       area.style.left = '-9999px';
       document.body.appendChild(area);
       area.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {}
+      try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(area);
     }
 
     async function sendToLocalGeminiApp() {
       if (attachedImages.length === 0) {
-        showToast('Selecciona primero al menos una foto con Cámara o Galería.', 'warn');
+        showToast('Selecciona primero al menos una foto.', 'warn');
         return;
       }
 
@@ -3173,33 +3282,26 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           copied = true;
         } catch (e) {}
       }
-      if (!copied) {
-        copyToClipboardFallback(LOCAL_GEMINI_PROMPT);
-      }
+      if (!copied) copyToClipboardFallback(LOCAL_GEMINI_PROMPT);
 
-      const formSec = document.getElementById('productFormSection');
-      if (formSec.classList.contains('hidden')) {
+      if (document.getElementById('productFormSection').classList.contains('hidden')) {
         openNewProductForm(false);
       }
 
       const filesToShare = attachedImages.map((item) => item.file);
-      const shareData = {
-        files: filesToShare,
-        title: 'Analizar caducidad',
-        text: LOCAL_GEMINI_PROMPT
-      };
-
       if (navigator.canShare && navigator.canShare({ files: filesToShare })) {
         try {
-          showToast('Prompt copiado. Elige "Gemini" en el menú para enviar las fotos.', 'info');
-          await navigator.share(shareData);
+          showToast('Prompt copiado. Elige "Gemini" para enviar las fotos.', 'info');
+          await navigator.share({
+            files: filesToShare,
+            title: 'Analizar caducidad',
+            text: LOCAL_GEMINI_PROMPT
+          });
         } catch (err) {
-          if (err.name !== 'AbortError') {
-            showToast('No se pudo compartir directamente: ' + err.message, 'warn');
-          }
+          if (err.name !== 'AbortError') showToast('Error al compartir: ' + err.message, 'warn');
         }
       } else {
-        showToast('Prompt copiado. Abre Gemini manualmente, adjunta las fotos y pega el texto.', 'warn');
+        showToast('Prompt copiado. Abre Gemini, adjunta las fotos y pega el texto.', 'warn');
       }
     }
 
@@ -3213,21 +3315,16 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           }
         } catch (e) {}
       }
-
       const fallbackBox = document.getElementById('pasteFallbackBox');
       const area = document.getElementById('manualPasteArea');
       area.value = '';
       fallbackBox.classList.remove('hidden');
       area.focus();
-      showToast('Pega la respuesta de Gemini en el cuadro inferior y pulsa "Aplicar texto".', 'info');
     }
 
     function applyManualPasteText() {
       const raw = document.getElementById('manualPasteArea').value.trim();
-      if (!raw) {
-        showToast('El cuadro de texto está vacío.', 'warn');
-        return;
-      }
+      if (!raw) { showToast('El cuadro está vacío.', 'warn'); return; }
       document.getElementById('pasteFallbackBox').classList.add('hidden');
       parseAndFillGeminiResponse(raw);
     }
@@ -3235,23 +3332,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     function normalizeExtractedDate(rawDateStr) {
       if (!rawDateStr) return '';
       const clean = rawDateStr.trim();
-
-      let m = clean.match(/\b(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/);
-      if (m) {
-        return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
-      }
-
-      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})\b/);
-      if (m) {
-        return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      }
-
-      m = clean.match(/\b(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})\b/);
-      if (m) {
-        return `20${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-      }
-
-      m = clean.match(/\b(\d{1,2})[-\/.](20\d{2})\b/);
+      let m = clean.match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+      if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+      m = clean.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})/);
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      m = clean.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})/);
+      if (m) return `20${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      m = clean.match(/(\d{1,2})[-\/.](20\d{2})/);
       if (m) {
         const year = parseInt(m[2], 10);
         const month = parseInt(m[1], 10);
@@ -3260,7 +3347,6 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           return `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
         }
       }
-
       return '';
     }
 
@@ -3281,28 +3367,24 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       if (!detectedProduct && text.includes('|')) {
         const parts = text.split('|').map((s) => s.trim()).filter(Boolean);
         if (parts.length >= 2) {
-          if (parts[0].toUpperCase() !== 'PRODUCTO') {
-            detectedProduct = parts[0];
-          }
+          if (parts[0].toUpperCase() !== 'PRODUCTO') detectedProduct = parts[0];
           detectedDate = normalizeExtractedDate(parts[1]);
         }
       }
 
-      if (!detectedDate) {
-        detectedDate = normalizeExtractedDate(text);
-      }
+      if (!detectedDate) detectedDate = normalizeExtractedDate(text);
 
       if (!detectedProduct) {
         const stripped = text
-          .replace(/\b20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}\b/g, '')
-          .replace(/\b\d{1,2}[-\/.]\d{1,2}[-\/.](?:20)?\d{2}\b/g, '')
-          .replace(/\b\d{1,2}[-\/.]20\d{2}\b/g, '')
+          .replace(/20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}/g, '')
+          .replace(/\d{1,2}[-\/.]\d{1,2}[-\/.](?:20)?\d{2}/g, '')
+          .replace(/\d{1,2}[-\/.]20\d{2}/g, '')
           .replace(/\|/g, ' ')
           .replace(/^(producto|caducidad|fecha)\s*:\s*/i, '')
           .trim();
-
         if (stripped && stripped.toUpperCase() !== 'PRODUCTO') {
-          detectedProduct = stripped.split('\n')[0].trim();
+          detectedProduct = stripped.split('
+')[0].trim();
         }
       }
 
@@ -3311,36 +3393,15 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       if (detectedDate) document.getElementById('prodDate').value = detectedDate;
 
       if (detectedProduct || detectedDate) {
-        showToast(
-          `Extraído: ${detectedProduct || '(sin nombre)'}${detectedDate ? ' • ' + formatDisplayDate(detectedDate) : ''}`,
-          'info'
-        );
+        showToast(`Extraído: ${detectedProduct || '(sin nombre)'}${detectedDate ? ' • ' + formatDisplayDate(detectedDate) : ''}`, 'info');
       } else {
-        showToast('No se detectó un formato válido. Complétalo manualmente.', 'warn');
+        showToast('No se detectó formato válido. Complétalo manualmente.', 'warn');
       }
     }
 
     // =========================================================================
-    // 4. CRUD de Productos con Fotos en Color + Visor Modal + Deshacer
+    // 5. CRUD Offline-First + Sincronización Automática con Firestore
     // =========================================================================
-    function loadLocalProducts() {
-      try {
-        const raw = localStorage.getItem(LOCAL_DB_STORAGE);
-        products = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(products)) products = [];
-      } catch (e) {
-        products = [];
-      }
-    }
-
-    function persistLocalProducts() {
-      try {
-        localStorage.setItem(LOCAL_DB_STORAGE, JSON.stringify(products));
-      } catch (err) {
-        showToast('Almacenamiento local lleno. Borra productos antiguos o sincroniza con la nube.', 'warn');
-      }
-    }
-
     function openNewProductForm(clearFields = true) {
       editingId = null;
       editingExistingPhotos = [];
@@ -3348,7 +3409,6 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
       const section = document.getElementById('productFormSection');
       const heading = document.getElementById('formHeading');
-
       section.classList.remove('hidden', 'editing-active');
       heading.textContent = 'Nuevo producto';
       heading.classList.remove('is-editing');
@@ -3356,10 +3416,8 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       if (clearFields) {
         document.getElementById('prodName').value = '';
         document.getElementById('prodDate').value = '';
-        document.getElementById('prodNote').value = '';
+        document.getElementById('prodNote').value = 'Nevera';
       }
-
-      renderProducts();
     }
 
     function editProduct(id) {
@@ -3367,15 +3425,17 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       if (!target) return;
 
       clearAllSelectedImages();
-
       editingId = target.id;
       editingExistingPhotos = Array.isArray(target.photos) ? [...target.photos] : [];
 
+      const workspace = document.getElementById('captureWorkspace');
       const section = document.getElementById('productFormSection');
       const heading = document.getElementById('formHeading');
       const photosNotice = document.getElementById('existingPhotosNotice');
       const photosText = document.getElementById('existingPhotosText');
 
+      workspace.classList.remove('hidden');
+      document.getElementById('workspaceHeading').textContent = 'Editar producto';
       section.classList.remove('hidden');
       section.classList.add('editing-active');
       heading.textContent = 'Editando producto';
@@ -3390,29 +3450,16 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
       document.getElementById('prodName').value = target.name;
       document.getElementById('prodDate').value = target.date;
-      document.getElementById('prodNote').value = target.note || '';
+      document.getElementById('prodNote').value = target.location || target.note || 'Nevera';
 
       renderProducts();
-      document.getElementById('mainCaptureCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function clearExistingEditingPhotos() {
       editingExistingPhotos = [];
       document.getElementById('existingPhotosNotice').classList.add('hidden');
       showToast('Fotos marcadas para quitar al guardar.', 'info');
-    }
-
-    function closeProductForm() {
-      editingId = null;
-      editingExistingPhotos = [];
-      const section = document.getElementById('productFormSection');
-      section.classList.add('hidden');
-      section.classList.remove('editing-active');
-      document.getElementById('existingPhotosNotice').classList.add('hidden');
-      document.getElementById('prodName').value = '';
-      document.getElementById('prodDate').value = '';
-      document.getElementById('prodNote').value = '';
-      renderProducts();
     }
 
     function addDaysToDate(days) {
@@ -3431,7 +3478,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     async function saveProduct() {
       const name = document.getElementById('prodName').value.trim();
       const date = document.getElementById('prodDate').value;
-      const note = document.getElementById('prodNote').value.trim();
+      const location = document.getElementById('prodNote').value.trim() || 'Nevera';
 
       if (!name || !date) {
         showToast('Indica el nombre del producto y la fecha de caducidad.', 'error');
@@ -3440,71 +3487,36 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
       const saveBtn = document.getElementById('saveProductBtn');
       saveBtn.disabled = true;
-      const wasEditing = editingId !== null;
-      const targetEditId = editingId;
 
-      const newColorPhotos = attachedImages
-        .map((item) => item.colorDataUrl)
-        .filter(Boolean);
+      const wasEditing = editingId !== null;
+      const id = wasEditing ? String(editingId) : ('prod_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+
+      const newColorPhotos = attachedImages.map((item) => item.colorDataUrl).filter(Boolean);
       const finalPhotos = newColorPhotos.length > 0
         ? newColorPhotos
         : (wasEditing ? editingExistingPhotos : []);
 
-      try {
-        if (isCloudModeActive()) {
-          const author = currentUser.displayName || currentUser.email || 'Usuario Google';
-          if (wasEditing) {
-            const docRef = doc(firestoreDb, 'productos', String(targetEditId));
-            await updateDoc(docRef, {
-              name,
-              date,
-              note,
-              photos: finalPhotos,
-              updatedBy: author,
-              updatedAt: serverTimestamp()
-            });
-            showToast(`Producto actualizado en la nube: "${name}"`, 'info');
-          } else {
-            await addDoc(collection(firestoreDb, 'productos'), {
-              name,
-              date,
-              note,
-              photos: finalPhotos,
-              updatedBy: author,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp()
-            });
-            showToast(`"${name}" guardado en la nube${finalPhotos.length ? ` (${finalPhotos.length} foto/s)` : ''}.`, 'info');
-          }
-        } else {
-          if (wasEditing) {
-            const idx = products.findIndex((p) => String(p.id) === String(targetEditId));
-            if (idx !== -1) {
-              products[idx] = {
-                ...products[idx],
-                name,
-                date,
-                note,
-                photos: finalPhotos
-              };
-              showToast(`Producto actualizado: "${name}"`, 'info');
-            }
-          } else {
-            products.push({
-              id: String(Date.now()),
-              name,
-              date,
-              note,
-              photos: finalPhotos
-            });
-            showToast(`"${name}" guardado localmente.`, 'info');
-          }
-          persistLocalProducts();
-          renderProducts();
-        }
+      const record = {
+        id,
+        name,
+        date,
+        location,
+        photos: finalPhotos,
+        updatedAt: Date.now(),
+        pendingSync: true
+      };
 
-        closeProductForm();
-        clearAllSelectedImages();
+      try {
+        await idbPut('productos', record);
+        await idbPut('pendingOps', { id, type: 'upsert', data: record });
+        await reloadLocalProducts();
+
+        closeCaptureWorkspace();
+        showToast(wasEditing ? `"${name}" actualizado.` : `"${name}" guardado.`, 'info');
+
+        if (navigator.onLine && currentUser && firestoreDb) {
+          flushPendingOpsAndSync();
+        }
       } catch (err) {
         showToast('Error al guardar: ' + err.message, 'error');
       } finally {
@@ -3517,26 +3529,23 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       if (!targetItem) return;
 
       if (String(editingId) === String(id)) {
-        closeProductForm();
+        closeCaptureWorkspace();
       }
 
       lastDeletedBackup = {
-        item: {
-          ...targetItem,
-          photos: Array.isArray(targetItem.photos) ? [...targetItem.photos] : []
-        },
-        wasCloud: isCloudModeActive()
+        ...targetItem,
+        photos: Array.isArray(targetItem.photos) ? [...targetItem.photos] : []
       };
 
       try {
-        if (isCloudModeActive()) {
-          await deleteDoc(doc(firestoreDb, 'productos', String(id)));
-        } else {
-          products = products.filter((p) => String(p.id) !== String(id));
-          persistLocalProducts();
-          renderProducts();
-        }
+        await idbDelete('productos', String(id));
+        await idbPut('pendingOps', { id: String(id), type: 'delete' });
+        await reloadLocalProducts();
         showUndoSnackbar(targetItem.name);
+
+        if (navigator.onLine && currentUser && firestoreDb) {
+          flushPendingOpsAndSync();
+        }
       } catch (err) {
         lastDeletedBackup = null;
         showToast('Error al eliminar: ' + err.message, 'error');
@@ -3546,14 +3555,10 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     function showUndoSnackbar(productName) {
       const snackbar = document.getElementById('undoSnackbar');
       const msg = document.getElementById('undoMessage');
-      if (!snackbar || !msg) return;
-
       msg.textContent = `Eliminado: ${productName}`;
       snackbar.classList.remove('hidden');
 
-      if (undoSnackbarTimer) {
-        clearTimeout(undoSnackbarTimer);
-      }
+      if (undoSnackbarTimer) clearTimeout(undoSnackbarTimer);
       undoSnackbarTimer = setTimeout(() => {
         snackbar.classList.add('hidden');
         lastDeletedBackup = null;
@@ -3562,41 +3567,23 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
     async function undoLastDelete() {
       if (!lastDeletedBackup) return;
-
-      const { item, wasCloud } = lastDeletedBackup;
+      const restored = { ...lastDeletedBackup, updatedAt: Date.now(), pendingSync: true };
       lastDeletedBackup = null;
 
       if (undoSnackbarTimer) {
         clearTimeout(undoSnackbarTimer);
         undoSnackbarTimer = null;
       }
-      const snackbar = document.getElementById('undoSnackbar');
-      if (snackbar) snackbar.classList.add('hidden');
+      document.getElementById('undoSnackbar').classList.add('hidden');
 
       try {
-        if (wasCloud && isCloudModeActive()) {
-          const author = currentUser.displayName || currentUser.email || 'Usuario Google';
-          await addDoc(collection(firestoreDb, 'productos'), {
-            name: item.name,
-            date: item.date,
-            note: item.note || '',
-            photos: Array.isArray(item.photos) ? item.photos : [],
-            updatedBy: author,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          showToast(`"${item.name}" restaurado en la nube.`, 'info');
-        } else {
-          products.push({
-            id: item.id || String(Date.now()),
-            name: item.name,
-            date: item.date,
-            note: item.note || '',
-            photos: Array.isArray(item.photos) ? item.photos : []
-          });
-          persistLocalProducts();
-          renderProducts();
-          showToast(`"${item.name}" restaurado.`, 'info');
+        await idbPut('productos', restored);
+        await idbPut('pendingOps', { id: String(restored.id), type: 'upsert', data: restored });
+        await reloadLocalProducts();
+        showToast(`"${restored.name}" restaurado.`, 'info');
+
+        if (navigator.onLine && currentUser && firestoreDb) {
+          flushPendingOpsAndSync();
         }
       } catch (err) {
         showToast('Error al restaurar: ' + err.message, 'error');
@@ -3604,7 +3591,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     }
 
     // =========================================================================
-    // Modal Visor de Fotos por Producto
+    // Visor de Fotos por Producto
     // =========================================================================
     function openProductPhotos(id) {
       const target = products.find((p) => String(p.id) === String(id));
@@ -3614,7 +3601,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       }
 
       document.getElementById('photoModalTitle').textContent = target.name;
-      const locStr = target.note ? ` · ${target.note}` : '';
+      const locStr = target.location ? ` · ${target.location}` : '';
       document.getElementById('photoModalSub').textContent = `Caducidad: ${formatDisplayDate(target.date)}${locStr}`;
 
       const body = document.getElementById('photoModalBody');
@@ -3634,20 +3621,41 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     }
 
     function handlePhotoModalBackdropClick(event) {
-      if (event.target === event.currentTarget) {
-        closePhotoViewer();
-      }
+      if (event.target === event.currentTarget) closePhotoViewer();
     }
 
     // =========================================================================
-    // Renderizado Ultra-Compacto de Productos (dd-mm-aaaa + ubicación derecha)
+    // 6. Filtro Desplegable por Ubicación + Renderizado con Miniatura Principal
     // =========================================================================
+    function updateLocationFilterOptions() {
+      const select = document.getElementById('locationFilterSelect');
+      if (!select) return;
+      const previousValue = select.value;
+
+      const baseLocations = ['Nevera', 'Congelador', 'Despensa', 'Frutero'];
+      const dynamicSet = new Set(baseLocations);
+      products.forEach((p) => {
+        const loc = (p.location || p.note || '').trim();
+        if (loc) dynamicSet.add(loc);
+      });
+
+      select.innerHTML = '<option value="">Todas las ubicaciones</option>';
+      Array.from(dynamicSet).forEach((loc) => {
+        const opt = document.createElement('option');
+        opt.value = loc;
+        opt.textContent = loc;
+        select.appendChild(opt);
+      });
+
+      if (previousValue && Array.from(dynamicSet).includes(previousValue)) {
+        select.value = previousValue;
+      }
+    }
+
     function formatDisplayDate(isoDateStr) {
       if (!isoDateStr || typeof isoDateStr !== 'string') return '';
       const parts = isoDateStr.split('-');
-      if (parts.length === 3) {
-        return `${parts[2]}-${parts[1]}-${parts[0]}`;
-      }
+      if (parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
       return isoDateStr;
     }
 
@@ -3661,31 +3669,33 @@ Responde ÚNICAMENTE con un objeto JSON válido:
     function renderProducts() {
       const container = document.getElementById('itemsList');
       const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const selectedLoc = document.getElementById('locationFilterSelect').value.trim();
 
       const sorted = [...products]
-        .filter((item) =>
-          item.name.toLowerCase().includes(query) ||
-          (item.note && item.note.toLowerCase().includes(query))
-        )
-        .sort((a, b) => a.date.localeCompare(b.date));
+        .filter((item) => {
+          const itemLoc = (item.location || item.note || '').trim();
+          if (selectedLoc && itemLoc.toLowerCase() !== selectedLoc.toLowerCase()) return false;
+          if (query && !item.name.toLowerCase().includes(query) && !itemLoc.toLowerCase().includes(query)) return false;
+          return true;
+        })
+        .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
 
       document.getElementById('totalCounterLabel').textContent =
         `${sorted.length} ${sorted.length === 1 ? 'producto' : 'productos'}`;
 
       if (sorted.length === 0) {
-        container.innerHTML = `<div class="empty-state">No hay productos registrados${query ? ' que coincidan con tu búsqueda' : ''}.</div>`;
+        container.innerHTML = `<div class="empty-state">No hay productos registrados${query || selectedLoc ? ' con ese filtro' : ''}.<br><small>Pulsa el botón <strong>+</strong> abajo a la derecha para añadir uno.</small></div>`;
         return;
       }
 
       const urgentThreshold = warningDays;
       const warnThreshold = warningDays + 4;
 
-      // Iconos SVG monocromos Material Design para las tarjetas
-      const ICON_PHOTO = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`;
       const ICON_EDIT = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`;
       const ICON_CAL = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>`;
       const ICON_DEL = `<svg style="width:15px;height:15px;fill:currentColor" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
       const ICON_PIN = `<svg style="width:12px;height:12px;fill:currentColor;flex-shrink:0" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>`;
+      const ICON_NO_IMG = `<svg style="width:20px;height:20px;fill:currentColor;opacity:0.45" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`;
 
       container.innerHTML = sorted.map((item) => {
         const days = getDaysRemaining(item.date);
@@ -3696,7 +3706,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         if (days < 0) {
           cardClass = 'danger';
           pillClass = 'danger';
-          statusLabel = `Caducado hace ${Math.abs(days)} d.`;
+          statusLabel = `Caducado (${Math.abs(days)} d.)`;
         } else if (days === 0) {
           cardClass = 'danger';
           pillClass = 'danger';
@@ -3704,7 +3714,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         } else if (days <= urgentThreshold) {
           cardClass = 'danger';
           pillClass = 'danger';
-          statusLabel = `Caduca en ${days} d.`;
+          statusLabel = `En ${days} d.`;
         } else if (days <= warnThreshold) {
           cardClass = 'warn';
           pillClass = 'warn';
@@ -3715,33 +3725,38 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         const editingHighlight = String(editingId) === String(item.id) ? ' being-edited' : '';
         const safeName = escapeHtml(item.name);
         const formattedDate = escapeHtml(formatDisplayDate(item.date));
-        const safeNote = item.note ? escapeHtml(item.note) : '';
+        const itemLoc = (item.location || item.note || '').trim();
+        const safeLoc = itemLoc ? escapeHtml(itemLoc) : '';
         const safeId = escapeHtml(String(item.id));
-        const jsId = String(item.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        const jsTitle = item.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        const authorHint = item.updatedBy ? ` title="Añadido/editado por: ${escapeHtml(item.updatedBy)}"` : '';
+        const jsId = String(item.id).replace(/\/g, '\\').replace(/'/g, "\'");
+        const jsTitle = item.name.replace(/\/g, '\\').replace(/'/g, "\'");
+
+        const thumbHtml = hasPhotos
+          ? `<img class="product-list-thumb" src="${item.photos[0]}" alt="${safeName}" onclick="openProductPhotos('${jsId}')" title="Ver ${item.photos.length} foto(s)">`
+          : `<div class="product-list-thumb-placeholder" title="Sin foto">${ICON_NO_IMG}</div>`;
 
         return `
           <div class="swipe-wrapper" data-id="${safeId}">
             <div class="swipe-delete-bg">
               <span>Eliminar</span>
             </div>
-            <article class="product-card ${cardClass}${editingHighlight}" data-id="${safeId}"${authorHint}>
+            <article class="product-card ${cardClass}${editingHighlight}" data-id="${safeId}">
+              ${thumbHtml}
               <div class="product-left-col">
                 <h3 class="product-name">${safeName}</h3>
                 <div class="product-date-row">
                   <span class="meta-date">${formattedDate}</span>
                   <span class="status-pill ${pillClass}">${statusLabel}</span>
+                  ${item.pendingSync ? '<span class="sync-pending-tag">Local</span>' : ''}
                 </div>
               </div>
               <div class="product-right-col">
                 <div class="card-actions">
-                  ${hasPhotos ? `<button type="button" class="action-mini-btn photos-btn" onclick="openProductPhotos('${jsId}')" title="Ver ${item.photos.length} foto(s) del producto">${ICON_PHOTO}</button>` : ''}
-                  <button type="button" class="action-mini-btn" onclick="editProduct('${jsId}')" title="Editar producto">${ICON_EDIT}</button>
-                  <button type="button" class="action-mini-btn" onclick="downloadICS('${jsTitle}', '${escapeHtml(item.date)}')" title="Descargar recordatorio .ics (${warningDays} días antes a las 09:00)">${ICON_CAL}</button>
-                  <button type="button" class="action-mini-btn delete-btn" onclick="deleteProduct('${jsId}')" title="Eliminar producto">${ICON_DEL}</button>
+                  <button type="button" class="action-mini-btn" onclick="editProduct('${jsId}')" title="Editar">${ICON_EDIT}</button>
+                  <button type="button" class="action-mini-btn" onclick="downloadICS('${jsTitle}', '${escapeHtml(item.date)}')" title="Recordatorio .ics">${ICON_CAL}</button>
+                  <button type="button" class="action-mini-btn delete-btn" onclick="deleteProduct('${jsId}')" title="Eliminar">${ICON_DEL}</button>
                 </div>
-                ${safeNote ? `<div class="meta-location-right">${ICON_PIN}<span>${safeNote}</span></div>` : ''}
+                ${safeLoc ? `<div class="meta-location-right">${ICON_PIN}<span>${safeLoc}</span></div>` : ''}
               </div>
             </article>
           </div>
@@ -3760,7 +3775,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         let isHorizontalSwipe = null;
 
         card.addEventListener('touchstart', (e) => {
-          if (e.target.closest('button')) return;
+          if (e.target.closest('button') || e.target.closest('.product-list-thumb')) return;
           const touch = e.touches[0];
           startX = touch.clientX;
           startY = touch.clientY;
@@ -3775,10 +3790,8 @@ Responde ÚNICAMENTE con un objeto JSON válido:
           const diffX = touch.clientX - startX;
           const diffY = touch.clientY - startY;
 
-          if (isHorizontalSwipe === null) {
-            if (Math.abs(diffX) > 8 || Math.abs(diffY) > 8) {
-              isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY);
-            }
+          if (isHorizontalSwipe === null && (Math.abs(diffX) > 8 || Math.abs(diffY) > 8)) {
+            isHorizontalSwipe = Math.abs(diffX) > Math.abs(diffY);
           }
 
           if (isHorizontalSwipe) {
@@ -3790,18 +3803,13 @@ Responde ÚNICAMENTE con un objeto JSON válido:
 
         const finishSwipe = () => {
           card.classList.remove('dragging');
-          const threshold = -80;
-
-          if (isHorizontalSwipe && currentDeltaX < threshold) {
+          if (isHorizontalSwipe && currentDeltaX < -80) {
             const productId = card.getAttribute('data-id');
             card.style.transform = 'translateX(-110%)';
-            setTimeout(() => {
-              deleteProduct(productId);
-            }, 160);
+            setTimeout(() => deleteProduct(productId), 160);
           } else {
             card.style.transform = 'translateX(0)';
           }
-
           startX = 0;
           startY = 0;
           currentDeltaX = 0;
@@ -3813,7 +3821,6 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       });
     }
 
-    // Descargar evento .ics con alarma programada a las 09:00 AM con warningDays de antelación
     function downloadICS(title, dateStr) {
       const alarmDate = new Date(dateStr + 'T09:00:00');
       alarmDate.setDate(alarmDate.getDate() - warningDays);
@@ -3843,7 +3850,8 @@ Responde ÚNICAMENTE con un objeto JSON válido:
         'END:VALARM',
         'END:VEVENT',
         'END:VCALENDAR'
-      ].join('\r\n');
+      ].join('
+');
 
       const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -3854,45 +3862,20 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast(`Recordatorio .ics descargado (alarma ${warningDays} ${warningDays === 1 ? 'día' : 'días'} antes a las 09:00).`, 'info');
+      showToast(`Recordatorio .ics descargado.`, 'info');
     }
 
     // =========================================================================
-    // Notificaciones y Copia de Seguridad JSON
+    // Exportar / Importar JSON
     // =========================================================================
-    function requestNotifPermission() {
-      if (!('Notification' in window)) {
-        showToast('Este navegador no soporta notificaciones nativas.', 'error');
-        return;
-      }
-      Notification.requestPermission().then((permission) => {
-        updateNotifPermissionLabel();
-        if (permission === 'granted') {
-          new Notification('Caduca2 · Avisos activados', {
-            body: `Te avisaremos al abrir la app si algún producto caduca en ${warningDays} días o menos.`
-          });
-          showToast('Notificaciones activadas.', 'info');
-        } else {
-          showToast('Permiso de notificaciones denegado.', 'warn');
-        }
-      });
-    }
-
-    function checkUrgentNotificationsOnLoad() {
-      const urgent = products.filter((p) => getDaysRemaining(p.date) <= warningDays);
-      if (urgent.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
-        new Notification(`Caduca2: ${urgent.length} producto(s) por caducar`, {
-          body: urgent.map((u) => `${u.name} (${formatDisplayDate(u.date)})`).join(', ')
-        });
-      }
-    }
-
     function exportJSON() {
-      const cleanExport = products.map(({ name, date, note, photos }) => ({
+      const cleanExport = products.map(({ id, name, date, location, note, photos, updatedAt }) => ({
+        id,
         name,
         date,
-        note: note || '',
-        photos: Array.isArray(photos) ? photos : []
+        location: location || note || 'Nevera',
+        photos: Array.isArray(photos) ? photos : [],
+        updatedAt: updatedAt || Date.now()
       }));
       const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -3903,7 +3886,7 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Copia de seguridad JSON exportada.', 'info');
+      showToast(`Exportados ${cleanExport.length} productos en JSON.`, 'info');
     }
 
     function importJSON(event) {
@@ -3914,43 +3897,36 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       reader.onload = async (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (!Array.isArray(imported)) throw new Error('Formato inválido');
+          if (!Array.isArray(imported)) throw new Error('El archivo debe contener un array JSON.');
 
-          const validEntries = imported.filter((item) => item && item.name && item.date);
+          const validEntries = imported.filter((item) => item && (item.name || item.nombre) && (item.date || item.fechaCaducidad));
           if (validEntries.length === 0) {
             showToast('El archivo JSON no contiene productos válidos.', 'warn');
             return;
           }
 
-          if (isCloudModeActive()) {
-            const author = currentUser.displayName || currentUser.email || 'Importación JSON';
-            const colRef = collection(firestoreDb, 'productos');
-            for (const entry of validEntries) {
-              await addDoc(colRef, {
-                name: String(entry.name).trim(),
-                date: String(entry.date).trim(),
-                note: entry.note ? String(entry.note).trim() : '',
-                photos: Array.isArray(entry.photos) ? entry.photos : [],
-                updatedBy: author,
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
-              });
-            }
-            showToast(`Se subieron ${validEntries.length} productos a Firestore.`, 'info');
-          } else {
-            products = validEntries.map((entry, idx) => ({
-              id: String(Date.now() + idx),
-              name: String(entry.name).trim(),
-              date: String(entry.date).trim(),
-              note: entry.note ? String(entry.note).trim() : '',
-              photos: Array.isArray(entry.photos) ? entry.photos : []
-            }));
-            persistLocalProducts();
-            renderProducts();
-            showToast(`Se importaron ${products.length} productos localmente.`, 'info');
+          for (let i = 0; i < validEntries.length; i++) {
+            const raw = validEntries[i];
+            const id = String(raw.id || ('prod_' + Date.now() + '_' + i));
+            const record = {
+              id,
+              name: String(raw.name || raw.nombre).trim(),
+              date: String(raw.date || raw.fechaCaducidad).trim(),
+              location: String(raw.location || raw.note || raw.ubicacion || 'Nevera').trim(),
+              photos: Array.isArray(raw.photos) ? raw.photos : [],
+              updatedAt: raw.updatedAt || Date.now(),
+              pendingSync: true
+            };
+            await idbPut('productos', record);
+            await idbPut('pendingOps', { id, type: 'upsert', data: record });
           }
 
-          closeProductForm();
+          await reloadLocalProducts();
+          showToast(`Importados ${validEntries.length} productos.`, 'info');
+
+          if (navigator.onLine && currentUser && firestoreDb) {
+            flushPendingOpsAndSync();
+          }
         } catch (err) {
           showToast('Error al importar JSON: ' + err.message, 'error');
         }
@@ -3969,7 +3945,6 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       }[m]));
     }
 
-    // Exponer funciones al ámbito global window
     Object.assign(window, {
       triggerPwaInstall,
       toggleSettingsPanel,
@@ -3979,15 +3954,16 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       subscribeDailyEmail,
       unsubscribeDailyEmail,
       handleCloudStatusClick,
-      saveAndConnectFirebase,
-      resetDefaultFirebase,
       saveApiKeyOnly,
       syncModelsFromAPI,
       saveGeneralSettings,
       signInWithGoogle,
       signOutGoogle,
-      requestNotifPermission,
-      hideToast,
+      flushPendingOpsAndSync,
+      toggleFabMenu,
+      closeFabMenu,
+      triggerFabAction,
+      closeCaptureWorkspace,
       handlePrimaryImageSelected,
       handleExtraImageSelected,
       removeAttachedImage,
@@ -3997,10 +3973,8 @@ Responde ÚNICAMENTE con un objeto JSON válido:
       sendToLocalGeminiApp,
       pasteFromGeminiClipboard,
       applyManualPasteText,
-      openNewProductForm,
       editProduct,
       clearExistingEditingPhotos,
-      closeProductForm,
       addDaysToDate,
       setNote,
       saveProduct,

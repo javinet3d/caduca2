@@ -1,13 +1,13 @@
 {
   "name": "Caduca2 · Control de Caducidades",
   "short_name": "Caduca2",
-  "description": "Control minimalista de fechas de caducidad con IA y sincronización en la nube.",
+  "description": "Control de fechas de caducidad con IA (Gemini), modo offline completo, sincronización con Gmail/Firestore y avisos diarios por correo.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#1a73e8",
   "lang": "es",
   "icons": [
     {
